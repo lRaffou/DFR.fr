@@ -29,6 +29,29 @@ avec l’exploitation du label doit donc être confirmée avant de la retenir.
 Les conditions du compte et de l’offre s’examinent au moment de ce choix.
 [Offres et conditions affichées par Jina Reader](https://jina.ai/reader/).
 
+Vérification du 14 décembre 2026 : le pack Standard de l’API hébergée est adapté
+à ce volume. La grille affiche 50 USD pour un milliard de tokens. Le devis en
+euros présenté pour le compte affiche 47,50 EUR avant calcul des taxes, qui
+nécessite l’adresse de facturation. C’est une recharge de crédits, pas un
+abonnement mensuel de ce montant. Le Premium de 11 milliards à 500 USD n’est
+pas nécessaire pour la cadence prévue. La FAQ commerciale confirme que l’API
+hébergée ne demande pas de licence On-Prem distincte, son usage commercial étant
+couvert par les conditions du service avec inscription et paiement.
+[Tarifs](https://jina.ai/reader/#pricing),
+[FAQ commerciale](https://jina.ai/contact-sales/).
+
+Le gratuit commercial reste non confirmé : les annonces générales de Reader
+gratuit en production ne lèvent pas explicitement la restriction non commerciale
+de la carte des crédits gratuits. La publication reste désactivée. Aucun pack
+n’a été acheté dans le cadre de cette vérification.
+
+L’historique Jina mesure 324 514 tokens pour les deux appels Reader de l’essai.
+À quatre passages par jour sur trente jours, le même volume HTML représenterait
+38 941 680 tokens, soit environ 1,85 EUR de crédits au prix du devis, avant taxes.
+C’est une consommation estimée : les fiches événements supplémentaires, les
+relances et les variations de HTML augmentent ce montant. Le paiement initial
+reste celui du pack. La durée de validité du solde acheté n’est pas confirmée.
+
 Pour un essai autorisé, enregistrer la clé dans le secret Actions
 `JINA_API_KEY`. Un essai manuel avec l’option `publish` décochée vérifie la
 collecte fraîche en mode `--dry-run`. L’essai échoue si la clé est absente, afin

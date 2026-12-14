@@ -75,9 +75,18 @@ l’accueil et la page événements répondent HTTP 200 et le JSON public reste 
 (404). Aucune publication automatique de données n’est encore validée.
 
 La page tarifaire Jina affiche les crédits gratuits pour une utilisation non
-commerciale. L’offre adaptée à l’usage DFR reste à confirmer avant l’activation
-permanente. Aucun achat ni rechargement automatique n’est configuré par ce travail.
+commerciale. La vérification complémentaire retient le pack Standard payant de
+l’API hébergée, sans licence On-Prem distincte. La grille affiche 50 USD pour
+un milliard de tokens. Le devis du compte affiche 47,50 EUR avant calcul des
+taxes. Aucun achat n’est effectué et la publication reste désactivée.
+Le droit d’utiliser les crédits gratuits pour l’exploitation DFR reste non
+confirmé. L’historique du compte mesure 324 514 tokens sur les deux appels
+Reader du test, soit environ 1,85 EUR de consommation mensuelle avant taxes
+si le même volume est lu quatre fois par jour pendant trente jours, sans
+nouvelle fiche. Ce montant est une estimation de consommation des crédits,
+distincte du prépaiement du pack. Voir la procédure pour les sources et limites.
 Sources du fournisseur : [offres Reader](https://jina.ai/reader/),
+[FAQ commerciale](https://jina.ai/contact-sales/),
 [conditions](https://jina.ai/legal/#terms-and-conditions).
 
 `generated_at` indique le dernier changement du flux. Le succès de la dernière
