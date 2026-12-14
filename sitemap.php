@@ -4,6 +4,7 @@ require_once __DIR__ . '/model/seo.php';
 
 $site = dfrSite();
 $paths = array_column([...$site['navigation'], $site['booking']], 0);
+$paths[] = '/controller/informations.php';
 $artists = require __DIR__ . '/model/artists.php';
 foreach ($artists as $id => $artist) {
     $paths[] = dfrArtistPath($id, $artist);

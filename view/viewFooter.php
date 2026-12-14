@@ -43,9 +43,10 @@ function renderFooter(): string
                 </section>
             </div>
 
-            <p class="footerCopyright">
-                &copy; <?= date('Y') ?> Dao Family Records. Tous droits réservés.
-            </p>
+            <div class="footerBottom">
+                <p class="footerCopyright">&copy; <?= date('Y') ?> Dao Family Records. Tous droits réservés.</p>
+                <a class="footerInformation" href="/controller/informations.php">Informations et confidentialité</a>
+            </div>
         </div>
     </footer>
 

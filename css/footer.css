@@ -101,14 +101,32 @@
 .footerContact:hover,
 .footerSocialLinks a:hover { border-color: #a76168; }
 
-.footerCopyright {
+.footerBottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
     margin-top: clamp(1.25rem, 3vw, 2rem);
-    padding: .9rem 0 1.15rem;
+    padding: .5rem 0 .75rem;
     border-top: 1px solid #353535;
+}
+
+.footerCopyright,
+.footerInformation {
     color: #b8b8b8;
     font-size: .78rem;
     line-height: 1.5;
 }
+
+.footerInformation {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-underline-offset: .2em;
+}
+
+.footerInformation:hover { color: #fff; }
 
 @media (max-width: 930px) {
     .footerNavLinks,
