@@ -1,0 +1,65 @@
+name: Vérification directe des sources Shotgun
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-public-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Lire les sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Vérifier les pages publiques sans service tiers
+        shell: bash
+        run: |
+          php <<'PHP'
+          <?php
+          require 'scripts/shotgun/lib.php';
+          $sources = array_keys(dfrShotgunOrganizers());
+          $sources[] = 'https://shotgun.live/fr/events/the-red-night-open-air-gratuit';
+          $success = true;
+          foreach ($sources as $url) {
+              $body = '';
+              $curl = curl_init($url);
+              curl_setopt_array($curl, [
+                  CURLOPT_FOLLOWLOCATION => false,
+                  CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+                  CURLOPT_CONNECTTIMEOUT => 8,
+                  CURLOPT_TIMEOUT => 20,
+                  CURLOPT_USERAGENT => 'DFR-Shotgun-Sync/1.0 (+https://daofamilyrecords.fr)',
+                  CURLOPT_HTTPHEADER => ['Accept: text/html'],
+                  CURLOPT_WRITEFUNCTION => static function ($handle, string $part) use (&$body): int {
+                      if (strlen($body) + strlen($part) > DFR_SHOTGUN_MAX_HTML_BYTES) { return 0; }
+                      $body .= $part;
+                      return strlen($part);
+                  },
+              ]);
+              $result = curl_exec($curl);
+              $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+              curl_close($curl);
+              $report = ['source' => $url, 'http' => $status, 'bytes' => strlen($body), 'valid' => false];
+              try {
+                  if ($result === false || $status !== 200) { throw new RuntimeException('Lecture HTTP directe indisponible.'); }
+                  if (isset(dfrShotgunOrganizers()[$url])) {
+                      $report['upcoming'] = count(shotgunUpcomingUrls($body, $url));
+                  } else {
+                      $event = shotgunParseEvent($body, $url);
+                      $report['event'] = $event['title'];
+                  }
+                  $report['valid'] = true;
+              } catch (Throwable $error) {
+                  $success = false;
+                  $report['error'] = $error->getMessage();
+              }
+              echo json_encode($report, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
+              sleep(1);
+          }
+          exit($success ? 0 : 1);
+          PHP
