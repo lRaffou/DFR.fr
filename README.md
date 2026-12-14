@@ -4,7 +4,7 @@ Site de Dao Family Records, label de musique électronique à Toulouse. Les page
 
 ## Démarrer en local
 
-Utiliser PHP 8.1 ou supérieur. L’extension cURL est nécessaire à la synchronisation Spotify. Node.js sert uniquement à contrôler la syntaxe JavaScript. Le site se lance sans installation de paquets.
+Utiliser PHP 8.1 ou supérieur. L’extension cURL est nécessaire aux synchronisations Spotify et Shotgun. Node.js sert uniquement à contrôler la syntaxe JavaScript. Le site se lance sans installation de paquets.
 
 Depuis la racine du dépôt, lancer la commande suivante, puis ouvrir [la version locale](http://127.0.0.1:8000/).
 
@@ -55,7 +55,7 @@ La playlist et le catalogue Spotify sont synchronisés quotidiennement par le se
 
 Les cartes événements, leurs archives et le prochain événement de l’accueil partagent `dfrEvents()`. Cette fonction fusionne les éditions éditoriales de `model/events.php` avec le flux Shotgun `data/events.json`, lorsqu’il existe et est valide. Les deux agendas intégrés restent disponibles. Aucun appel de collecte ne ralentit le chargement d’une page.
 
-Le [collecteur Shotgun](docs/shotgun-events.md) utilise les pages publiques de The Red Night et Cœur Meurtri via Jina Reader, sans accès organisateur Shotgun. Il vérifie les sources, les dates, les lieux, les affiches et les statuts, et conserve les données précédentes en cas d’erreur. Le workflow prévoit une collecte toutes les six heures. La clé privée `JINA_API_KEY` est configurée et l’essai authentifié du 14 décembre 2026 a réussi, sans date à venir ni publication. L’activation permanente reste désactivée dans l’attente d’une offre Jina adaptée. Elle nécessite la variable GitHub `SHOTGUN_SYNC_ENABLED=true`. Le mode d’essai du workflow permet de vérifier le HTML frais sans publier de calendrier.
+Le [collecteur Shotgun](docs/shotgun-events.md) utilise les pages publiques de The Red Night et Cœur Meurtri via le mode basique gratuit de Jina Reader, sans clé API ni accès organisateur Shotgun. Il vérifie les sources, les dates, les lieux, les affiches et les statuts, et conserve les données précédentes en cas d’erreur. Le workflow prévoit une collecte toutes les six heures sur un runner standard du dépôt public GitHub. Il ne transmet aucun secret Jina et n’utilise aucun crédit de compte. La variable GitHub `SHOTGUN_SYNC_ENABLED=true` autorise les publications. Le mode d’essai permet de vérifier la collecte fraîche sans publier de calendrier.
 
 ## Surveillance et incidents
 

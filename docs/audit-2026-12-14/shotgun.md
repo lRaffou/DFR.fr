@@ -1,5 +1,11 @@
 # Recette du calendrier Shotgun — 14 décembre 2026
 
+La solution retenue après la contrainte de budget est le mode Basic anonyme
+gratuit de Reader, sans clé ni crédits, exécuté dans le dépôt GitHub public.
+Les essais avec une clé décrits plus bas sont historiques et ne constituent
+plus la configuration à exploiter. La [procédure actuelle](../shotgun-events.md)
+décrit le transport gratuit et ses garde-fous.
+
 ## Périmètre livré
 
 Le collecteur CLI découvre les prochaines dates des deux organisateurs connus,
@@ -45,7 +51,7 @@ reste inaccessible par HTTP (403). `data/events.json` est absent (404), ce qui
 est attendu avant la première collecte publiée. Cette vérification valide la
 livraison du code, sans valider le futur déploiement d’un commit de données du bot.
 
-## Accès Jina et limites de mise en service
+## Historique des essais avec une clé
 
 Le compte d’essai Jina est créé avec le compte Google choisi par le propriétaire.
 La clé a été obtenue par l’interface et enregistrée dans le secret Actions
@@ -94,6 +100,7 @@ collecte se vérifie dans GitHub Actions. Les annulations et reports reposent su
 les statuts structurés fournis par Shotgun. Les événements terminés depuis plus
 de sept jours restent archivés sans nouvelle lecture de leur fiche.
 
-Après confirmation de l’offre adaptée, la mise en service devra vérifier le
-premier commit de données créé par le bot et sa présence effective sur Hostinger.
-Voir [la procédure d’exploitation](../shotgun-events.md).
+Le propriétaire impose ensuite un budget supplémentaire de 0 EUR. Le mode
+authentifié est abandonné au profit du Basic anonyme gratuit. La mise en service
+doit encore vérifier le premier commit de données créé par le bot et sa présence
+effective sur Hostinger. Voir [la procédure d’exploitation](../shotgun-events.md).

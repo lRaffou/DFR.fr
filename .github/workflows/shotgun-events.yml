@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   sync-events:
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -45,27 +46,34 @@ jobs:
         if: vars.SHOTGUN_SYNC_ENABLED != 'true'
         run: echo '::notice::Publication automatique désactivée. Les lancements manuels restent en mode essai.'
 
+      - name: Vérifier une fiche publique de référence
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          php <<'PHP'
+          <?php
+          require 'scripts/shotgun/lib.php';
+          $url = 'https://shotgun.live/fr/events/the-red-night-open-air-gratuit';
+          $read = shotgunReader();
+          $event = shotgunParseEvent($read($url), $url);
+          echo json_encode([
+              'check' => 'reference_event', 'source_mode' => 'anonymous_fresh',
+              'title' => $event['title'], 'start' => $event['start'],
+              'end' => $event['end'], 'venue' => $event['venue'],
+              'valid' => true, 'written' => false,
+          ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
+          PHP
+
       - name: Essayer une collecte fraîche sans publication
         if: >-
           github.event_name == 'workflow_dispatch' &&
           (vars.SHOTGUN_SYNC_ENABLED != 'true' || inputs.publish != true)
-        env:
-          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ -z "$JINA_API_KEY" ]; then
-            echo '::error::Configurer JINA_API_KEY pour un essai de HTML frais.'
-            exit 1
-          fi
-          php scripts/shotgun/sync.php --output=data/events.json --dry-run
+        run: php scripts/shotgun/sync.php --output=data/events.json --dry-run
 
       - name: Collecter les événements publics
         if: >-
           vars.SHOTGUN_SYNC_ENABLED == 'true' &&
           (github.event_name != 'workflow_dispatch' || inputs.publish)
-        env:
-          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: php scripts/shotgun/sync.php --output=data/events.json
 
       - name: Publier les changements de calendrier
@@ -103,8 +111,6 @@ jobs:
           steps.publish.outputs.retry == 'true' &&
           vars.SHOTGUN_SYNC_ENABLED == 'true' &&
           (github.event_name != 'workflow_dispatch' || inputs.publish)
-        env:
-          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: |
           sleep 4
           php scripts/shotgun/sync.php --output=data/events.json

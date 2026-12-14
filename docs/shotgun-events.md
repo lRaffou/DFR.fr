@@ -5,69 +5,53 @@ les données validées dans `data/events.json`. Le site lit ce fichier localemen
 pour ses cartes événements, ses archives et le prochain événement de l’accueil.
 Les liens et agendas Shotgun intégrés permettent aussi de consulter la source.
 
-Les organisateurs autorisés correspondent aux URL Shotgun de `model/projects.php`.
-Le collecteur passe par Jina Reader pour récupérer le HTML public, avec
-`X-Respond-With: html`, `X-Return-Format: html`, `X-Engine: browser` et
-`X-Cache-Tolerance: 0`, puis lit les données structurées des fiches événements.
-Cette collecte utilise des URL publiques, accessibles sans connexion au
-Smartboard, clé d’API privée Shotgun ou cookie de session. Une clé Jina Reader
-valide est nécessaire pour demander le HTML frais au moteur de rendu. Une réponse
-anonyme issue du cache ne suffit pas à valider cette fraîcheur. La clé doit être
-enregistrée dans le secret GitHub Actions `JINA_API_KEY`, depuis les paramètres
-du dépôt, puis transmise aux seules étapes de collecte. Elle n’est pas à ajouter
-au dépôt ou aux journaux. Le fournisseur documente les formats de réponse et les
-conditions d’accès. [Jina Reader](https://jina.ai/reader/).
+## Collecte Basic anonyme et coût
 
-## Activation et offre Jina
+Le transport utilise le mode Basic anonyme de Jina Reader. Les pages des
+organisateurs sont lues en Markdown. Les fiches événements sont lues en texte,
+en ciblant leur élément `script[type="application/ld+json"]` avec
+`X-Target-Selector`. Chaque requête porte `X-Cache-Tolerance: 0` pour demander
+une lecture fraîche. Le collecteur choisit les formats de réponse sans imposer
+de moteur via `X-Engine` et sans transmettre d’en-tête `Authorization`.
 
-La publication automatique est désactivée par défaut. Avant son activation,
-confirmer que l’offre Jina retenue autorise l’utilisation prévue pour DFR.
-Les crédits gratuits présentés par Jina sont associés à une utilisation non
-commerciale, indiquée CC-BY-NC. Ils constituent un volume de crédits limité,
-auquel s’ajoutent les quotas du fournisseur. La compatibilité de cette offre
-avec l’exploitation du label doit donc être confirmée avant de la retenir.
-Les conditions du compte et de l’offre s’examinent au moment de ce choix.
-[Offres et conditions affichées par Jina Reader](https://jina.ai/reader/).
+Jina décrit l’usage Basic de Reader comme gratuit et invite à utiliser son API
+en production. Les appels sans clé restent soumis à une limite annoncée de
+20 requêtes par minute par adresse IP, vérifiée le 14 décembre 2026.
+[FAQ et quotas Reader](https://jina.ai/reader/),
+[README officiel de Reader](https://github.com/jina-ai/reader/blob/main/README.md).
 
-Vérification du 14 décembre 2026 : le pack Standard de l’API hébergée est adapté
-à ce volume. La grille affiche 50 USD pour un milliard de tokens. Le devis en
-euros présenté pour le compte affiche 47,50 EUR avant calcul des taxes, qui
-nécessite l’adresse de facturation. C’est une recharge de crédits, pas un
-abonnement mensuel de ce montant. Le Premium de 11 milliards à 500 USD n’est
-pas nécessaire pour la cadence prévue. La FAQ commerciale confirme que l’API
-hébergée ne demande pas de licence On-Prem distincte, son usage commercial étant
-couvert par les conditions du service avec inscription et paiement.
-[Tarifs](https://jina.ai/reader/#pricing),
-[FAQ commerciale](https://jina.ai/contact-sales/).
+Le workflow s’exécute sur `ubuntu-latest`, un runner GitHub standard. GitHub
+annonce la gratuité de ces runners pour les dépôts publics. Le job exige
+`github.event.repository.visibility == 'public'` et n’ajoute aucun stockage de
+cache ou d’artefacts Actions. Le fonctionnement retenu ajoute donc 0 € avec ce
+dépôt public et ce transport anonyme.
+[Facturation GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
-Le gratuit commercial reste non confirmé : les annonces générales de Reader
-gratuit en production ne lèvent pas explicitement la restriction non commerciale
-de la carte des crédits gratuits. La publication reste désactivée. Aucun pack
-n’a été acheté dans le cadre de cette vérification.
+Le workflow ne transmet aucun secret Jina. Un éventuel ancien secret
+`JINA_API_KEY` dans les paramètres du dépôt n’intervient plus dans son
+fonctionnement. Une demande d’authentification, une nouvelle offre incompatible,
+un quota atteint ou une source bloquée fait échouer la collecte et conserve le
+calendrier précédent. Aucun repli payant n’est prévu dans le programme.
 
-L’historique Jina mesure 324 514 tokens pour les deux appels Reader de l’essai.
-À quatre passages par jour sur trente jours, le même volume HTML représenterait
-38 941 680 tokens, soit environ 1,85 EUR de crédits au prix du devis, avant taxes.
-C’est une consommation estimée : les fiches événements supplémentaires, les
-relances et les variations de HTML augmentent ce montant. Le paiement initial
-reste celui du pack. La durée de validité du solde acheté n’est pas confirmée.
+## Activation et essais
 
-Pour un essai autorisé, enregistrer la clé dans le secret Actions
-`JINA_API_KEY`. Un essai manuel avec l’option `publish` décochée vérifie la
-collecte fraîche en mode `--dry-run`. L’essai échoue si la clé est absente, afin
-de distinguer ce contrôle d’une lecture du cache anonyme.
-
-La clé d’essai est configurée. L’essai authentifié du 14 décembre 2026 réussit
-avec deux pages lues, aucune date à venir et aucune écriture du flux.
-La [recette de mise en service](audit-2026-12-14/shotgun.md) conserve le résultat
-du workflow et ses limites.
-
-La variable de dépôt GitHub Actions `SHOTGUN_SYNC_ENABLED` doit ensuite recevoir
-la valeur exacte `true` pour activer les publications. Une valeur absente ou
+La variable de dépôt GitHub Actions `SHOTGUN_SYNC_ENABLED` doit recevoir la
+valeur exacte `true` pour activer les publications. Une valeur absente ou
 différente laisse les exécutions planifiées et les push exécuter les tests.
-Les essais manuels restent disponibles avec la variable désactivée.
+Les essais manuels restent disponibles avec la variable désactivée, tant que
+le dépôt est public.
 
-| Déclenchement | Activation | Résultat |
+Dans Actions, ouvrir « Synchronisation des événements Shotgun », puis « Run
+workflow ». L’option `publish` est décochée par défaut. Ce mode lance une
+collecte fraîche en simulation, avec `--dry-run`, sans écrire le JSON ni créer
+de commit. Les lancements manuels lisent aussi une archive publique de référence
+pour vérifier le transport et le décodage complet d’une fiche JSON-LD, même en
+l’absence de prochaine date. Ce contrôle supplémentaire ne publie pas l’archive
+et ne s’exécute pas lors des passages planifiés. La recette de mise en service
+consigne les essais et leurs limites.
+[Recette de mise en service](audit-2026-12-14/shotgun.md).
+
+| Déclenchement | Activation | Résultat dans le dépôt public |
 | --- | --- | --- |
 | Planification ou push | Variable absente ou différente de `true` | Tests du collecteur et du calendrier |
 | Planification ou push | Variable `true` | Tests, collecte fraîche et publication si changement |
@@ -78,11 +62,9 @@ Les essais manuels restent disponibles avec la variable désactivée.
 ## Fréquence et publication
 
 Le workflow `.github/workflows/shotgun-events.yml` est planifié toutes les six
-heures, à la minute 41, en UTC. Il peut aussi être lancé depuis l’onglet Actions
-de GitHub avec « Run workflow ». L’option `publish` est décochée par défaut.
-Les modifications du collecteur, du lecteur de flux ou de ce workflow
-déclenchent également une exécution sur `main`. La collecte planifiée et sa
-publication suivent la condition d’activation décrite plus haut.
+heures, à la minute 41, en UTC. Les modifications du collecteur, du lecteur de
+flux ou de ce workflow déclenchent également une exécution sur `main`.
+Les conditions d’activation ci-dessus déterminent les opérations exécutées.
 
 | Fuseau | Heures prévues |
 | --- | --- |
@@ -96,21 +78,19 @@ sans activité dans le dépôt. Leur état se vérifie dans Actions, où ils peu
 être réactivés. [Planification GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
 Chaque exécution récupère la version actuelle de `main` et lance les tests du
-collecteur et du calendrier. Les conditions du tableau déterminent ensuite la
-collecte, sa simulation ou sa publication. Le jeton temporaire
-`GITHUB_TOKEN` donne le droit `contents: write` au seul job de synchronisation.
-Les commandes Git ne préparent et ne committent que `data/events.json`.
-Les tests et les étapes Git n’héritent pas de `JINA_API_KEY`.
-Le groupe de concurrence empêche deux collectes de ce workflow de tourner en
-même temps. [Permissions du jeton GitHub](https://docs.github.com/en/actions/tutorials/authenticate-with-github_token),
+collecteur et du calendrier. Le jeton temporaire `GITHUB_TOKEN` donne le droit
+`contents: write` au seul job de synchronisation. Les commandes Git ne préparent
+et ne committent que `data/events.json`. Le groupe de concurrence empêche deux
+collectes de ce workflow de tourner en même temps.
+[Permissions du jeton GitHub](https://docs.github.com/en/actions/tutorials/authenticate-with-github_token),
 [concurrence des exécutions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
 
 Si les événements sont identiques, le fichier et sa date `generated_at` sont
-conservés, et aucun commit n’est créé. La première collecte réussie crée le
-fichier même si les deux organisateurs n’ont aucun événement à venir.
-Le commit de données suit ensuite le circuit de publication Git vers Hostinger.
-La recette de mise en service doit vérifier que ce commit du bot arrive bien sur
-l’hébergement et que le JSON public correspond à celui de `main`.
+conservés, et aucun commit n’est créé. La première collecte réussie en mode
+publication crée le fichier même si les deux organisateurs n’ont aucun
+événement à venir. Le commit de données suit ensuite le circuit de publication
+Git vers Hostinger. La recette doit vérifier que ce commit du bot arrive bien
+sur l’hébergement et que le JSON public correspond à celui de `main`.
 
 Si `main` avance entre la collecte et le push, le workflow récupère la nouvelle
 version et tente de rejouer son commit de données dessus. Un conflit arrête
@@ -121,10 +101,12 @@ conservés par cette intégration Git.
 
 ## Données conservées et corrections
 
-Le document contient `schema_version: 1`, une date `generated_at` avec fuseau et
-la liste `events`. L’URL canonique d’une fiche Shotgun identifie l’événement.
-La collecte découvre les prochaines dates et relit les événements actifs,
-futurs ou terminés depuis moins de sept jours pour détecter les corrections.
+Les organisateurs autorisés correspondent aux URL Shotgun de
+`model/projects.php`. Le document généré contient `schema_version: 1`, une date
+`generated_at` avec fuseau et la liste `events`. L’URL canonique d’une fiche
+Shotgun identifie l’événement. La collecte découvre les prochaines dates et
+relit les événements actifs, futurs ou terminés depuis moins de sept jours pour
+détecter les corrections.
 
 Les statuts reconnus sont `scheduled`, `cancelled`, `postponed` et `rescheduled`.
 Les changements de date, de lieu et de statut sont transmis au calendrier.
@@ -140,25 +122,19 @@ laissent le fichier précédent disponible. Le lecteur du site garde le dernier
 flux valide sans expiration arbitraire. Si le fichier est absent ou invalide,
 les événements éditoriaux restent disponibles.
 
-Jina Reader annonce une limite anonyme de 20 requêtes par minute par adresse IP,
-vérifiée le 14 décembre 2026. Les réponses HTML fraîches exigent la clé configurée
-pour le moteur de rendu, avec les quotas correspondant au compte. Le collecteur
-espace ses appels de 3,2 secondes et limite chaque collecte à 40 requêtes,
-comprenant les deux pages d’organisateurs et les fiches événements. L’exécution
-s’arrête si ce plafond est insuffisant. Les refus d’authentification, les quotas
-du fournisseur et la durée maximale de l’exécution sont traités comme des
-échecs de collecte, avec conservation du calendrier publié.
-La dépendance à la structure HTML publique et aux données structurées des
-fiches reste à surveiller. Une erreur de collecte doit être examinée dans
-Actions avant une relance. [Quotas Jina Reader](https://jina.ai/reader/).
+Le collecteur espace ses appels de 3,2 secondes et limite chaque collecte à
+40 requêtes, comprenant les deux pages d’organisateurs et les fiches événements.
+L’exécution s’arrête si ce plafond est insuffisant. Les IP partagées des runners
+peuvent aussi rencontrer le quota anonyme. La dépendance à la structure des pages
+et aux données structurées reste à surveiller. Les échecs de collecte sont à
+examiner dans Actions avant une relance.
 
 ## Vérification et reprise
 
-Depuis la racine du dépôt, avec PHP CLI et les extensions cURL, DOM et JSON,
-exécuter les contrôles puis une simulation. Pour la publication ou une
-vérification de fraîcheur, la variable d’environnement `JINA_API_KEY` doit être
-fournie par un environnement privé autorisé. Les tests utilisent un transport
-simulé.
+Depuis la racine du dépôt, avec PHP CLI et les extensions cURL, ctype et JSON,
+exécuter les contrôles puis une simulation. Les tests utilisent un transport
+simulé. La simulation réseau utilise le même transport Basic anonyme que la
+publication.
 
 ```bash
 php scripts/shotgun/tests.php
@@ -166,18 +142,22 @@ php scripts/tests-events.php
 php scripts/shotgun/sync.php --output=data/events.json --dry-run
 ```
 
-Sans clé, `--dry-run` peut lire les réponses anonymes en cache avec une tolérance
-d’une heure. Sa sortie indique `source_mode: anonymous_cache`. Ce mode permet de
-diagnostiquer le parseur et ne valide pas la fraîcheur des dates. La publication
-locale du JSON se fait avec la même commande sans `--dry-run`, avec la clé.
+La publication locale du JSON se fait avec la même commande sans `--dry-run`.
 Les codes de sortie sont 0 pour une collecte réussie, une absence de changement
 ou une simulation réussie, 1 pour un échec de collecte ou de validation, et 2
 pour des options invalides.
 
-Après une exécution, vérifier son résultat dans Actions, puis comparer les
-événements et le JSON de `main` avec le site public. Une date `generated_at`
-ancienne peut correspondre à un calendrier inchangé. Le résultat des exécutions
-GitHub permet de distinguer cette situation d’une collecte en échec.
+Pour un essai manuel, contrôler la sortie `mode: dry-run`, `written: false`,
+`source_mode: anonymous_fresh` et le résultat de lecture des sources. Le mode
+de transport déclaré décrit la requête effectuée. La validation des identités,
+des sections et des champs
+reçus vérifie que la réponse est exploitable. L’absence de date à venir ne
+prouve pas à elle seule le bon fonctionnement de l’import d’une nouvelle fiche.
+
+Après une publication, comparer les événements et le JSON de `main` avec le site
+public. Une date `generated_at` ancienne peut correspondre à un calendrier
+inchangé. Le résultat des exécutions GitHub permet de distinguer cette situation
+d’une collecte en échec.
 
 En cas d’erreur persistante, conserver `data/events.json`, consulter la cause
 dans les journaux du workflow et corriger le parseur ou la configuration

@@ -18,19 +18,18 @@ function failsShotgun(callable $action, string $message): void
 }
 function venueFixture(string $organizer, array $urls = [], bool $empty = true): string
 {
-    $structured = json_encode(['@type' => 'EntertainmentBusiness', 'url' => $organizer], JSON_HEX_TAG);
     $content = '';
-    foreach ($urls as $url) { $content .= '<a href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '">Une soirée</a>'; }
-    if ($urls === [] && $empty) { $content = "<p>Il n'y a actuellement aucun évènement à venir.</p>"; }
-    return '<html><head><title>Shotgun</title><script type="application/ld+json">' . $structured . '</script></head><body>'
-        . '<div><h2>Évènements à venir</h2>' . $content . '</div>'
-        . '<div><h2>Évènements passés</h2><a href="/fr/events/archive-ancienne">Archive</a></div></body></html>';
+    foreach ($urls as $url) { $content .= '[Une soirée](' . $url . ")\n"; }
+    if ($urls === [] && $empty) { $content = "Il n'y a actuellement aucun évènement à venir.\n"; }
+    $name = dfrShotgunOrganizers()[$organizer] ?? 'Organisateur inconnu';
+    return 'Title: Prochains évènements de ' . $name . " · Shotgun\n\nURL Source: " . $organizer
+        . "\n\nMarkdown Content:\nÉvènements à venir\n------------------\n\n" . $content
+        . "\nÉvènements passés\n-----------------\n\n[Archive](/fr/events/archive-ancienne)\n";
 }
 function eventFixture(array $event): string
 {
-    return '<html><head><title>Édition DFR</title><script type="application/ld+json">'
-        . json_encode($event, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
-        . '</script></head><body><h1>Édition DFR</h1></body></html>';
+    return json_encode(['@type' => 'Brand', 'name' => 'Shotgun'], JSON_THROW_ON_ERROR) . "\n"
+        . json_encode($event, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
 }
 
 $red = 'https://shotgun.live/fr/venues/the-red-night';
@@ -57,10 +56,17 @@ failsShotgun(fn() => shotgunUpcomingUrls(venueFixture($coeur), $red), 'Une autre
 failsShotgun(fn() => shotgunUpcomingUrls(venueFixture($red, [], false), $red), 'Une liste incomplète ne vaut pas absence de nouvelles dates.');
 failsShotgun(fn() => shotgunUpcomingUrls(str_replace('Évènements à venir', 'Chargement', venueFixture($red)), $red), 'Une section manquante est refusée.');
 failsShotgun(fn() => shotgunUpcomingUrls(venueFixture($red, ['https://evil.example/fr/events/edition-dfr-test']), $red), 'Une adresse de fiche externe est refusée.');
-failsShotgun(fn() => shotgunUpcomingUrls(str_replace('</h2>', '</h2><button>Voir plus</button>', $discovery), $red), 'Une liste paginée est refusée pour éviter une collecte partielle.');
-failsShotgun(fn() => shotgunUpcomingUrls(str_replace('<title>Shotgun</title>', '<title>Vercel Security Checkpoint</title>', $emptySources[$red]), $red), 'Un checkpoint servi en faux HTTP 200 est refusé.');
-failsShotgun(fn() => shotgunUpcomingUrls(str_replace('</h2>', "</h2><p>Il n'y a actuellement aucun évènement à venir.</p>", $discovery), $red), 'Une source contradictoire est refusée.');
-failsShotgun(fn() => shotgunDocument(str_repeat('x', DFR_SHOTGUN_MAX_HTML_BYTES + 1)), 'Une réponse trop volumineuse est refusée.');
+failsShotgun(fn() => shotgunUpcomingUrls(str_replace("Évènements à venir\n", "Évènements à venir\nVoir plus\n", $discovery), $red), 'Une liste paginée est refusée pour éviter une collecte partielle.');
+failsShotgun(fn() => shotgunUpcomingUrls("Title: Vercel Security Checkpoint\n" . $emptySources[$red], $red), 'Un checkpoint servi en faux HTTP 200 est refusé.');
+failsShotgun(fn() => shotgunUpcomingUrls(str_replace("Évènements à venir\n", "Évènements à venir\nIl n'y a actuellement aucun évènement à venir.\n", $discovery), $red), 'Une source contradictoire est refusée.');
+failsShotgun(fn() => shotgunCheckSource(str_repeat('x', DFR_SHOTGUN_MAX_SOURCE_BYTES + 1)), 'Une réponse trop volumineuse est refusée.');
+failsShotgun(fn() => shotgunUpcomingUrls(str_replace('URL Source: ' . $red, 'URL Source: https://evil.example/venues/the-red-night', $emptySources[$red]), $red), 'Une provenance de réponse différente est refusée.');
+failsShotgun(fn() => shotgunUpcomingUrls(str_replace('Title: Prochains évènements de The Red Night', 'Title: Connexion', $emptySources[$red]), $red), 'Une page de connexion ne remplace pas un organisateur.');
+failsShotgun(fn() => shotgunUpcomingUrls(venueFixture($red, [], false) . "\nIl n'y a actuellement aucun évènement à venir.\n", $red), 'Un message vide hors de la section des prochaines dates est ignoré.');
+checkShotgun(shotgunUpcomingUrls(str_replace("Évènements à venir\n------------------", '## Évènements à venir', $discovery), $red) === [$url], 'Les titres Markdown préfixés sont également reconnus.');
+foreach (['Target URL returned error 429: Too Many Requests', 'This is a cached snapshot from yesterday', 'This page may not be fully loaded'] as $warning) {
+    failsShotgun(fn() => shotgunUpcomingUrls(str_replace('Markdown Content:', 'Warning: ' . $warning . "\n\nMarkdown Content:", $emptySources[$red]), $red), 'Un avertissement de source invalide interdit un faux succès.');
+}
 
 $parsed = shotgunParseEvent(eventFixture($source), $url);
 checkShotgun($parsed['organizer'] === $red && $parsed['project'] === 'The Red Night' && $parsed['url'] === $url, 'L’identité de la fiche est vérifiée et détermine le projet.');
@@ -72,6 +78,11 @@ checkShotgun($parsed['lineup'] === 'Artiste DFR', 'La programmation reprend les 
 $withoutPerformers = $source; unset($withoutPerformers['performer']);
 checkShotgun(shotgunParseEvent(eventFixture($withoutPerformers), $url)['lineup'] === '', 'Une programmation absente reste vide.');
 checkShotgun(shotgunParseEvent(eventFixture(['@graph' => [$source]]), $url)['url'] === $url, 'Une fiche JSON-LD dans un graphe est reconnue.');
+checkShotgun(shotgunParseEvent(json_encode($source, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR), $url)['url'] === $url, 'Le JSON-LD peut être mis en forme sur plusieurs lignes.');
+$withBraces = array_replace($source, ['description' => 'Accolades { et } dans le texte, guillemets "DFR" et antislash \\.']);
+checkShotgun(shotgunParseEvent(eventFixture($withBraces), $url)['description'] === $withBraces['description'], 'Le découpage JSON respecte les chaînes et leurs échappements.');
+failsShotgun(fn() => shotgunParseEvent(substr(eventFixture($source), 0, -5), $url), 'Une fiche JSON-LD tronquée est refusée.');
+failsShotgun(fn() => shotgunParseEvent('Message de service ' . eventFixture($source), $url), 'Un message de service ne vaut pas une fiche JSON-LD valide.');
 foreach (['EventCancelled' => 'cancelled', 'EventPostponed' => 'postponed', 'EventRescheduled' => 'rescheduled'] as $schemaStatus => $status) {
     checkShotgun(shotgunParseEvent(eventFixture(array_replace($source, ['eventStatus' => 'https://schema.org/' . $schemaStatus])), $url)['status'] === $status, 'Le statut explicite est conservé : ' . $status);
 }
@@ -147,6 +158,8 @@ try {
     checkShotgun(!shotgunSyncFile($output, $fetchNew, false, $now->modify('+1 day'))['written'] && file_get_contents($output) === $before, 'Une relecture identique ne republie pas une édition.');
     failsShotgun(fn() => shotgunSyncFile($output, static fn(string $target): string => $target === $red ? venueFixture($red) : throw new RuntimeException('Panne synthétique.'), false, $now), 'Une panne de source fait échouer toute la synchronisation.');
     checkShotgun(file_get_contents($output) === $before, 'La panne conserve intégralement le dernier flux valide.');
+    failsShotgun(fn() => shotgunSyncFile($output, static fn(string $target): string => str_replace('Markdown Content:', "Warning: Target URL returned error 429: Too Many Requests\n\nMarkdown Content:", $emptySources[$target]), false, $now), 'Un avertissement HTTP de l’origine fait échouer la synchronisation.');
+    checkShotgun(file_get_contents($output) === $before, 'Un avertissement de l’origine conserve le dernier flux valide.');
     failsShotgun(fn() => shotgunPublishEvents($output, ['schema_version' => 0]), 'Une publication invalide est refusée.');
     checkShotgun(file_get_contents($output) === $before, 'Un flux invalide ne remplace pas le fichier existant.');
 
@@ -166,10 +179,10 @@ try {
 }
 
 $captureDirectory = __DIR__ . '/../../.deploy/shotgun-source-check';
-if (is_file($captureDirectory . '/red-night-html.txt') && is_file($captureDirectory . '/coeur-meurtri-html.txt') && is_file($captureDirectory . '/event-html.txt')) {
-    checkShotgun(shotgunUpcomingUrls(file_get_contents($captureDirectory . '/red-night-html.txt'), $red) === [], 'La capture réelle The Red Night confirme zéro prochaine date.');
-    checkShotgun(shotgunUpcomingUrls(file_get_contents($captureDirectory . '/coeur-meurtri-html.txt'), $coeur) === [], 'La capture réelle Cœur Meurtri confirme zéro prochaine date.');
-    $actual = shotgunParseEvent(file_get_contents($captureDirectory . '/event-html.txt'), 'https://shotgun.live/fr/events/the-red-night-open-air-gratuit');
+if (is_file($captureDirectory . '/anonymous-red-night.txt') && is_file($captureDirectory . '/anonymous-coeur-meurtri.txt') && is_file($captureDirectory . '/anonymous-event.txt')) {
+    checkShotgun(shotgunUpcomingUrls(file_get_contents($captureDirectory . '/anonymous-red-night.txt'), $red) === [], 'La capture anonyme The Red Night confirme zéro prochaine date.');
+    checkShotgun(shotgunUpcomingUrls(file_get_contents($captureDirectory . '/anonymous-coeur-meurtri.txt'), $coeur) === [], 'La capture anonyme Cœur Meurtri confirme zéro prochaine date.');
+    $actual = shotgunParseEvent(file_get_contents($captureDirectory . '/anonymous-event.txt'), 'https://shotgun.live/fr/events/the-red-night-open-air-gratuit');
     checkShotgun($actual['organizer'] === $red && $actual['venue'] === 'Parc des Merlettes · Toulouse'
         && $actual['start'] === '2026-08-07T13:30:00+00:00' && str_contains($actual['date'], '15h30'), 'La fiche historique réelle fournit organisateur, lieu et dates avec conversion Paris.');
 }

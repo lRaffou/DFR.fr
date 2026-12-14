@@ -17,11 +17,11 @@ try {
         throw new InvalidArgumentException('Utiliser php scripts/shotgun/sync.php [--output=data/events.json] [--dry-run].');
     }
     $reader = null;
-    $report = shotgunSyncFile($output, static function (string $url) use (&$reader, $dryRun): string {
-        $reader ??= shotgunReader($dryRun);
+    $report = shotgunSyncFile($output, static function (string $url) use (&$reader): string {
+        $reader ??= shotgunReader();
         return $reader($url);
     }, $dryRun);
-    $report['source_mode'] = getenv('JINA_API_KEY') ? 'browser_fresh' : 'anonymous_cache';
+    $report['source_mode'] = 'anonymous_fresh';
     echo json_encode($report, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n";
 } catch (InvalidArgumentException $error) {
     fwrite(STDERR, $error->getMessage() . "\n");

@@ -4,7 +4,7 @@ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require_once __DIR__ . '/../../model/events-feed.php';
 
 const DFR_SHOTGUN_MAX_REQUESTS = 40;
-const DFR_SHOTGUN_MAX_HTML_BYTES = 3 * 1024 * 1024;
+const DFR_SHOTGUN_MAX_SOURCE_BYTES = 3 * 1024 * 1024;
 
 function shotgunText(mixed $value, int $limit = 12000): string
 {
@@ -21,84 +21,91 @@ function shotgunText(mixed $value, int $limit = 12000): string
     return $text;
 }
 
-function shotgunDocument(string $html): DOMDocument
+function shotgunCheckSource(string $text): void
 {
-    if (strlen($html) > DFR_SHOTGUN_MAX_HTML_BYTES || stripos($html, '<html') === false
-        || stripos($html, 'Vercel Security Checkpoint') !== false) {
+    if ($text === '' || strlen($text) > DFR_SHOTGUN_MAX_SOURCE_BYTES
+        || stripos($text, 'Vercel Security Checkpoint') !== false || str_contains($text, 'AuthenticationRequiredError')) {
         throw new RuntimeException('La source Shotgun est incomplète ou affiche un contrôle d’accès.');
     }
-    $document = new DOMDocument();
-    $previous = libxml_use_internal_errors(true);
-    try {
-        if (!$document->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
-            throw new RuntimeException('Le HTML Shotgun est invalide.');
-        }
-    } finally {
-        libxml_clear_errors();
-        libxml_use_internal_errors($previous);
+    $header = explode('Markdown Content:', $text, 2)[0];
+    if (preg_match('/(?:\A|\R)Warning:[^\r\n]*(?:\b[45]\d{2}\b|cached|cache|incomplete|not (?:be )?fully loaded|captcha|blocked|failed)/iu', $header)) {
+        throw new RuntimeException('Reader signale une erreur, un cache de secours ou une source incomplète.');
     }
-    return $document;
 }
 
-function shotgunStructuredItems(DOMDocument $document): array
+function shotgunStructuredItems(string $text): array
 {
+    shotgunCheckSource($text);
     $items = [];
-    foreach ((new DOMXPath($document))->query('//script[@type="application/ld+json"]') as $script) {
-        try { $pending = [json_decode($script->textContent, true, 32, JSON_THROW_ON_ERROR)]; }
+    $start = null;
+    $depth = 0;
+    $quoted = false;
+    $escaped = false;
+    for ($index = 0, $length = strlen($text); $index < $length; $index++) {
+        $character = $text[$index];
+        if ($start === null) {
+            if (ctype_space($character)) { continue; }
+            if ($character !== '{' && $character !== '[') { throw new RuntimeException('La source JSON-LD Shotgun contient du texte inattendu.'); }
+            $start = $index;
+        }
+        if ($quoted) {
+            if ($escaped) { $escaped = false; }
+            elseif ($character === '\\') { $escaped = true; }
+            elseif ($character === '"') { $quoted = false; }
+            continue;
+        }
+        if ($character === '"') { $quoted = true; }
+        elseif ($character === '{' || $character === '[') { $depth++; }
+        elseif ($character === '}' || $character === ']') { $depth--; }
+        if ($depth > 32 || $depth < 0) { throw new RuntimeException('La structure JSON-LD Shotgun est invalide.'); }
+        if ($depth !== 0) { continue; }
+        try { $pending = [json_decode(substr($text, $start, $index - $start + 1), true, 32, JSON_THROW_ON_ERROR)]; }
         catch (JsonException $error) { throw new RuntimeException('Les données structurées Shotgun sont invalides.'); }
         for ($position = 0; $position < count($pending); $position++) {
-            if (count($pending) > 100) { throw new RuntimeException('Trop de données structurées Shotgun.'); }
+            if (count($pending) + count($items) > 100) { throw new RuntimeException('Trop de données structurées Shotgun.'); }
             $item = $pending[$position];
             if (!is_array($item)) { continue; }
             if (array_is_list($item)) { array_push($pending, ...$item); continue; }
             if (isset($item['@type'])) { $items[] = $item; }
             if (is_array($item['@graph'] ?? null)) { array_push($pending, ...array_values($item['@graph'])); }
         }
+        $start = null;
     }
+    if ($start !== null || $items === []) { throw new RuntimeException('La source JSON-LD Shotgun est vide ou tronquée.'); }
     return $items;
 }
 
-function shotgunUpcomingUrls(string $html, string $organizerUrl): array
+function shotgunUpcomingUrls(string $markdown, string $organizerUrl): array
 {
     if (!isset(dfrShotgunOrganizers()[$organizerUrl])) { throw new RuntimeException('Organisateur Shotgun inconnu.'); }
-    $document = shotgunDocument($html);
-    $identified = false;
-    foreach (shotgunStructuredItems($document) as $item) {
-        if (in_array('EntertainmentBusiness', (array) ($item['@type'] ?? []), true) && ($item['url'] ?? null) === $organizerUrl) {
-            $identified = true;
-        }
+    shotgunCheckSource($markdown);
+    if (!preg_match('~(?:\A|\R)URL Source: ' . preg_quote($organizerUrl, '~') . '\h*(?:\R|$)~u', $markdown)
+        || !preg_match('/\ATitle: ([^\r\n]+)\R/u', $markdown, $title)) {
+        throw new RuntimeException('L’identité de la page organisateur Shotgun est absente.');
     }
-    if (!$identified) { throw new RuntimeException('L’identité de la page organisateur Shotgun est absente.'); }
-    $xpath = new DOMXPath($document);
-    $sections = [];
-    foreach ($xpath->query('//h2') as $heading) {
-        if (in_array(shotgunText($heading->textContent, 100), ['Évènements à venir', 'Événements à venir'], true)) {
-            $sections[] = $heading->parentNode;
-        }
+    $normalizeName = static fn(string $value): string => strtolower(strtr($value, ['œ' => 'oe', 'Œ' => 'OE']));
+    if (!str_contains($normalizeName($title[1]), $normalizeName(dfrShotgunOrganizers()[$organizerUrl]))) {
+        throw new RuntimeException('Le titre de la page Shotgun ne correspond pas à l’organisateur.');
     }
-    if (count($sections) !== 1 || $xpath->query('.//h2', $sections[0])->length !== 1) {
+    $upcomingCount = preg_match_all('/(?:\A|\R)(?:#{1,6}\h*)?Év[èé]nements? à venir\h*(?:\R|$)/u', $markdown, $upcoming, PREG_OFFSET_CAPTURE);
+    $pastCount = preg_match_all('/(?:\A|\R)(?:#{1,6}\h*)?Év[èé]nements? passés\h*(?:\R|$)/u', $markdown, $past, PREG_OFFSET_CAPTURE);
+    if ($upcomingCount !== 1 || $pastCount !== 1 || $past[0][0][1] <= $upcoming[0][0][1]) {
         throw new RuntimeException('La section des prochaines dates Shotgun est absente ou ambiguë.');
     }
-    $section = $sections[0];
-    foreach ($xpath->query('.//button | .//a', $section) as $control) {
-        if (in_array(shotgunText($control->textContent, 1000), ['Voir plus', 'Afficher plus', 'See more', 'Load more'], true)) {
-            throw new RuntimeException('La liste Shotgun est paginée. Collecte interrompue pour préserver son exhaustivité.');
-        }
+    $begin = $upcoming[0][0][1] + strlen($upcoming[0][0][0]);
+    $section = substr($markdown, $begin, $past[0][0][1] - $begin);
+    if (preg_match('/(?:\A|\R)\h*(?:\[)?(?:Button:\h*)?(?:Voir plus|Afficher plus|See more|Load more)(?:\]|\h|\R|$)/u', $section)) {
+        throw new RuntimeException('La liste Shotgun est paginée. Collecte interrompue pour préserver son exhaustivité.');
     }
     $urls = [];
-    foreach ($xpath->query('.//a[@href]', $section) as $link) {
-        $href = $link->getAttribute('href');
+    preg_match_all('~\]\((https://[^\s)]+|/[^\s)]+)\)~u', $section, $links);
+    foreach ($links[1] as $href) {
         if (str_starts_with($href, '/')) { $href = 'https://shotgun.live' . $href; }
         $url = dfrShotgunEventUrl($href);
         if ($url !== null) { $urls[$url] = true; }
         elseif (str_contains($href, '/events/')) { throw new RuntimeException('Une adresse d’événement Shotgun est invalide.'); }
     }
-    $empty = false;
-    foreach ($xpath->query('.//p', $section) as $paragraph) {
-        if (in_array(shotgunText($paragraph->textContent, 1000), [
-            "Il n'y a actuellement aucun évènement à venir.", "Il n'y a actuellement aucun événement à venir.",
-        ], true)) { $empty = true; }
-    }
+    $empty = preg_match("/Il n['’]y a actuellement aucun év[èé]nement à venir\./u", $section) === 1;
     if (($urls === []) !== $empty) { throw new RuntimeException('La liste des prochaines dates Shotgun est incomplète ou contradictoire.'); }
     return array_keys($urls);
 }
@@ -116,11 +123,10 @@ function shotgunDate(mixed $value): DateTimeImmutable
     } catch (Exception $error) { throw new RuntimeException('Date Shotgun invalide.'); }
 }
 
-function shotgunParseEvent(string $html, string $sourceUrl): array
+function shotgunParseEvent(string $text, string $sourceUrl): array
 {
     $sourceUrl = dfrShotgunEventUrl($sourceUrl) ?? throw new RuntimeException('Adresse de fiche Shotgun invalide.');
-    $document = shotgunDocument($html);
-    $matches = array_values(array_filter(shotgunStructuredItems($document), static fn(array $item): bool =>
+    $matches = array_values(array_filter(shotgunStructuredItems($text), static fn(array $item): bool =>
         in_array('MusicEvent', (array) ($item['@type'] ?? []), true) || in_array('Event', (array) ($item['@type'] ?? []), true)));
     if (count($matches) !== 1 || dfrShotgunEventUrl($matches[0]['url'] ?? null) !== $sourceUrl) {
         throw new RuntimeException('La fiche Shotgun ne contient pas l’événement demandé.');
@@ -200,40 +206,35 @@ function shotgunCollectEvents(?array $previous, callable $fetch, ?DateTimeImmuta
     return $feed;
 }
 
-function shotgunReader(bool $dryRun = false): Closure
+function shotgunReader(): Closure
 {
     if (!extension_loaded('curl')) { throw new RuntimeException('PHP cURL est requis pour la collecte Shotgun.'); }
-    $key = getenv('JINA_API_KEY') ?: '';
-    if (strlen($key) > 5000 || str_contains($key, "\r") || str_contains($key, "\n")) { throw new RuntimeException('La configuration Jina est invalide.'); }
-    if ($key === '' && !$dryRun) { throw new RuntimeException('JINA_API_KEY est nécessaire pour publier une collecte HTML fraîche.'); }
-    $headers = ['X-Return-Format: html', 'Accept: text/html'];
-    if ($key !== '') {
-        $headers = [...$headers, 'Authorization: Bearer ' . $key, 'X-Respond-With: html', 'X-Engine: browser',
-            'X-Respond-Timing: resource-idle', 'X-Timeout: 20', 'X-Cache-Tolerance: 0'];
-    } else { $headers[] = 'X-Cache-Tolerance: 3600'; }
     $requests = 0;
     $lastStart = 0.0;
     $deadline = hrtime(true) / 1e9 + 480;
-    return static function (string $sourceUrl) use (&$requests, &$lastStart, $deadline, $headers): string {
-        if (!isset(dfrShotgunOrganizers()[$sourceUrl]) && dfrShotgunEventUrl($sourceUrl) !== $sourceUrl) {
+    return static function (string $sourceUrl) use (&$requests, &$lastStart, $deadline): string {
+        $isOrganizer = isset(dfrShotgunOrganizers()[$sourceUrl]);
+        if (!$isOrganizer && dfrShotgunEventUrl($sourceUrl) !== $sourceUrl) {
             throw new RuntimeException('Adresse source Shotgun refusée.');
         }
+        $headers = ['X-Cache-Tolerance: 0', 'X-Timeout: 20', 'Accept: text/plain', 'X-Respond-With: ' . ($isOrganizer ? 'markdown' : 'text')];
+        if (!$isOrganizer) { $headers[] = 'X-Target-Selector: script[type="application/ld+json"]'; }
         if (++$requests > DFR_SHOTGUN_MAX_REQUESTS) { throw new RuntimeException('Budget de requêtes Shotgun dépassé.'); }
         $wait = max(0, $lastStart + 3.2 - hrtime(true) / 1e9);
         if ($wait > 0) { usleep((int) ceil($wait * 1e6)); }
         $remaining = $deadline - hrtime(true) / 1e9;
         if ($remaining < 1) { throw new RuntimeException('La durée maximale de collecte Shotgun est dépassée.'); }
         $lastStart = hrtime(true) / 1e9;
-        $html = '';
+        $body = '';
         $curl = curl_init('https://r.jina.ai/' . $sourceUrl);
         curl_setopt_array($curl, [
             CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
-            CURLOPT_CONNECTTIMEOUT => min(8, (int) ceil($remaining)), CURLOPT_TIMEOUT => min(30, (int) ceil($remaining)),
+            CURLOPT_CONNECTTIMEOUT => min(8, (int) ceil($remaining)), CURLOPT_TIMEOUT => min(35, (int) ceil($remaining)),
             CURLOPT_USERAGENT => 'DFR-Shotgun-Sync/1.0 (+https://daofamilyrecords.fr)',
             CURLOPT_HTTPHEADER => $headers,
-            CURLOPT_WRITEFUNCTION => static function ($handle, string $chunk) use (&$html): int {
-                if (strlen($html) + strlen($chunk) > DFR_SHOTGUN_MAX_HTML_BYTES) { return 0; }
-                $html .= $chunk;
+            CURLOPT_WRITEFUNCTION => static function ($handle, string $chunk) use (&$body): int {
+                if (strlen($body) + strlen($chunk) > DFR_SHOTGUN_MAX_SOURCE_BYTES) { return 0; }
+                $body .= $chunk;
                 return strlen($chunk);
             },
         ]);
@@ -242,7 +243,7 @@ function shotgunReader(bool $dryRun = false): Closure
         $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         curl_close($curl);
         if ($result === false || $status !== 200) { throw new RuntimeException('Collecte Shotgun interrompue (HTTP ' . $status . ').'); }
-        return $html;
+        return $body;
     };
 }
 
