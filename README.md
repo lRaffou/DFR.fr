@@ -1,9 +1,78 @@
 # DFR.fr
 
-Site PHP de Dao Family Records.
+Site de Dao Family Records, label de musique électronique à Toulouse. Les pages sont rendues en PHP, avec des modèles de contenu et du JavaScript pour les lecteurs, les fiches artistes et le contact.
 
-La configuration de la synchronisation Spotify est décrite dans
-[docs/spotify-playlist.md](docs/spotify-playlist.md).
+## Démarrer en local
 
-La publication sur Hostinger et ses vérifications sont décrites dans
-[docs/deploiement.md](docs/deploiement.md).
+Utiliser PHP 8.1 ou supérieur. L’extension cURL est nécessaire à la synchronisation Spotify. Node.js sert uniquement à contrôler la syntaxe JavaScript. Le site se lance sans installation de paquets.
+
+Depuis la racine du dépôt, lancer la commande suivante, puis ouvrir [la version locale](http://127.0.0.1:8000/).
+
+```sh
+php -S 127.0.0.1:8000 -t .
+```
+
+Le serveur PHP de développement ne lit pas `.htaccess`. Vérifier les redirections, les protections HTTP et les pages inconnues sous Apache ou directement sur Hostinger après publication. La page d’erreur reste consultable localement à `/controller/404.php`.
+
+## Où intervenir
+
+| Besoin | Sources |
+| --- | --- |
+| Contenu et coordonnées du label | `model/site.php` |
+| Artistes, biographies, cadrages, réseaux | `model/artists.php` |
+| Sorties éditoriales et fusion Spotify | `model/releases.seed.php`, `model/release-catalogue.php`, `model/releases.php` |
+| Filtres et pagination des sorties | `model/catalogue-filters.php`, `controller/album.php`, `view/viewAlbum.php` |
+| Éditions des événements et concepts | `model/events.php`, `model/projects.php`, `model/event-calendar.php` |
+| Sélection vidéo | `model/videos.php` |
+| Routes et métadonnées | `index.php`, `controller/`, `model/seo.php` |
+| Gabarits et éléments partagés | `view/`, `components/` |
+| Styles communs et styles par page | `css/style.css`, puis fichiers CSS spécialisés |
+| Lecteurs, fiches et e-mail | `js/script.js`, `js/scriptArtist.js`, `js/contact.js` |
+
+Les URL de fiches artistes restent partageables sous `/controller/artiste.php?artiste=SLUG`. Les liens du site les ouvrent dans la fiche intégrée à la page. Les paramètres utiles du catalogue sont `artiste`, `collaborations=1` et `page`.
+
+## Vérifier les changements
+
+Exécuter les contrôles métier concernés et la syntaxe des fichiers modifiés.
+
+```sh
+php scripts/tests-events.php
+php scripts/spotify/tests.php
+php scripts/tests-status.php
+node --check js/script.js
+node --check js/scriptArtist.js
+node --check js/contact.js
+```
+
+Pour un fichier PHP, utiliser `php -l CHEMIN`. Pour les parcours, vérifier la navigation, la fiche depuis l’accueil et Booking, le partage, les lecteurs, le contact imbriqué, Précédent/Suivant et les vues mobiles. Le Patron-Web v1.3.0 est la référence de la [revue du 14 décembre 2026](docs/audit-2026-12-14/rapport.md).
+
+## Données automatiques et services externes
+
+La playlist et le catalogue Spotify sont synchronisés quotidiennement par le serveur. La [procédure Spotify](docs/spotify-playlist.md) décrit les commandes, les quotas, les exclusions et la reconnexion du compte. Les secrets restent dans le dossier privé `.dfr-spotify`, voisin de `public_html` sur Hostinger.
+
+`data/releases.json` est généré en production et ignoré par Git. Une installation locale sans ce fichier utilise les sorties éditoriales de départ. Conserver le JSON du serveur lors des déploiements et retours de version.
+
+Les deux agendas de la page événements affichent les publications Shotgun des organisateurs. Les fiches natives DFR, leurs archives et le prochain événement de l’accueil sont calculés depuis `model/events.php`. Pour alimenter aussi ces composants depuis Shotgun, il faut un identifiant organisateur et un jeton de son API officielle, disponibles dans Smartboard. [Documentation Shotgun](https://support-pro.shotgun.live/hc/fr/articles/33561354477970-Trouvez-votre-ID-Organisateur-et-votre-jeton-API).
+
+## Surveillance et incidents
+
+Le workflow [Surveillance du site DFR](.github/workflows/site-health.yml) contrôle les sept pages publiques et la fraîcheur du catalogue toutes les six heures, à la minute 17 UTC. Il passe en échec si une page ne répond pas 200, si le JSON est invalide ou si sa publication remonte à plus de 36 heures. Il peut aussi être lancé depuis GitHub Actions. Les notifications de ses échecs suivent les préférences GitHub du compte. GitHub peut retarder une exécution planifiée et désactive les planifications des dépôts publics sans activité pendant 60 jours. [Règles GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+La même commande fonctionne localement sur un JSON téléchargé et sur Hostinger avec le dernier succès privé Spotify.
+
+```sh
+php scripts/status.php
+php scripts/status.php --catalogue-file=/CHEMIN/releases.json --max-age-hours=36
+```
+
+Les codes de sortie sont 0 pour les contrôles réussis, 1 pour un retard ou une erreur et 2 pour une option invalide. Sur Hostinger, le script retrouve le dossier privé automatiquement. Ailleurs, `--state-dir=/CHEMIN/PRIVE` permet de vérifier aussi `last-success.json`. Le workflow GitHub contrôle les données publiques et indique `not_checked` pour cet état privé.
+
+Lors d’une alerte, lire la sortie du workflow et celle de la tâche cron Hostinger. Vérifier la dernière publication du catalogue, le dernier succès privé, une éventuelle pause Spotify et l’autorisation du compte. Les fichiers de diagnostic restent privés. Les retards dus à un quota ne doivent pas déclencher des appels Spotify répétés.
+
+## Publication et reprise
+
+Le dépôt GitHub est relié au déploiement Hostinger. Pousser des commits cohérents sur `main`, puis contrôler le site réellement servi, ses ressources et les données générées. Les [notes de publication](docs/deploiement.md) conservent l’historique de l’installation et des sauvegardes.
+
+Pour annuler un lot, utiliser `git revert` sur son commit, vérifier le résultat et pousser le nouveau commit. Les sauvegardes et un exercice de restauration Hostinger restent à vérifier dans le compte d’hébergement.
+
+Le contact public est `Daofamilyrecords@gmail.com`. La gestion du site est assurée par Thao. Son identité complète d’éditeur et le statut de DFR doivent être confirmés pour finaliser les mentions légales. La page Informations et confidentialité présente les coordonnées connues et les services tiers utilisés.

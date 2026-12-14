@@ -1,0 +1,47 @@
+name: Surveillance du site DFR
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/site-health.yml'
+      - 'scripts/status.php'
+      - 'scripts/tests-status.php'
+
+permissions:
+  contents: read
+
+jobs:
+  public-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lire les sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Vérifier la commande de surveillance
+        run: php scripts/tests-status.php
+
+      - name: Vérifier les pages publiques
+        shell: bash
+        run: |
+          set -euo pipefail
+          for route in / /controller/artiste.php /controller/album.php /controller/video.php /controller/evenement.php /controller/booking.php /controller/informations.php; do
+            status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 20 --retry 2 "https://daofamilyrecords.fr$route")
+            if [ "$status" != 200 ]; then
+              echo "::error::La page $route répond $status."
+              exit 1
+            fi
+          done
+
+      - name: Contrôler la fraîcheur du catalogue publié
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 20 --retry 2 'https://daofamilyrecords.fr/data/releases.json' --output "$RUNNER_TEMP/dfr-releases.json"
+          php scripts/status.php --catalogue-file="$RUNNER_TEMP/dfr-releases.json" --max-age-hours=36
