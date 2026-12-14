@@ -1,6 +1,17 @@
 RewriteEngine On
 
+RewriteCond %{HTTP_HOST} ^www\.daofamilyrecords\.fr$ [NC]
+RewriteRule ^ https://daofamilyrecords.fr%{REQUEST_URI} [R=301,L,NE]
+
 # Le dépôt contient aussi les outils CLI et la documentation d'exploitation.
 RewriteRule ^(?:scripts|docs)(?:/|$) - [F,L]
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=86400" "expr=%{HTTPS} == 'on'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Content-Security-Policy "upgrade-insecure-requests; frame-ancestors 'self'"
+</IfModule>
 
 ErrorDocument 404 /controller/404.php
