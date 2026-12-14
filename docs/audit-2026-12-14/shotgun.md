@@ -32,6 +32,19 @@ Le lancement manuel est un essai sans écriture par défaut.
 - Absence de débordement vérifiée à 320 px sur événements et accueil.
 - Après retrait du fichier fictif, l’accueil ne contient plus l’événement de test.
 
+## Publication du code
+
+Le commit `d9b78d4` est poussé sur `main`. Le premier
+[passage GitHub Actions](https://github.com/lRaffou/DFR.fr/actions/runs/49272443238)
+réussit et confirme que les étapes de collecte et de publication restent
+ignorées tant que la variable d’activation est absente.
+
+Hostinger sert ensuite le nouveau lecteur `model/events-feed.php`. L’accueil et
+la page événements répondent HTTP 200, sans événement fictif. Le collecteur CLI
+reste inaccessible par HTTP (403). `data/events.json` est absent (404), ce qui
+est attendu avant la première collecte publiée. Cette vérification valide la
+livraison du code, sans valider le futur déploiement d’un commit de données du bot.
+
 ## Accès Jina et limites de mise en service
 
 Le compte d’essai Jina est créé avec le compte Google choisi par le propriétaire.
