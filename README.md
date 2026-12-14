@@ -52,7 +52,9 @@ La playlist et le catalogue Spotify sont synchronisés quotidiennement par le se
 
 `data/releases.json` est généré en production et ignoré par Git. Une installation locale sans ce fichier utilise les sorties éditoriales de départ. Conserver le JSON du serveur lors des déploiements et retours de version.
 
-Les deux agendas de la page événements affichent les publications Shotgun des organisateurs. Les fiches natives DFR, leurs archives et le prochain événement de l’accueil sont calculés depuis `model/events.php`. Pour alimenter aussi ces composants depuis Shotgun, il faut un identifiant organisateur et un jeton de son API officielle, disponibles dans Smartboard. [Documentation Shotgun](https://support-pro.shotgun.live/hc/fr/articles/33561354477970-Trouvez-votre-ID-Organisateur-et-votre-jeton-API).
+Les deux agendas de la page événements affichent les publications Shotgun des organisateurs. Les fiches natives DFR, leurs archives et le prochain événement de l’accueil sont calculés depuis `model/events.php`. L’import par l’API officielle de Shotgun demande un identifiant organisateur et un jeton disponibles dans Smartboard. [Documentation Shotgun](https://support-pro.shotgun.live/hc/fr/articles/33561354477970-Trouvez-votre-ID-Organisateur-et-votre-jeton-API).
+
+Une collecte des pages publiques constitue une autre voie. Le 14 décembre 2026, des requêtes anonymes via Jina Reader ont permis de lire les deux pages organisateur et le JSON-LD d’une édition Red Night, avec titre, dates, lieu, affiche et description. Cette lecture ajoute une dépendance externe et demande une validation stricte du contenu reçu. Son branchement automatique sur les cartes et l’accueil reste à réaliser. [Documentation Reader](https://jina.ai/reader/).
 
 ## Surveillance et incidents
 
