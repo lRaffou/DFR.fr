@@ -29,10 +29,15 @@ avec l’exploitation du label doit donc être confirmée avant de la retenir.
 Les conditions du compte et de l’offre s’examinent au moment de ce choix.
 [Offres et conditions affichées par Jina Reader](https://jina.ai/reader/).
 
-Après cette confirmation, enregistrer la clé dans le secret Actions
+Pour un essai autorisé, enregistrer la clé dans le secret Actions
 `JINA_API_KEY`. Un essai manuel avec l’option `publish` décochée vérifie la
 collecte fraîche en mode `--dry-run`. L’essai échoue si la clé est absente, afin
 de distinguer ce contrôle d’une lecture du cache anonyme.
+
+La clé d’essai est configurée. L’essai authentifié du 14 décembre 2026 réussit
+avec deux pages lues, aucune date à venir et aucune écriture du flux.
+La [recette de mise en service](audit-2026-12-14/shotgun.md) conserve le résultat
+du workflow et ses limites.
 
 La variable de dépôt GitHub Actions `SHOTGUN_SYNC_ENABLED` doit ensuite recevoir
 la valeur exacte `true` pour activer les publications. Une valeur absente ou

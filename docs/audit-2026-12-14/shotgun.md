@@ -48,14 +48,31 @@ livraison du code, sans valider le futur déploiement d’un commit de données 
 ## Accès Jina et limites de mise en service
 
 Le compte d’essai Jina est créé avec le compte Google choisi par le propriétaire.
-La clé a été obtenue par l’interface et reste privée. L’enregistrement dans le
-secret GitHub nécessite encore la connexion du propriétaire dans le navigateur.
+La clé a été obtenue par l’interface et enregistrée dans le secret Actions
+`JINA_API_KEY` du dépôt DFR.fr après la connexion du propriétaire. La confirmation
+« Repository secret added » et la présence du nom du secret ont été vérifiées.
 Le site public ne contient aucune clé et aucun calendrier fictif.
 
 Les réponses anonymes en cache permettaient de lire les deux pages organisateur
 et une édition Red Night. Le test sans cache a montré qu’une clé était nécessaire
-pour récupérer le HTML rendu par navigateur. Aucune collecte authentifiée fraîche
-ni publication automatique de données n’est encore validée dans cette recette.
+pour récupérer le HTML rendu par navigateur.
+
+L’[essai authentifié](https://github.com/lRaffou/DFR.fr/actions/runs/49273015197)
+du 14 décembre 2026 à 12 h 12, heure de Paris, réussit sur `f26936a` avec
+`publish=false` et la variable d’activation absente. Les 51 contrôles producteur
+et les 96 contrôles événements passent sur GitHub. Les deux pages organisateur
+sont lues avec le moteur navigateur et le cache désactivé. Elles ne contiennent
+aucune date à venir. Le rapport du collecteur est le suivant.
+
+```json
+{"mode":"dry-run","requests":2,"events":0,"changed":true,"written":false,"source_mode":"browser_fresh"}
+```
+
+`changed=true` indique que le premier fichier serait créé, même pour une liste
+vide. `written=false` confirme qu’il ne l’a pas été pendant l’essai. Toutes les
+étapes de publication sont ignorées. `main` reste sur `f26936a` après ce passage,
+l’accueil et la page événements répondent HTTP 200 et le JSON public reste absent
+(404). Aucune publication automatique de données n’est encore validée.
 
 La page tarifaire Jina affiche les crédits gratuits pour une utilisation non
 commerciale. L’offre adaptée à l’usage DFR reste à confirmer avant l’activation
@@ -68,7 +85,6 @@ collecte se vérifie dans GitHub Actions. Les annulations et reports reposent su
 les statuts structurés fournis par Shotgun. Les événements terminés depuis plus
 de sept jours restent archivés sans nouvelle lecture de leur fiche.
 
-La prochaine étape est l’essai manuel authentifié avec `publish=false`. Après
-confirmation de l’offre adaptée, la mise en service devra vérifier le premier
-commit de données créé par le bot et sa présence effective sur Hostinger.
+Après confirmation de l’offre adaptée, la mise en service devra vérifier le
+premier commit de données créé par le bot et sa présence effective sur Hostinger.
 Voir [la procédure d’exploitation](../shotgun-events.md).
