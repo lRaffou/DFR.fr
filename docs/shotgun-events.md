@@ -27,13 +27,17 @@ cache ou d’artefacts Actions. Le fonctionnement retenu ajoute donc 0 € avec 
 dépôt public et ce transport anonyme.
 [Facturation GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
-Le workflow ne transmet aucun secret Jina. Un éventuel ancien secret
-`JINA_API_KEY` dans les paramètres du dépôt n’intervient plus dans son
-fonctionnement. Une demande d’authentification, une nouvelle offre incompatible,
+Le workflow ne transmet aucun secret Jina. L’ancien secret
+`JINA_API_KEY` a été retiré des paramètres du dépôt lors de la mise en service
+gratuite. Une demande d’authentification, une nouvelle offre incompatible,
 un quota atteint ou une source bloquée fait échouer la collecte et conserve le
 calendrier précédent. Aucun repli payant n’est prévu dans le programme.
 
 ## Activation et essais
+
+La synchronisation est activée sur DFR. La première publication du bot et le
+fichier effectivement servi par Hostinger ont été vérifiés le 14 décembre 2026.
+Les deux pages organisateur n’annonçaient aucune prochaine date lors de ce passage.
 
 La variable de dépôt GitHub Actions `SHOTGUN_SYNC_ENABLED` doit recevoir la
 valeur exacte `true` pour activer les publications. Une valeur absente ou

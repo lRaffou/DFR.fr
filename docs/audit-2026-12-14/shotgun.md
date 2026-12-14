@@ -6,6 +6,80 @@ Les essais avec une clé décrits plus bas sont historiques et ne constituent
 plus la configuration à exploiter. La [procédure actuelle](../shotgun-events.md)
 décrit le transport gratuit et ses garde-fous.
 
+## Validation du mode Basic gratuit
+
+Le commit `13468fe` remplace le transport authentifié par les formats Basic
+anonymes : Markdown pour les organisateurs et texte JSON-LD ciblé pour les
+fiches, avec cache demandé à zéro. L’ancien transport HTML avec clé est retiré.
+Le secret GitHub `JINA_API_KEY` est supprimé et la liste des secrets est vide.
+La clé de compte Jina n’est pas révoquée ; elle n’intervient plus dans DFR.
+
+Les 64 contrôles du producteur et les 96 contrôles événements passent, ainsi
+que les trois vérifications de syntaxe des PHP modifiés. Deux revues
+indépendantes confirment l’absence de chemin authentifié ou payant. Une
+régression identifiée lors de la revue est corrigée : un avertissement HTTP,
+cache de secours ou source incomplète doit interrompre la collecte et laisser
+le dernier fichier identique.
+
+Le dépôt est vérifié public. Le job exige cette visibilité et utilise un runner
+standard sans cache ni artefact Actions. La
+[documentation GitHub](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+annonce ce fonctionnement gratuit. Jina annonce l’usage Basic gratuit et
+l’utilisation en production dans sa [FAQ](https://jina.ai/reader/) et son
+[README](https://github.com/jina-ai/reader/blob/main/README.md).
+
+L’[essai Basic complet](https://github.com/lRaffou/DFR.fr/actions/runs/49276296948)
+réussit depuis GitHub. La référence réelle Red Night est lue et décodée, avec
+début `2026-08-07T13:30:00+00:00`, fin `2026-08-08T21:30:00+00:00` et lieu
+`Parc des Merlettes · Toulouse`. Le contrôle ne publie pas cette archive.
+Les deux pages organisateur sont ensuite lues en simulation.
+
+```json
+{"mode":"dry-run","requests":2,"events":0,"changed":true,"written":false,"source_mode":"anonymous_fresh"}
+```
+
+La lecture HTTP directe de Shotgun depuis GitHub avait répondu 429/403
+([contrôle](https://github.com/lRaffou/DFR.fr/actions/runs/49274596851)). Le
+contrôle temporaire est retiré après ce diagnostic. Une lecture Basic locale
+a également rencontré un contrôle d’accès ; elle s’est arrêtée sans modifier
+de fichier. Les réponses bloquées restent donc une limite de disponibilité,
+avec conservation du calendrier et sans bascule vers une offre payante.
+
+## Activation et publication gratuites vérifiées
+
+La variable de dépôt `SHOTGUN_SYNC_ENABLED` vaut `true`. Un
+[premier essai de publication](https://github.com/lRaffou/DFR.fr/actions/runs/49276573625)
+a rencontré un contrôle d’accès et n’a rien publié. Les erreurs indiquent
+désormais l’URL publique de la source défaillante, sans son corps de réponse.
+Le contrôle de fiche de référence devient une option manuelle facultative,
+afin de réserver les passages normaux aux pages nécessaires au calendrier.
+
+Le [passage automatique suivant](https://github.com/lRaffou/DFR.fr/actions/runs/49277069766)
+réussit sur `642d748`, avec les 64 contrôles producteur et 96 contrôles événements.
+
+```json
+{"mode":"apply","requests":2,"events":0,"changed":true,"written":true,"source_mode":"anonymous_fresh"}
+```
+
+Le bot `github-actions[bot]` crée et pousse le commit `19e9770`, qui ajoute
+uniquement `data/events.json`. Le circuit Git vers Hostinger publie ce fichier.
+Le [JSON public](https://daofamilyrecords.fr/data/events.json) répond HTTP 200
+avec `Content-Type: application/json` et correspond au fichier Git, après
+normalisation des fins de ligne de la copie Windows. Sa date est
+`2026-12-14T11:35:43+00:00` et sa liste d’événements est vide, conformément aux
+deux organisateurs lus.
+
+L’accueil et la page événements répondent HTTP 200 sans événement fictif.
+Le consommateur valide le flux et conserve les 16 éditions éditoriales en
+archives, sans prochaine date. La chaîne collecte anonyme → validation → commit
+du bot → Hostinger → lecture PHP est donc vérifiée. Le rendu d’une nouvelle
+date future est couvert par le test local et les contrôles métier ; aucun
+événement futur réel n’est disponible pour l’observer en production aujourd’hui.
+
+La planification active reste `41 */6 * * *` en UTC. Aucune clé Jina, recharge de
+crédits, option payante ni nouvel abonnement n’est utilisé par ce fonctionnement.
+Le dernier cache valide est conservé si un passage est bloqué ou échoue.
+
 ## Périmètre livré
 
 Le collecteur CLI découvre les prochaines dates des deux organisateurs connus,
@@ -102,5 +176,5 @@ de sept jours restent archivés sans nouvelle lecture de leur fiche.
 
 Le propriétaire impose ensuite un budget supplémentaire de 0 EUR. Le mode
 authentifié est abandonné au profit du Basic anonyme gratuit. La mise en service
-doit encore vérifier le premier commit de données créé par le bot et sa présence
-effective sur Hostinger. Voir [la procédure d’exploitation](../shotgun-events.md).
+et le premier commit de données du bot sont validés dans les sections ci-dessus.
+Voir [la procédure d’exploitation](../shotgun-events.md).
