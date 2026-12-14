@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../model/event-calendar.php';
+require_once __DIR__ . '/../model/events-feed.php';
 require_once __DIR__ . '/../components/projects.php';
 
 function renderEventPoster(array $event): void
@@ -18,13 +19,14 @@ function renderEventPoster(array $event): void
 function renderEventArchiveCard(array $event, bool $past): string
 {
     $escape = static fn($value) => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+    $statusLabel = ['cancelled' => 'Annulé', 'postponed' => 'Reporté', 'rescheduled' => 'Date modifiée'][$event['status'] ?? 'scheduled'] ?? null;
     ob_start(); ?>
     <article class="dfrEventCard" data-project="<?= $escape($event['project']) ?>">
         <a class="dfrEventPoster" href="<?= $escape($event['image']) ?>" target="_blank" rel="noopener noreferrer" aria-label="Voir l’affiche de <?= $escape($event['project'] . ' — ' . $event['title']) ?>">
             <?php renderEventPoster($event); ?>
         </a>
         <div class="dfrEventContent">
-            <p class="dfrEyebrow"><?= $escape($event['project']) ?> · <?= $past ? 'Archive' : 'À venir / en cours' ?></p>
+            <p class="dfrEyebrow"><?= $escape($event['project']) ?> · <?= $past ? 'Archive' : 'À venir / en cours' ?><?php if ($statusLabel !== null): ?> · <strong><?= $statusLabel ?></strong><?php endif; ?></p>
             <h3><?= $escape($event['title']) ?></h3>
             <p class="dfrEventDate"><time datetime="<?= $escape($event['start']) ?>"><?= $escape($event['date']) ?></time></p>
             <p class="dfrEventVenue"><?= $escape($event['venue']) ?></p>
@@ -36,7 +38,9 @@ function renderEventArchiveCard(array $event, bool $past): string
             <summary><?= empty($event['media']) ? 'Programme' : 'Programme et retours' ?></summary>
             <div class="dfrEventDetailsBody">
                 <p><?= $escape($event['description']) ?></p>
-                <p class="dfrEventLineup"><strong>À l’affiche</strong> · <?= $escape($event['lineup']) ?></p>
+                <?php if ($event['lineup'] !== ''): ?>
+                    <p class="dfrEventLineup"><strong>À l’affiche</strong> · <?= $escape($event['lineup']) ?></p>
+                <?php endif; ?>
                 <?php if (!empty($event['media'])): ?>
                     <div class="dfrEventLinks">
                         <?php foreach ($event['media'] as $label => $url): ?>
@@ -52,7 +56,7 @@ function renderEventArchiveCard(array $event, bool $past): string
 
 function renderEvenement()
 {
-    $calendar = dfrEventCalendar(require __DIR__ . '/../model/events.php');
+    $calendar = dfrEventCalendar(dfrEvents());
     $projects = require __DIR__ . '/../model/projects.php';
     $shotgunProjects = array_filter($projects, static fn(array $project) => isset($project['links']['Shotgun']));
     $latestArchives = [];

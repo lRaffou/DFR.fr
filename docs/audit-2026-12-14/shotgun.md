@@ -1,0 +1,61 @@
+# Recette du calendrier Shotgun — 14 décembre 2026
+
+## Périmètre livré
+
+Le collecteur CLI découvre les prochaines dates des deux organisateurs connus,
+lit les fiches publiques via Jina Reader et produit un flux validé. Le lecteur
+PHP fusionne ce flux avec les archives éditoriales et alimente les cartes et le
+prochain rendez-vous de l’accueil. Les pages ne font aucun appel à Jina.
+
+La planification GitHub prévoit un passage toutes les six heures. La variable
+`SHOTGUN_SYNC_ENABLED` doit être exactement `true` pour autoriser collecte
+automatique et publication. Sans cette activation, les passages automatiques
+exécutent seulement les tests et signalent que la publication est désactivée.
+Le lancement manuel est un essai sans écriture par défaut.
+
+## Contrôles effectués
+
+- 54 contrôles producteur réussis localement, dont trois lectures conditionnelles
+  de captures publiques Shotgun conservées hors Git dans `.deploy`.
+- 96 contrôles du calendrier et du consommateur réussis.
+- Deux revues indépendantes croisées producteur/consommateur, sans P1/P2 établi.
+- Source vide explicite, source incomplète, faux HTTP 200 de contrôle d’accès,
+  organisateur inconnu, dates et images invalides vérifiés.
+- Déduplication, relecture des événements futurs et des sept derniers jours,
+  conservation des archives et du fichier précédent en cas d’erreur vérifiées.
+- Verrou, remplacement atomique, simulation sans écriture et passage identique
+  sans changement de `generated_at` vérifiés.
+- Événement fictif futur ajouté uniquement en local, affiché dans les cartes
+  et l’accueil avec le statut « Date modifiée », puis supprimé avant publication.
+- Rendu de la carte vérifié à 1280 et 390 px, sans débordement horizontal.
+  Affiche chargée en version 640 px sur ordinateur et 360 px sur mobile.
+- Absence de débordement vérifiée à 320 px sur événements et accueil.
+- Après retrait du fichier fictif, l’accueil ne contient plus l’événement de test.
+
+## Accès Jina et limites de mise en service
+
+Le compte d’essai Jina est créé avec le compte Google choisi par le propriétaire.
+La clé a été obtenue par l’interface et reste privée. L’enregistrement dans le
+secret GitHub nécessite encore la connexion du propriétaire dans le navigateur.
+Le site public ne contient aucune clé et aucun calendrier fictif.
+
+Les réponses anonymes en cache permettaient de lire les deux pages organisateur
+et une édition Red Night. Le test sans cache a montré qu’une clé était nécessaire
+pour récupérer le HTML rendu par navigateur. Aucune collecte authentifiée fraîche
+ni publication automatique de données n’est encore validée dans cette recette.
+
+La page tarifaire Jina affiche les crédits gratuits pour une utilisation non
+commerciale. L’offre adaptée à l’usage DFR reste à confirmer avant l’activation
+permanente. Aucun achat ni rechargement automatique n’est configuré par ce travail.
+Sources du fournisseur : [offres Reader](https://jina.ai/reader/),
+[conditions](https://jina.ai/legal/#terms-and-conditions).
+
+`generated_at` indique le dernier changement du flux. Le succès de la dernière
+collecte se vérifie dans GitHub Actions. Les annulations et reports reposent sur
+les statuts structurés fournis par Shotgun. Les événements terminés depuis plus
+de sept jours restent archivés sans nouvelle lecture de leur fiche.
+
+La prochaine étape est l’essai manuel authentifié avec `publish=false`. Après
+confirmation de l’offre adaptée, la mise en service devra vérifier le premier
+commit de données créé par le bot et sa présence effective sur Hostinger.
+Voir [la procédure d’exploitation](../shotgun-events.md).

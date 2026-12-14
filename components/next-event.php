@@ -16,7 +16,7 @@ function renderNextDfrEvent(array $events, ?DateTimeImmutable $now = null): stri
     ?>
     <section class="dfrNextEvent" aria-labelledby="dfr-next-event-title">
         <div>
-            <p class="dfrEyebrow"><?= $inProgress ? 'En ce moment' : 'Prochain rendez-vous' ?> · <?= $escape($event['project']) ?></p>
+            <p class="dfrEyebrow"><?= $inProgress ? 'En ce moment' : 'Prochain rendez-vous' ?> · <?= $escape($event['project']) ?><?php if (($event['status'] ?? '') === 'rescheduled'): ?> · <strong>Date modifiée</strong><?php endif; ?></p>
             <h2 id="dfr-next-event-title"><?= $escape($event['title']) ?></h2>
             <p class="dfrNextEventDetails">
                 <time datetime="<?= $escape($event['start']) ?>"><?= $escape($event['date']) ?></time>

@@ -1,0 +1,127 @@
+name: Synchronisation des événements Shotgun
+
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publier le calendrier si la synchronisation est activée
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/shotgun/**'
+      - 'model/events-feed.php'
+      - '.github/workflows/shotgun-events.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dfr-shotgun-events
+  cancel-in-progress: false
+
+jobs:
+  sync-events:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Lire la version actuelle de main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Tester la collecte et le calendrier
+        run: |
+          php scripts/shotgun/tests.php
+          php scripts/tests-events.php
+
+      - name: Signaler la publication désactivée
+        if: vars.SHOTGUN_SYNC_ENABLED != 'true'
+        run: echo '::notice::Publication automatique désactivée. Les lancements manuels restent en mode essai.'
+
+      - name: Essayer une collecte fraîche sans publication
+        if: >-
+          github.event_name == 'workflow_dispatch' &&
+          (vars.SHOTGUN_SYNC_ENABLED != 'true' || inputs.publish != true)
+        env:
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$JINA_API_KEY" ]; then
+            echo '::error::Configurer JINA_API_KEY pour un essai de HTML frais.'
+            exit 1
+          fi
+          php scripts/shotgun/sync.php --output=data/events.json --dry-run
+
+      - name: Collecter les événements publics
+        if: >-
+          vars.SHOTGUN_SYNC_ENABLED == 'true' &&
+          (github.event_name != 'workflow_dispatch' || inputs.publish)
+        env:
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: php scripts/shotgun/sync.php --output=data/events.json
+
+      - name: Publier les changements de calendrier
+        id: publish
+        if: >-
+          vars.SHOTGUN_SYNC_ENABLED == 'true' &&
+          (github.event_name != 'workflow_dispatch' || inputs.publish)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/events.json
+          if git diff --cached --quiet -- data/events.json; then
+            echo 'Le calendrier est déjà à jour.'
+            exit 0
+          fi
+          git commit -m 'Update public Shotgun events' --only -- data/events.json
+
+          if git push origin HEAD:main; then
+            exit 0
+          fi
+          git fetch --no-tags origin main
+          if ! git rebase origin/main; then
+            git rebase --abort
+            echo '::error::Conflit avec main. Le calendrier publié est conservé.'
+            exit 1
+          fi
+          php scripts/shotgun/tests.php
+          php scripts/tests-events.php
+          echo 'retry=true' >> "$GITHUB_OUTPUT"
+
+      - name: Recollecter après une modification concurrente
+        if: >-
+          steps.publish.outputs.retry == 'true' &&
+          vars.SHOTGUN_SYNC_ENABLED == 'true' &&
+          (github.event_name != 'workflow_dispatch' || inputs.publish)
+        env:
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: |
+          sleep 4
+          php scripts/shotgun/sync.php --output=data/events.json
+
+      - name: Publier le calendrier réconcilié
+        if: >-
+          steps.publish.outputs.retry == 'true' &&
+          vars.SHOTGUN_SYNC_ENABLED == 'true' &&
+          (github.event_name != 'workflow_dispatch' || inputs.publish)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- data/events.json
+          if ! git diff --cached --quiet -- data/events.json; then
+            git commit -m 'Refresh public Shotgun events after concurrent update' --only -- data/events.json
+          fi
+          if ! git push origin HEAD:main; then
+            echo '::error::Publication refusée après deux tentatives. Le calendrier publié est conservé.'
+            exit 1
+          fi

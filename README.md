@@ -22,7 +22,7 @@ Le serveur PHP de développement ne lit pas `.htaccess`. Vérifier les redirecti
 | Artistes, biographies, cadrages, réseaux | `model/artists.php` |
 | Sorties éditoriales et fusion Spotify | `model/releases.seed.php`, `model/release-catalogue.php`, `model/releases.php` |
 | Filtres et pagination des sorties | `model/catalogue-filters.php`, `controller/album.php`, `view/viewAlbum.php` |
-| Éditions des événements et concepts | `model/events.php`, `model/projects.php`, `model/event-calendar.php` |
+| Éditions des événements et concepts | `model/events.php`, `model/projects.php`, `model/event-calendar.php`, `model/events-feed.php` |
 | Sélection vidéo | `model/videos.php` |
 | Routes et métadonnées | `index.php`, `controller/`, `model/seo.php` |
 | Gabarits et éléments partagés | `view/`, `components/` |
@@ -37,6 +37,7 @@ Exécuter les contrôles métier concernés et la syntaxe des fichiers modifiés
 
 ```sh
 php scripts/tests-events.php
+php scripts/shotgun/tests.php
 php scripts/spotify/tests.php
 php scripts/tests-status.php
 node --check js/script.js
@@ -52,9 +53,9 @@ La playlist et le catalogue Spotify sont synchronisés quotidiennement par le se
 
 `data/releases.json` est généré en production et ignoré par Git. Une installation locale sans ce fichier utilise les sorties éditoriales de départ. Conserver le JSON du serveur lors des déploiements et retours de version.
 
-Les deux agendas de la page événements affichent les publications Shotgun des organisateurs. Les fiches natives DFR, leurs archives et le prochain événement de l’accueil sont calculés depuis `model/events.php`. L’import par l’API officielle de Shotgun demande un identifiant organisateur et un jeton disponibles dans Smartboard. [Documentation Shotgun](https://support-pro.shotgun.live/hc/fr/articles/33561354477970-Trouvez-votre-ID-Organisateur-et-votre-jeton-API).
+Les cartes événements, leurs archives et le prochain événement de l’accueil partagent `dfrEvents()`. Cette fonction fusionne les éditions éditoriales de `model/events.php` avec le flux Shotgun `data/events.json`, lorsqu’il existe et est valide. Les deux agendas intégrés restent disponibles. Aucun appel de collecte ne ralentit le chargement d’une page.
 
-Une collecte des pages publiques constitue une autre voie. Le 14 décembre 2026, des requêtes anonymes via Jina Reader ont permis de lire les deux pages organisateur et le JSON-LD d’une édition Red Night, avec titre, dates, lieu, affiche et description. Cette lecture ajoute une dépendance externe et demande une validation stricte du contenu reçu. Son branchement automatique sur les cartes et l’accueil reste à réaliser. [Documentation Reader](https://jina.ai/reader/).
+Le [collecteur Shotgun](docs/shotgun-events.md) utilise les pages publiques de The Red Night et Cœur Meurtri via Jina Reader, sans accès organisateur Shotgun. Il vérifie les sources, les dates, les lieux, les affiches et les statuts, et conserve les données précédentes en cas d’erreur. Le workflow prévoit une collecte toutes les six heures. Son activation requiert une clé privée `JINA_API_KEY`, une offre Jina adaptée et la variable GitHub `SHOTGUN_SYNC_ENABLED=true`. La publication reste désactivée pendant la préparation de cet accès. Le mode d’essai du workflow permet de vérifier le HTML frais sans publier de calendrier.
 
 ## Surveillance et incidents
 
