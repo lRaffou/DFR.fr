@@ -44,10 +44,10 @@ le dépôt est public.
 Dans Actions, ouvrir « Synchronisation des événements Shotgun », puis « Run
 workflow ». L’option `publish` est décochée par défaut. Ce mode lance une
 collecte fraîche en simulation, avec `--dry-run`, sans écrire le JSON ni créer
-de commit. Les lancements manuels lisent aussi une archive publique de référence
-pour vérifier le transport et le décodage complet d’une fiche JSON-LD, même en
-l’absence de prochaine date. Ce contrôle supplémentaire ne publie pas l’archive
-et ne s’exécute pas lors des passages planifiés. La recette de mise en service
+de commit. L’option facultative `check_reference` lit une archive publique de
+référence pour vérifier le transport et le décodage complet d’une fiche JSON-LD,
+même en l’absence de prochaine date. Ce contrôle supplémentaire ne publie pas
+l’archive et ne s’exécute pas lors des passages planifiés. La recette de mise en service
 consigne les essais et leurs limites.
 [Recette de mise en service](audit-2026-12-14/shotgun.md).
 

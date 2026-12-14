@@ -186,7 +186,9 @@ function shotgunCollectEvents(?array $previous, callable $fetch, ?DateTimeImmuta
     $indexed = array_column($previous['events'] ?? [], null, 'url');
     $toRead = [];
     foreach (array_keys(dfrShotgunOrganizers()) as $organizerUrl) {
-        foreach (shotgunUpcomingUrls($fetch($organizerUrl), $organizerUrl) as $url) { $toRead[$url] = true; }
+        try { $urls = shotgunUpcomingUrls($fetch($organizerUrl), $organizerUrl); }
+        catch (Throwable $failure) { throw new RuntimeException('Source Shotgun ' . $organizerUrl . ' : ' . $failure->getMessage(), 0, $failure); }
+        foreach ($urls as $url) { $toRead[$url] = true; }
     }
     foreach ($indexed as $url => $event) {
         if (shotgunDate($event['end']) >= $now->modify('-7 days')) { $toRead[$url] = true; }
@@ -195,7 +197,8 @@ function shotgunCollectEvents(?array $previous, callable $fetch, ?DateTimeImmuta
         throw new RuntimeException('Le budget de collecte Shotgun est dépassé. La version précédente est conservée.');
     }
     foreach (array_keys($toRead) as $url) {
-        $event = shotgunParseEvent($fetch($url), $url);
+        try { $event = shotgunParseEvent($fetch($url), $url); }
+        catch (Throwable $failure) { throw new RuntimeException('Source Shotgun ' . $url . ' : ' . $failure->getMessage(), 0, $failure); }
         $event['media'] = $indexed[$url]['media'] ?? [];
         $indexed[$url] = $event;
     }

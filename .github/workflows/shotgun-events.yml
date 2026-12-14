@@ -9,6 +9,10 @@ on:
         description: Publier le calendrier si la synchronisation est activée
         type: boolean
         default: false
+      check_reference:
+        description: Vérifier aussi une archive publique pour diagnostiquer les fiches
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -47,7 +51,7 @@ jobs:
         run: echo '::notice::Publication automatique désactivée. Les lancements manuels restent en mode essai.'
 
       - name: Vérifier une fiche publique de référence
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && inputs.check_reference
         shell: bash
         run: |
           php <<'PHP'
