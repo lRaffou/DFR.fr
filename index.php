@@ -9,6 +9,9 @@ $stylesheets = ['home.css', 'artist-profile.css'];
 if ($nextEvent !== '') {
     $stylesheets[] = 'next-event.css';
 }
-echo renderHeader(includeArtistScript: true, metadata: ['canonical' => dfrAbsoluteUrl('/')], stylesheets: $stylesheets);
+echo renderHeader(includeArtistScript: true, metadata: [
+    'canonical' => dfrAbsoluteUrl('/'),
+    'description' => 'Dao Family Records, label électronique à Toulouse. Écoutez nos artistes, découvrez les dernières sorties et retrouvez The Red Night et Cœur Meurtri.',
+], stylesheets: $stylesheets);
 echo renderAcceuil($nextEvent);
 echo renderFooter();

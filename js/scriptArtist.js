@@ -9,23 +9,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const artistDataElement = document.getElementById("artistData");
     const publicProfile = document.getElementById("artistPublicProfile");
 
-    if (!modal || !closeModal || !artistDetailsContainer || !artistDataElement) return;
+    if (typeof modal?.showModal !== "function" || !closeModal || !artistDetailsContainer || !artistDataElement) return;
 
     const artistData = JSON.parse(artistDataElement.textContent);
     const htmlEntities = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"};
     const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => htmlEntities[character]);
-    const sharePage = "https://daofamilyrecords.fr/controller/artiste.php";
+    const sharePage = modal.dataset.artistSharePage;
     const slugForCard = (card) => new URL(card.href).searchParams.get("artiste");
     const cardsBySlug = new Map(Array.from(artistLinks, (card) => [slugForCard(card), card]));
     let activeCard = null;
 
     function hideArtistModal() {
         if (!activeCard) return;
-        modal.style.display = "none";
-        document.body.classList.remove("modalOpen");
-        artistDetailsContainer.innerHTML = "";
         const previousCard = activeCard;
         activeCard = null;
+        modal.close();
+        document.body.classList.remove("modalOpen");
+        artistDetailsContainer.innerHTML = "";
         previousCard.focus({preventScroll: true});
     }
 
@@ -47,21 +47,22 @@ document.addEventListener("DOMContentLoaded", function () {
         activeCard = card;
         artistDetailsContainer.innerHTML = createArtistDetails(artistId, slugForCard(card));
         if (publicProfile) publicProfile.hidden = true;
-        modal.style.display = "block";
+        if (!modal.open) modal.showModal();
         modal.scrollTop = 0;
         document.body.classList.add("modalOpen");
         closeModal.focus({preventScroll: true});
 
-        const shareUrl = new URL(card.getAttribute("href"), sharePage).href;
+        const shareUrl = new URL(sharePage);
+        shareUrl.searchParams.set("artiste", slugForCard(card));
         const copyButton = modal.querySelector(".artistShareButton");
         const shareInput = modal.querySelector(".artistShareInput");
         const shareStatus = modal.querySelector(".artistShareStatus");
         copyButton.addEventListener("click", async () => {
             try {
-                await navigator.clipboard.writeText(shareUrl);
+                await navigator.clipboard.writeText(shareUrl.href);
                 shareStatus.textContent = "Lien copié.";
             } catch {
-                shareInput.value = shareUrl;
+                shareInput.value = shareUrl.href;
                 shareInput.hidden = false;
                 shareInput.focus();
                 shareInput.select();
@@ -95,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             <img src="${escapeHtml(artist.image)}" alt="${name}">
                         </div>
                         <div class="artistTitle">
-                            <h2>${name}</h2>
+                            <h2 id="artist-dialog-name">${name}</h2>
                             <p>${escapeHtml(artist.role)}</p>
                             <div class="artistGenres">
                                 ${artist.genres.map((genre) => `<span class="artistGenre">${escapeHtml(genre)}</span>`).join("")}
@@ -152,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ${artist.booking ? `
                     <div class="artistBio">
                         <h3>Contact programmation</h3>
-                        <div class="artistTextLinks"><a href="mailto:${escapeHtml(artist.booking)}">${escapeHtml(artist.booking)}</a></div>
+                        <div class="artistTextLinks"><a href="mailto:${escapeHtml(artist.booking)}" aria-haspopup="dialog">${escapeHtml(artist.booking)}</a></div>
                     </div>` : ""}
 
                 ${artist.gallery.length ? `<div class="artistGallery">
@@ -193,19 +194,8 @@ document.addEventListener("DOMContentLoaded", function () {
     modal.addEventListener("click", function (event) {
         if (event.target === modal) closeArtistModal();
     });
-    modal.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") closeArtistModal();
-        if (event.key !== "Tab") return;
-        const controls = modal.querySelectorAll("button, a[href], input:not([hidden]), iframe");
-        const first = controls[0];
-        const last = controls[controls.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
+    modal.addEventListener("close", () => {
+        if (!modal.open) closeArtistModal();
     });
     window.addEventListener("popstate", syncArtistModalFromUrl);
     syncArtistModalFromUrl();

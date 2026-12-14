@@ -10,6 +10,7 @@ document.querySelectorAll("source[data-album-thumbnail] + img").forEach(image =>
 
 // Le lecteur intégré est chargé à l’activation. Le lien reste utilisable sans JavaScript.
 document.querySelectorAll("a[data-player-src]").forEach(preview => {
+    if (preview.closest(".videoFeatureMedia")) return;
     preview.addEventListener("click", event => {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
@@ -25,53 +26,60 @@ document.querySelectorAll("a[data-player-src]").forEach(preview => {
     });
 });
 
-// Modale pour vidéos
+// Un lecteur commun à la sélection et aux galeries de la page vidéos.
 const videoCards = document.querySelectorAll(".videoCard");
-const modal = document.getElementById("videoModal");
-const modalVideo = document.getElementById("modalVideo");
-const modalYoutubeLink = document.getElementById("modalYoutubeLink");
-const closeModal = modal?.querySelector(".closeModal");
+const featuredVideo = document.querySelector(".videoFeatureMedia");
+const videoPlayer = document.getElementById("videoPlayer");
+const videoPlayerMedia = document.getElementById("videoPlayerMedia");
+const videoPlayerTitle = document.getElementById("video-player-title");
+const videoPlayerYoutube = document.getElementById("videoPlayerYoutube");
+const videoPlayerClose = document.getElementById("videoPlayerClose");
 
-if (videoCards.length > 0 && modal && modalVideo && closeModal) {
+if (videoPlayer && videoPlayerMedia && videoPlayerTitle && videoPlayerYoutube && videoPlayerClose) {
     let activePlayButton = null;
 
-    function closeVideoModal() {
-        modal.style.display = "none";
-        document.body.classList.remove("modalOpen");
-        modalVideo.removeAttribute("src");
-        modalYoutubeLink?.removeAttribute("href");
-        activePlayButton?.focus();
+    function closeVideoPlayer() {
+        videoPlayerMedia.replaceChildren();
+        videoPlayer.hidden = true;
+        videoPlayerYoutube.removeAttribute("href");
+        activePlayButton?.focus({preventScroll: true});
+        activePlayButton?.scrollIntoView({block: "center", behavior: "instant"});
+        activePlayButton = null;
+    }
+
+    function showVideoPlayer(video, playButton) {
+        const videoId = video.dataset.video;
+        const title = video.dataset.title;
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1`;
+        iframe.title = title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        videoPlayerTitle.textContent = title;
+        videoPlayerYoutube.href = `https://www.youtube.com/watch?v=${videoId}`;
+        videoPlayerMedia.replaceChildren(iframe);
+        activePlayButton = playButton;
+        videoPlayer.hidden = false;
+        videoPlayerClose.focus({preventScroll: true});
+        videoPlayer.scrollIntoView({block: "start", behavior: "instant"});
     }
 
     videoCards.forEach(card => {
-        card.addEventListener("click", function (event) {
-            if (event.target.closest("a")) return;
-            activePlayButton = card.querySelector(".playButton");
-            const videoId = card.getAttribute("data-video");
-            modalVideo.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1`;
-            modalVideo.title = card.dataset.title;
-            if (modalYoutubeLink) modalYoutubeLink.href = `https://www.youtube.com/watch?v=${videoId}`;
-            modal.style.display = "block";
-            document.body.classList.add("modalOpen");
-            modal.querySelector(".modalContent").scrollTop = 0;
-            closeModal.focus({ preventScroll: true });
+        card.addEventListener("click", event => {
+            if (event.button !== 0 || event.target.closest("a")) return;
+            showVideoPlayer(card, card.querySelector(".playButton"));
         });
     });
 
-    closeModal.addEventListener("click", closeVideoModal);
-    modal.addEventListener("click", function (event) {
-        if (event.target === modal) closeVideoModal();
+    featuredVideo?.querySelector(".youtubePreview")?.addEventListener("click", event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        showVideoPlayer(featuredVideo, event.currentTarget);
     });
-    modal.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") closeVideoModal();
-        if (event.key !== "Tab") return;
-        const firstControl = modalYoutubeLink || closeModal;
-        if (event.shiftKey && document.activeElement === firstControl) {
-            event.preventDefault();
-            modalVideo.focus();
-        } else if (!event.shiftKey && document.activeElement === modalVideo) {
-            event.preventDefault();
-            firstControl.focus();
-        }
+
+    videoPlayerClose.addEventListener("click", closeVideoPlayer);
+    videoPlayer.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeVideoPlayer();
     });
 }

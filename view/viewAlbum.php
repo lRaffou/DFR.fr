@@ -21,37 +21,25 @@ function renderCataloguePagination(array $pagination, string $location, array $f
     <?php
 }
 
-function renderAlbum()
+function renderAlbum(?array $selection = null)
 {
-    $releases = require __DIR__ . '/../model/releases.php';
     $spotifyMobileCovers = require __DIR__ . '/../model/album-mobile-covers.php';
-    $artists = dfrCatalogueArtists(require __DIR__ . '/../model/artists.php');
-    $artist = $_GET['artiste'] ?? '';
-    $artist = is_string($artist) && isset($artists[$artist]) ? $artist : '';
-    $collaborations = ($_GET['collaborations'] ?? null) === '1';
-    $filters = [];
-    if ($artist !== '') { $filters['artiste'] = $artist; }
-    if ($collaborations) { $filters['collaborations'] = '1'; }
-
-    $catalogue = array_merge($releases['featured'], $releases['catalog']);
-    if ($filters) {
-        $selectedArtist = $artists[$artist] ?? null;
-        $catalogue = array_values(array_filter(
-            $catalogue,
-            static fn(array $release): bool =>
-                ($selectedArtist === null || dfrCatalogueMatchesArtist($release, $selectedArtist))
-                && (!$collaborations || dfrCatalogueIsCollaboration($release, $artists['frenzysax']))
-        ));
-    }
-
-    usort($catalogue, static fn(array $a, array $b): int => strcmp($b['date'], $a['date']) ?: strcmp($a['id'], $b['id']));
-    $count = count($catalogue);
-    $pagination = dfrCataloguePage($catalogue, $_GET['page'] ?? 1);
+    $selection ??= dfrCatalogueSelection(
+        require __DIR__ . '/../model/releases.php',
+        require __DIR__ . '/../model/artists.php',
+        $_GET
+    );
+    $artists = $selection['artists'];
+    $artist = $selection['artist'];
+    $filters = $selection['filters'];
+    $count = $selection['count'];
+    $pagination = $selection['pagination'];
+    $collaborations = isset($filters['collaborations']);
     $showLatest = $filters === [] && $pagination['page'] === 1;
     $catalogueTitle = $artist !== '' ? $artists[$artist]['name'] : 'Catalogue';
     ob_start();
     ?>
-    <main class="mainAlbum editorialPage">
+    <main class="mainAlbum editorialPage" id="main-content" tabindex="-1">
         <section class="albumCatalog" id="catalog" aria-labelledby="catalogue-title">
             <header class="editorialHeader">
                 <h1 id="catalogue-title">Nos sorties</h1>

@@ -9,7 +9,7 @@ function renderArtiste(array $artists, ?string $profileId = null): string
     $heroArtist = array_key_first($artists);
     ob_start();
     ?>
-    <main class="mainArtist editorialPage">
+    <main class="mainArtist editorialPage" id="main-content" tabindex="-1">
 
         <header class="editorialHeader">
             <h1>Nos artistes</h1>

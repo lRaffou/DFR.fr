@@ -210,37 +210,26 @@ h6 {
     color: #ff9a9e;
 }
 
-.video {
-    position: relative;
-    padding-bottom: 56.25%; /* 16:9 */
-    height: 0;
-    overflow: hidden;
-}
-.video iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 2px solid #fff;
-}
-
-/* Fenêtres vidéo et artiste */
-.modal,
+/* Fiches artistes modales */
 .artistModal {
-    display: none;
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-    z-index: 1100;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
 }
 
-.modal {
-    overflow: hidden;
+.artistModal::backdrop {
+    background: rgba(0, 0, 0, 0.8);
 }
+
+.artistModal:not([open]) { display: none; }
 
 .albumInfo h3,
 .releaseInfo h3 {
@@ -248,16 +237,6 @@ h6 {
     line-height: 1.3;
     margin-bottom: 0.5rem;
     color: #fff;
-}
-
-.videoContainer {
-    position: relative;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.video iframe {
-    border: 0;
 }
 
 .youtubePreview {
@@ -298,19 +277,6 @@ h6 {
     background: #dc1724;
 }
 
-.mainVideo .videoContainer .video {
-    width: 100%;
-    height: auto;
-    min-height: 200px;
-    padding-bottom: 0;
-    aspect-ratio: 16 / 9;
-    background-color: #000;
-}
-
-.mainVideo .videoContainer .video iframe {
-    height: 100%;
-}
-
 .videoFormat {
     display: inline-block;
     color: #ff9a68;
@@ -320,65 +286,6 @@ h6 {
 
 .videoDetails .videoExternalLink {
     margin-top: 1rem;
-}
-
-#videoModal .modalContent {
-    position: relative;
-    width: min(calc(100% - 1.5rem), 900px);
-    max-width: 1000px;
-    border-radius: 12px;
-    padding: 0;
-    margin: 0.75rem auto;
-    max-height: calc(100vh - 1.5rem);
-    max-height: calc(100dvh - 1.5rem);
-    overflow: hidden auto;
-    overscroll-behavior: contain;
-    background-color: #111;
-    color: #fff;
-}
-
-.videoModalBar {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-    padding: .375rem .75rem;
-    background-color: #111;
-}
-
-#videoModal .closeModal {
-    display: grid;
-    place-items: center;
-    flex: none;
-    inline-size: 44px;
-    block-size: 44px;
-    padding: 0;
-    border: 1px solid #777;
-    border-radius: 50%;
-    background: #222;
-    color: #fff;
-    line-height: 1;
-}
-
-#videoModal .videoContainer {
-    padding: 0 .75rem .5rem;
-}
-
-#videoModal .video {
-    max-width: max(356px, calc((100dvh - 5.5rem) * 16 / 9));
-    margin-inline: auto;
-}
-
-#videoModal .video iframe {
-    display: block;
-}
-
-.videoModalBar a {
-    color: #fff;
-    text-underline-offset: .25em;
 }
 
 .videoGallery h2 {
@@ -622,7 +529,7 @@ h6 {
 }
 
 .btnPrimary {
-    background: linear-gradient(45deg, #ff0000, #ff6b6b);
+    background: #c92431;
     color: white;
 }
 
@@ -713,8 +620,7 @@ h6 {
 }
 
 .videoSectionLinks a,
-.videoExternalLink a,
-.videoModalBar a {
+.videoExternalLink a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -928,6 +834,29 @@ h6 {
 
 .artistCard:hover .artistImage img {
     transform: scale(calc(var(--artist-card-scale, 1) * 1.05));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .videoCard,
+    .videoThumbnail img,
+    .playButton,
+    .galleryItem img,
+    .btnPrimary,
+    .btnSecondary {
+        transition: none;
+    }
+
+    .videoCard:hover,
+    .videoCard:hover .videoThumbnail img,
+    .galleryItem:hover img,
+    .btnPrimary:hover,
+    .btnSecondary:hover {
+        transform: none;
+    }
+
+    .artistCard:hover .artistImage img {
+        transform: scale(var(--artist-card-scale, 1));
+    }
 }
 
 .artistPortrait {

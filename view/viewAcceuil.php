@@ -23,7 +23,7 @@ function renderAcceuil(string $nextEvent)
     $spotifyMobileCovers = require __DIR__ . '/../model/album-mobile-covers.php';
     ob_start();
     ?>
-    <main class="mainHome">
+    <main class="mainHome" id="main-content" tabindex="-1">
 
         <section class="homeHero" aria-labelledby="home-title">
             <div class="homeIntro">

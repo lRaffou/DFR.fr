@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../model/seo.php';
+
 function renderArtistModal(array $artists): void
 {
     $profiles = array_map(static function (array $artist): array {
@@ -6,14 +8,15 @@ function renderArtistModal(array $artists): void
         return $artist;
     }, $artists);
     ?>
-    <div id="artistModal" class="artistModal" role="dialog" aria-modal="true" aria-label="Fiche artiste">
+    <dialog id="artistModal" class="artistModal" aria-labelledby="artist-dialog-name"
+        data-artist-share-page="<?= htmlspecialchars(dfrAbsoluteUrl('/controller/artiste.php'), ENT_QUOTES, 'UTF-8') ?>">
         <div class="modalContent">
             <div class="artistModalBar">
-                <button type="button" class="closeModal" aria-label="Fermer la fiche artiste">&times;</button>
+                <button type="button" class="closeModal" aria-label="Fermer la fiche artiste" autofocus>&times;</button>
             </div>
             <div id="artistDetailsContainer"></div>
         </div>
-    </div>
+    </dialog>
     <script type="application/json" id="artistData"><?= json_encode($profiles, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
     <?php
 }

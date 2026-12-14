@@ -7,7 +7,10 @@ $artists = require __DIR__ . '/../model/artists.php';
 $requestedSlug = $_GET['artiste'] ?? null;
 $profileId = null;
 $title = 'Artistes | Dao Family Records';
-$metadata = ['canonical' => dfrAbsoluteUrl('/controller/artiste.php')];
+$metadata = [
+    'canonical' => dfrAbsoluteUrl('/controller/artiste.php'),
+    'description' => 'Red Marshal, DJ Babe, Dao Brothers, Fernando Gomez et les autres artistes de Dao Family Records. Biographies, musique et contacts de booking.',
+];
 
 foreach ($artists as $id => $artist) {
     if (($artist['slug'] ?? $id) !== $requestedSlug) {

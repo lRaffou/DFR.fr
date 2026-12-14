@@ -17,9 +17,11 @@ function renderHeader(
     if ($currentPath === '/') { $currentPath = '/index.php'; }
     $description = $metadata['description'] ?? 'Dao Family Records, label de musique électronique à Toulouse. Découvrez nos artistes, sorties, clips et événements.';
     $canonical = $metadata['canonical'] ?? null;
-    if ($canonical === null && $_GET === [] && in_array($currentPath, array_column($allNavigation, 0), true)) {
+    if ($canonical === null && in_array($currentPath, array_column($allNavigation, 0), true)) {
         $canonical = dfrAbsoluteUrl($currentPath === '/index.php' ? '/' : $currentPath);
     }
+    $shareImage = $metadata['image'] ?? dfrAbsoluteUrl('/img/gallerie/webp/red-marshal-2.webp');
+    $shareImageAlt = $metadata['image_alt'] ?? 'Red Marshal, artiste de Dao Family Records';
     $escape = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
     ob_start();
     ?>
@@ -39,24 +41,32 @@ function renderHeader(
             <script src="/js/scriptArtist.js?v=<?= filemtime(__DIR__ . '/../js/scriptArtist.js') ?>" defer></script>
         <?php endif; ?>
         <meta name="description" content="<?= $escape($description) ?>">
+        <?php if (isset($metadata['robots'])): ?>
+            <meta name="robots" content="<?= $escape($metadata['robots']) ?>">
+        <?php endif; ?>
         <title><?= $escape($title) ?></title>
         <?php if ($canonical !== null): ?>
             <link rel="canonical" href="<?= $escape($canonical) ?>">
         <?php endif; ?>
-        <?php if ($canonical !== null && isset($metadata['image'], $metadata['image_alt'])): ?>
+        <?php if ($canonical !== null): ?>
             <meta property="og:type" content="website">
             <meta property="og:site_name" content="Dao Family Records">
             <meta property="og:locale" content="fr_FR">
             <meta property="og:url" content="<?= $escape($canonical) ?>">
             <meta property="og:title" content="<?= $escape($title) ?>">
             <meta property="og:description" content="<?= $escape($description) ?>">
-            <meta property="og:image" content="<?= $escape($metadata['image']) ?>">
-            <meta property="og:image:alt" content="<?= $escape($metadata['image_alt']) ?>">
+            <meta property="og:image" content="<?= $escape($shareImage) ?>">
+            <meta property="og:image:alt" content="<?= $escape($shareImageAlt) ?>">
             <meta name="twitter:card" content="summary">
+            <meta name="twitter:title" content="<?= $escape($title) ?>">
+            <meta name="twitter:description" content="<?= $escape($description) ?>">
+            <meta name="twitter:image" content="<?= $escape($shareImage) ?>">
+            <meta name="twitter:image:alt" content="<?= $escape($shareImageAlt) ?>">
         <?php endif; ?>
     </head>
 
     <body>
+        <a class="skipLink" href="#main-content">Aller au contenu</a>
         <header class="siteHeader">
             <nav class="siteNavigation" aria-label="Navigation principale">
                 <a class="siteBrand" href="/index.php">

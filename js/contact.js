@@ -56,4 +56,8 @@ if (typeof contactDialog?.showModal === "function") {
         contactTrigger?.focus({preventScroll: true});
         contactTrigger = null;
     });
+
+    window.addEventListener("popstate", () => {
+        if (contactDialog.open) contactDialog.close();
+    });
 }

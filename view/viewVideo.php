@@ -15,7 +15,7 @@ function renderVideo()
     }
     ob_start();
     ?>
-    <main class="mainVideo editorialPage">
+    <main class="mainVideo editorialPage" id="main-content" tabindex="-1">
         <header class="editorialHeader">
             <h1>Nos vidéos</h1>
             <p>Les clips, les lives et les audios officiels du label.</p>
@@ -34,7 +34,7 @@ function renderVideo()
                 <a href="<?= $escape($videos['channel']) ?>" target="_blank" rel="noopener noreferrer">Chaîne YouTube DFR <span aria-hidden="true">↗</span></a>
             </div>
             <article class="videoFeaturePanel">
-                <div class="videoFeatureMedia"><?= renderYouTubePreview($featured) ?></div>
+                <div class="videoFeatureMedia" data-video="<?= $escape($featured['id']) ?>" data-title="<?= $escape($featured['artist'] . ' — ' . $featured['title']) ?>"><?= renderYouTubePreview($featured) ?></div>
                 <div class="videoFeatureCopy">
                     <p class="videoFormat">Audio officiel</p>
                     <h3><?= $escape($featured['title']) ?></h3>
@@ -42,6 +42,17 @@ function renderVideo()
                     <a class="videoFeatureLink" href="https://www.youtube.com/watch?v=<?= rawurlencode($featured['id']) ?>" target="_blank" rel="noopener noreferrer">Écouter sur YouTube <span aria-hidden="true">↗</span></a>
                 </div>
             </article>
+        </section>
+
+        <section id="videoPlayer" class="videoInlinePlayer" aria-labelledby="video-player-title" hidden>
+            <div class="videoInlineHeading">
+                <h2 id="video-player-title">Lecteur vidéo</h2>
+                <div class="videoInlineActions">
+                    <button id="videoPlayerClose" type="button">Fermer le lecteur</button>
+                    <a id="videoPlayerYoutube" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div id="videoPlayerMedia" class="videoInlineMedia"></div>
         </section>
 
         <?php foreach ($galleries as $section => $gallery): ?>
@@ -79,21 +90,6 @@ function renderVideo()
             </section>
         <?php endforeach; ?>
 
-        <div id="videoModal" class="modal" role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
-            <div class="modalContent">
-                <div class="videoModalBar">
-                    <a id="modalYoutubeLink" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
-                    <button type="button" class="closeModal" aria-label="Fermer la vidéo">&times;</button>
-                </div>
-                <div class="videoContainer">
-                    <article class="video">
-                        <iframe id="modalVideo" width="560" height="315" title="Vidéo de Dao Family Records"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </article>
-                </div>
-            </div>
-        </div>
     </main>
     <?php
     return ob_get_clean();

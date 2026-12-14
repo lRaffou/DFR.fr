@@ -12,7 +12,7 @@ function renderBooking(): string
     $labelMail = $contact . '?subject=' . rawurlencode('Booking ou presse — Dao Family Records');
     ob_start();
     ?>
-    <main class="mainBooking editorialPage">
+    <main class="mainBooking editorialPage" id="main-content" tabindex="-1">
         <header class="editorialHeader" aria-labelledby="booking-title">
             <h1 id="booking-title">Booking &amp; Presse</h1>
             <p>Contacts, biographies et visuels des artistes de Dao Family Records.</p>

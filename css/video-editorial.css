@@ -23,13 +23,6 @@
     background: #111;
 }
 
-.videoFeatureMedia iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
 .videoFeatureCopy {
     align-self: center;
     padding: clamp(1rem, 4vw, 2.75rem);
@@ -68,6 +61,89 @@
 .videoFeatureLink:hover,
 .videoDetails a:hover {
     color: #ffa2a8;
+}
+
+.videoInlinePlayer {
+    margin-bottom: clamp(2.25rem, 5vw, 4rem);
+    padding: clamp(.75rem, 2vw, 1.25rem);
+    border: 1px solid #523139;
+    border-radius: 8px;
+    background: #171717;
+    scroll-margin-top: .75rem;
+}
+
+.videoInlinePlayer[hidden] { display: none; }
+
+.videoInlineHeading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .75rem;
+}
+
+.videoInlineHeading h2 {
+    flex: 1 1 16rem;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(1.05rem, 2vw, 1.5rem);
+    line-height: 1.35;
+    letter-spacing: normal;
+    text-transform: none;
+    overflow-wrap: anywhere;
+}
+
+.videoInlineHeading h2::after { content: none; }
+
+.videoInlineActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.videoInlineActions button,
+.videoInlineActions a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border: 1px solid #70505a;
+    border-radius: 6px;
+    background: #2b2025;
+    color: #fff;
+    font: inherit;
+    font-size: .875rem;
+    text-underline-offset: .2em;
+}
+
+.videoInlineActions button { cursor: pointer; }
+
+.videoInlineActions button:hover,
+.videoInlineActions a:hover { background: #432b34; }
+
+.videoInlineMedia {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+.videoInlineMedia iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (min-width: 1000px) {
+    .videoInlinePlayer {
+        scroll-margin-top: calc(var(--desktop-header-height) + .75rem);
+    }
 }
 
 .videoGrid {

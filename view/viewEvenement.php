@@ -61,7 +61,7 @@ function renderEvenement()
     }
     $escape = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
     ob_start(); ?>
-    <main class="mainEvent editorialPage">
+    <main class="mainEvent editorialPage" id="main-content" tabindex="-1">
         <header class="editorialHeader">
             <h1>Événements</h1>
             <p>The Red Night et Cœur Meurtri, les rendez-vous de Dao Family Records à Toulouse.</p>

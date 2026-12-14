@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/release-catalogue.php';
 
 function dfrCatalogueArtists(array $profiles): array
 {
@@ -35,4 +36,35 @@ function dfrCatalogueIsCollaboration(array $release, array $frenzysax): bool
     return count(array_unique($release['artist_ids'])) > 1
         || str_contains($release['artist'], ',')
         || dfrCatalogueMatchesArtist($release, $frenzysax);
+}
+
+function dfrCatalogueSelection(array $releases, array $profiles, array $query): array
+{
+    $artists = dfrCatalogueArtists($profiles);
+    $artist = $query['artiste'] ?? '';
+    $artist = is_string($artist) && isset($artists[$artist]) ? $artist : '';
+    $collaborations = ($query['collaborations'] ?? null) === '1';
+    $filters = [];
+    if ($artist !== '') { $filters['artiste'] = $artist; }
+    if ($collaborations) { $filters['collaborations'] = '1'; }
+
+    $catalogue = array_merge($releases['featured'], $releases['catalog']);
+    if ($filters) {
+        $selectedArtist = $artists[$artist] ?? null;
+        $catalogue = array_values(array_filter(
+            $catalogue,
+            static fn(array $release): bool =>
+                ($selectedArtist === null || dfrCatalogueMatchesArtist($release, $selectedArtist))
+                && (!$collaborations || dfrCatalogueIsCollaboration($release, $artists['frenzysax']))
+        ));
+    }
+    usort($catalogue, static fn(array $a, array $b): int => strcmp($b['date'], $a['date']) ?: strcmp($a['id'], $b['id']));
+
+    return [
+        'artists' => $artists,
+        'artist' => $artist,
+        'filters' => $filters,
+        'count' => count($catalogue),
+        'pagination' => dfrCataloguePage($catalogue, $query['page'] ?? 1),
+    ];
 }
