@@ -1,0 +1,114 @@
+[
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/",
+    "width": 1280
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/artiste.php",
+    "width": 1280
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/album.php",
+    "width": 1280
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/video.php",
+    "width": 1280
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/evenement.php",
+    "width": 1280
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/booking.php",
+    "width": 1280
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/informations.php",
+    "width": 1280
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/",
+    "width": 390
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/artiste.php",
+    "width": 390
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/album.php",
+    "width": 390
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/video.php",
+    "width": 390
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/evenement.php",
+    "width": 390
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/booking.php",
+    "width": 390
+  },
+  {
+    "og": true,
+    "openDialogs": 0,
+    "overflow": 0,
+    "skipTarget": 1,
+    "url": "/controller/informations.php",
+    "width": 390
+  }
+]

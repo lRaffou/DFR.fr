@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-14",
+  "environment": "PHP local 127.0.0.1:8000",
+  "tests": {
+    "skipLinkFocus": true,
+    "artistFromHomepage": true,
+    "artistDirectUrl": true,
+    "artistBackForward": true,
+    "contactEscapeNested": true,
+    "backClosesContactAndArtist": true,
+    "artistFocusRestored": true,
+    "videoSingleIframe": true,
+    "videoSwitchReplacesIframe": true,
+    "videoCloseRemovesIframe": true,
+    "videoFocusRestored": true,
+    "videoInlineMobile": {
+      "width": 317,
+      "height": 200,
+      "overflow": 0
+    },
+    "artistNarrow320": true,
+    "informationNarrow320": true
+  },
+  "choice": "Lecture vidéo dans la page avec commande de fermeture, dialogue natif pour les fiches artistes."
+}

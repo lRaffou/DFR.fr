@@ -1,0 +1,169 @@
+{
+  "checkedAt": "2026-12-14T10:19:22.859Z",
+  "assets": [
+    {
+      "path": "/css/style.css",
+      "servedUrl": "/css/style.css?v=1797243445",
+      "status": 200,
+      "sha256": "c37f108b35a7961603911964cac756a8126a9178dca74c8258d0c04baa0c425d",
+      "matches": true
+    },
+    {
+      "path": "/css/icons.css",
+      "servedUrl": "/css/icons.css?v=1794792478",
+      "status": 200,
+      "sha256": "06cd15d3aeff9f98c19ba0c9d6ddbdef8423c1a0b0c66940deb22c53c0baa92c",
+      "matches": true
+    },
+    {
+      "path": "/css/site-nav.css",
+      "servedUrl": "/css/site-nav.css?v=1797243445",
+      "status": 200,
+      "sha256": "05ec9b8cf5545468a0fc0ad91b73e39be1187a5e9323464c5cb83a4237a79602",
+      "matches": true
+    },
+    {
+      "path": "/css/footer.css",
+      "servedUrl": "/css/footer.css?v=1797243445",
+      "status": 200,
+      "sha256": "211514a3a6fe8ea5676803b9ad23c1e0b69bb6ce1c1a8f7b4a93b74f0aaec0d0",
+      "matches": true
+    },
+    {
+      "path": "/css/contact.css",
+      "servedUrl": "/css/contact.css?v=1794801949",
+      "status": 200,
+      "sha256": "2c51b3559d698174f96c50788fc35a32119cc3942f98853b34523d05be5698ad",
+      "matches": true
+    },
+    {
+      "path": "/css/home.css",
+      "servedUrl": "/css/home.css?v=1794798780",
+      "status": 200,
+      "sha256": "7b6727d0a407124813580c54f1288ae8f5ec60c0ba5691bdba3dcf6cc76e6419",
+      "matches": true
+    },
+    {
+      "path": "/css/artist-profile.css",
+      "servedUrl": "/css/artist-profile.css?v=1794800035",
+      "status": 200,
+      "sha256": "339efca3352ca8f84b03348e6b5a41debf7564eb4e6d03897a6b93a9d7a8943f",
+      "matches": true
+    },
+    {
+      "path": "/js/script.js",
+      "servedUrl": "/js/script.js?v=1797243445",
+      "status": 200,
+      "sha256": "4b1da42d0e4ba31daaffef1379d39e63c9ab41ff39cef0aa3316940324d908e2",
+      "matches": true
+    },
+    {
+      "path": "/js/contact.js",
+      "servedUrl": "/js/contact.js?v=1797243445",
+      "status": 200,
+      "sha256": "32fdc996fe5de1a2e27e62995e765df28e4e8fe59d08d0e6f9a8f9994cf66a88",
+      "matches": true
+    },
+    {
+      "path": "/js/scriptArtist.js",
+      "servedUrl": "/js/scriptArtist.js?v=1797243445",
+      "status": 200,
+      "sha256": "a179fc3d6cd63d3fe23b91d8a565b1de5c77d62d673c2b9c3f8ad54198192b01",
+      "matches": true
+    },
+    {
+      "path": "/css/catalogue-filters.css",
+      "servedUrl": "/css/catalogue-filters.css?v=1794798780",
+      "status": 200,
+      "sha256": "1e405f67b1bd49695883938f49c186b774b8963ef6643013ead7a06ea0f2b3c9",
+      "matches": true
+    },
+    {
+      "path": "/css/video-editorial.css",
+      "servedUrl": "/css/video-editorial.css?v=1797243445",
+      "status": 200,
+      "sha256": "a35edcaa429c2690e24415034c0a796ef93f42c860b44b318f6f8320059738cc",
+      "matches": true
+    },
+    {
+      "path": "/css/event-concepts.css",
+      "servedUrl": "/css/event-concepts.css?v=1794798780",
+      "status": 200,
+      "sha256": "6431adc86287419a686101db433ea2bf38c4016123d98ae004ca887f5fecee91",
+      "matches": true
+    },
+    {
+      "path": "/css/booking.css",
+      "servedUrl": "/css/booking.css?v=1794799566",
+      "status": 200,
+      "sha256": "5bb2d2fcc144c803a4c7f7b85be0fd8f911ffd574d1c5020e64111d999ad06f5",
+      "matches": true
+    },
+    {
+      "path": "/css/information.css",
+      "servedUrl": "/css/information.css?v=1797243445",
+      "status": 200,
+      "sha256": "138c60af1c6d6e0264b0493ec98db256d60c4ed6798c81467e7d9cce810c84dd",
+      "matches": true
+    }
+  ],
+  "sitemap": [
+    {
+      "url": "https://daofamilyrecords.fr/",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/evenement.php",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/artiste.php",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/video.php",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/album.php",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/booking.php",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/informations.php",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/artiste.php?artiste=red-marshal",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/artiste.php?artiste=dj-babe",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/artiste.php?artiste=fernando-gomez",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/artiste.php?artiste=dao-brothers",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/artiste.php?artiste=zoe-kunter",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/artiste.php?artiste=clarity",
+      "status": 200
+    },
+    {
+      "url": "https://daofamilyrecords.fr/controller/artiste.php?artiste=frenzysax",
+      "status": 200
+    }
+  ],
+  "method": "URL versionnée réellement référencée par chaque page, SHA256 normalisé CRLF/LF."
+}

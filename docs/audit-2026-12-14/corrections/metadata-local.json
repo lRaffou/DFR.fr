@@ -1,0 +1,74 @@
+[
+  {
+    "route": "/",
+    "status": 200,
+    "canonical": "https://daofamilyrecords.fr/",
+    "ogCount": 8,
+    "mainTargets": 1,
+    "phpError": false
+  },
+  {
+    "route": "/controller/artiste.php",
+    "status": 200,
+    "canonical": "https://daofamilyrecords.fr/controller/artiste.php",
+    "ogCount": 8,
+    "mainTargets": 1,
+    "phpError": false
+  },
+  {
+    "route": "/controller/album.php",
+    "status": 200,
+    "canonical": "https://daofamilyrecords.fr/controller/album.php",
+    "ogCount": 8,
+    "mainTargets": 1,
+    "phpError": false
+  },
+  {
+    "route": "/controller/album.php?page=2",
+    "status": 200,
+    "canonical": "https://daofamilyrecords.fr/controller/album.php?page=2",
+    "ogCount": 8,
+    "mainTargets": 1,
+    "phpError": false
+  },
+  {
+    "route": "/controller/album.php?artiste=dao-brothers&utm_source=test",
+    "status": 200,
+    "canonical": "https://daofamilyrecords.fr/controller/album.php?artiste=dao-brothers",
+    "ogCount": 8,
+    "mainTargets": 1,
+    "phpError": false
+  },
+  {
+    "route": "/controller/evenement.php",
+    "status": 200,
+    "canonical": "https://daofamilyrecords.fr/controller/evenement.php",
+    "ogCount": 8,
+    "mainTargets": 1,
+    "phpError": false
+  },
+  {
+    "route": "/controller/video.php",
+    "status": 200,
+    "canonical": "https://daofamilyrecords.fr/controller/video.php",
+    "ogCount": 8,
+    "mainTargets": 1,
+    "phpError": false
+  },
+  {
+    "route": "/controller/booking.php",
+    "status": 200,
+    "canonical": "https://daofamilyrecords.fr/controller/booking.php",
+    "ogCount": 8,
+    "mainTargets": 1,
+    "phpError": false
+  },
+  {
+    "route": "/controller/informations.php",
+    "status": 200,
+    "canonical": "https://daofamilyrecords.fr/controller/informations.php",
+    "ogCount": 8,
+    "mainTargets": 1,
+    "phpError": false
+  }
+]

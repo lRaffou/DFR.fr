@@ -1,0 +1,565 @@
+{
+  "date": "2026-12-14",
+  "commitLocal": "3650abe",
+  "browser": "Chromium IAB",
+  "desktop": [
+    {
+      "frames": [],
+      "h1": [
+        "Dao Family Records"
+      ],
+      "images": [
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            193,
+            327
+          ],
+          "render": [
+            19,
+            32
+          ],
+          "src": "https://daofamilyrecords.fr/img/1logo_simple_dfr_blanc.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            840,
+            473
+          ],
+          "render": [
+            636,
+            358
+          ],
+          "src": "https://daofamilyrecords.fr/img/gallerie/webp/red-marshal-2.webp"
+        },
+        {
+          "alt": "Red Destruction - Red Marshal",
+          "complete": true,
+          "natural": [
+            640,
+            640
+          ],
+          "render": [
+            382,
+            382
+          ],
+          "src": "https://daofamilyrecords.fr/img/albums/webp/red-destruction.webp"
+        },
+        {
+          "alt": "Nacido Para Volar - Frenzysax",
+          "complete": true,
+          "natural": [
+            640,
+            640
+          ],
+          "render": [
+            382,
+            382
+          ],
+          "src": "https://i.scdn.co/image/ab67616d0000b27366398eebb8534378a6667964"
+        },
+        {
+          "alt": "Discoteca - Fernando Gomez",
+          "complete": true,
+          "natural": [
+            640,
+            640
+          ],
+          "render": [
+            382,
+            382
+          ],
+          "src": "https://daofamilyrecords.fr/img/albums/webp/discoteca.webp"
+        }
+      ],
+      "mainText": "DAO FAMILY RECORDS\n\nLabel de musique électronique à Toulouse, de la bass house à la hard techno.\n\nÉcouter la playlist\nVoir les événements\nRed Marshal\n→\nÀ LA UNE\nToutes les sorties\n→\nRed Destruction\n\nRed Marshal\n\nÉcouter sur Spotify\nNacido Para Volar\n\nFrenzysax\n\nÉcouter sur Spotify\nDiscoteca\n\nFernando Gomez\n\nÉcouter sur Spotify\nÉCOUTEZ NOS ARTISTES\nOuvrir sur Spotify\n↗\nAfficher le lecteur Spotify\nVIDÉOS & SETS\nToutes les vidéos\n→\n▶\nLive The Moment\n\nFrenzysax · Audio officiel\n\n▶\nPort de l’embouchure, Toulouse\n\nRed Marshal · Aftermovie\n\nLES SOIRÉES DFR\nVoir l’agenda\n→\n\nLES NUITS ROUGES DE DFR\n\nTHE RED NIGHT\n\nNuits techno, bass house et open airs",
+      "overflow": -15,
+      "title": "Dao Family Records",
+      "url": "https://daofamilyrecords.fr/",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "frames": [],
+      "h1": [
+        "Nos artistes"
+      ],
+      "images": [
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            193,
+            327
+          ],
+          "render": [
+            19,
+            32
+          ],
+          "src": "https://daofamilyrecords.fr/img/1logo_simple_dfr_blanc.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            282,
+            187
+          ],
+          "render": [
+            280,
+            280
+          ],
+          "src": "https://daofamilyrecords.fr/img/artistes/webp/red-marshal-640.webp"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            282,
+            445
+          ],
+          "render": [
+            280,
+            280
+          ],
+          "src": "https://daofamilyrecords.fr/img/artistes/webp/dj-babe-420.webp"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "natural": [
+            0,
+            0
+          ],
+          "render": [
+            280,
+            280
+          ],
+          "src": ""
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "natural": [
+            0,
+            0
+          ],
+          "render": [
+            291,
+            291
+          ],
+          "src": ""
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "natural": [
+            0,
+            0
+          ],
+          "render": [
+            280,
+            280
+          ],
+          "src": ""
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "natural": [
+            0,
+            0
+          ],
+          "render": [
+            297,
+            297
+          ],
+          "src": ""
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "natural": [
+            0,
+            0
+          ],
+          "render": [
+            302,
+            302
+          ],
+          "src": ""
+        }
+      ],
+      "mainText": "NOS ARTISTES\n\nLes DJ, producteurs et duos de Dao Family Records.\n\nRed Marshal\n→\n\nDJ - Producteur\n\nHard Techno\nHardfonk\nDJ Babe\n→\n\nDJ - Productrice\n\nHard Techno\nTech House\nFernando Gomez\n→\n\nDJ - Producteur\n\nTechno\nHard Techno\nDao Brothers\n→\n\nDuo de DJs et producteurs\n\nBass House\nZoé Kunter\n→\n\nDJ\n\nTechno\nClarity\n→\n\nDJ\n\nHard Techno\nFrenzysax\n→\n\nDuo · Clarisax et Red Marshal\n\nÉlectro & saxophone live",
+      "overflow": -15,
+      "title": "Artistes | Dao Family Records",
+      "url": "https://daofamilyrecords.fr/controller/artiste.php",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "frames": [],
+      "h1": [
+        "Nos sorties"
+      ],
+      "images": [
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            193,
+            327
+          ],
+          "render": [
+            19,
+            32
+          ],
+          "src": "https://daofamilyrecords.fr/img/1logo_simple_dfr_blanc.png"
+        },
+        {
+          "alt": "Nacido Para Volar - Frenzysax",
+          "complete": true,
+          "natural": [
+            640,
+            640
+          ],
+          "render": [
+            240,
+            240
+          ],
+          "src": "https://i.scdn.co/image/ab67616d0000b27366398eebb8534378a6667964"
+        }
+      ],
+      "mainText": "NOS SORTIES\n\nSingles, EP et albums, du plus récent au plus ancien.\n\nArtiste\nTous les artistes\nRed Marshal\nDJ Babe\nFernando Gomez\nDao Brothers\nZoé Kunter\nClarity\nFrenzysax\nCollaborations uniquement\nFiltrer\nCATALOGUE\n\n82 sorties\n\nPage 1 sur 4\nSuivante →\n\nDERNIÈRE SORTIE\n\nNacido Para Volar\n\nFrenzysax\n\n12/12/2026\n\nÉcouter sur Spotify\nLive The Moment\n\nFrenzysax\n\n06/11/2026\n\nÉcouter sur Spotify\nRed Destruction\n\nRed Marshal\n\n27/09/2026\n\nÉcouter sur Spotify\nHariye Jai\n\nRed Marshal\n\n20/09/2026\n\nÉcouter sur Spotify\nGold Trip\n\nRed Marshal\n\n13/09/2026\n\nÉcouter sur Spotify\nRed Salsa\n\nRed Marshal\n\n06/09/2026\n\nÉcouter sur Spotify\nNo Regret\n\nRed Marshal\n\n30/",
+      "overflow": -15,
+      "title": "Sorties | Dao Family Records",
+      "url": "https://daofamilyrecords.fr/controller/album.php",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "frames": [
+        {
+          "loading": "auto",
+          "src": null,
+          "title": "Vidéo de Dao Family Records"
+        }
+      ],
+      "h1": [
+        "Nos vidéos"
+      ],
+      "images": [
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            193,
+            327
+          ],
+          "render": [
+            19,
+            32
+          ],
+          "src": "https://daofamilyrecords.fr/img/1logo_simple_dfr_blanc.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            480,
+            360
+          ],
+          "render": [
+            749,
+            421
+          ],
+          "src": "https://img.youtube.com/vi/QDC97j5ewV4/hqdefault.jpg"
+        }
+      ],
+      "mainText": "NOS VIDÉOS\n\nLes clips, les lives et les audios officiels du label.\n\nSorties récentes\nClips et lives\nÀ LA UNE\nChaîne YouTube DFR\n↗\n▶\n\nAudio officiel\n\nLive The Moment\n\nFrenzysax · Sortie le 06/11/2026\n\nÉcouter sur YouTube\n↗\nSORTIES RÉCENTES\nAudio officiel\nRed Destruction\n\nRed Marshal\n\nSortie le 27/09/2026\n\nVoir sur YouTube\n↗\n\nAudio officiel\nVersus\n\nRed Marshal, Dj Babe\n\nSortie le 09/08/2026\n\nVoir sur YouTube\n↗\n\nAudio officiel\nDiscoteca\n\nFernando Gomez\n\nSortie le 29/05/2026\n\nVoir sur YouTube\n↗\n\nAudio officiel\nParadox\n\nFernando Gomez\n\nSortie le 24/04/2026\n\nVoir sur YouTube\n↗\n\nAudio officiel\nDestruction\n\nFernando Gomez\n\nSortie le 17/04/2026\n\nVoir ",
+      "overflow": -15,
+      "title": "Vidéos | Dao Family Records",
+      "url": "https://daofamilyrecords.fr/controller/video.php",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "frames": [
+        {
+          "loading": "lazy",
+          "src": "https://shotgun.live/fr/venues/the-red-night?embedded=1&ui=dark",
+          "title": "Agenda Shotgun de The Red Night"
+        },
+        {
+          "loading": "lazy",
+          "src": "https://shotgun.live/fr/venues/c-oe-ur-meurtri-by-dj-babe?embedded=1&ui=dark",
+          "title": "Agenda Shotgun de Cœur Meurtri"
+        }
+      ],
+      "h1": [
+        "Événements"
+      ],
+      "images": [
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            193,
+            327
+          ],
+          "render": [
+            19,
+            32
+          ],
+          "src": "https://daofamilyrecords.fr/img/1logo_simple_dfr_blanc.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "natural": [
+            0,
+            0
+          ],
+          "render": [
+            111,
+            139
+          ],
+          "src": ""
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "natural": [
+            0,
+            0
+          ],
+          "render": [
+            111,
+            139
+          ],
+          "src": ""
+        }
+      ],
+      "mainText": "ÉVÉNEMENTS\n\nThe Red Night et Cœur Meurtri, les rendez-vous de Dao Family Records à Toulouse.\n\nProchaines dates\nArchives\nPROCHAINES DATES\n\nLES NUITS ROUGES DE DFR\n\nTHE RED NIGHT\n\nAu Full House puis au Babylone, les nuits Off font place à la techno et à la hard techno. The Red Night explore aussi la house et la bass house en plein air et mêle DJ sets et cuisine lors des éditions Sushi/Techno.\n\nAffiche d’archive\nOuvrir sur Shotgun\n↗\nInstagram\n↗\n\nBY DJ BABE\n\nCŒUR MEURTRI\n\nDJ Babe lance Cœur Meurtri au Full House en décembre 2024. De la techno en club aux open airs du Ramier et aux soirées à la Couleur de la Culotte, le collectif toulousain progra",
+      "overflow": -15,
+      "title": "Événements | Dao Family Records",
+      "url": "https://daofamilyrecords.fr/controller/evenement.php",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "frames": [],
+      "h1": [
+        "Booking & Presse"
+      ],
+      "images": [
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            193,
+            327
+          ],
+          "render": [
+            19,
+            32
+          ],
+          "src": "https://daofamilyrecords.fr/img/1logo_simple_dfr_blanc.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            640,
+            425
+          ],
+          "render": [
+            100,
+            100
+          ],
+          "src": "https://daofamilyrecords.fr/img/artistes/webp/red-marshal-640.webp"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "natural": [
+            420,
+            664
+          ],
+          "render": [
+            100,
+            100
+          ],
+          "src": "https://daofamilyrecords.fr/img/artistes/webp/dj-babe-420.webp"
+        }
+      ],
+      "mainText": "BOOKING & PRESSE\n\nContacts, biographies et visuels des artistes de Dao Family Records.\n\nContact du label\nContacter le label\nPréparer votre demande\n\nProgrammation · Indiquez l’artiste, la date, la ville et le lieu.\n\nPresse · Demandez au label les visuels en haute définition et leurs crédits.\n\nCONTACTS ARTISTES\nRed Marshal\n\nÀ Toulouse, Red Marshal développe le hardfonk, un mélange de hard techno et de phonk. Sa série Red Sunday réunit 52 morceaux.\n\nBooking\nVoir le visuel\n↗\nFiche complète\n→\nDJ Babe\n\nDJ Babe navigue entre tech house et hard techno. Elle a fondé Cœur Meurtri, un projet qui met les femmes à l’honneur sur la scène électronique toulo",
+      "overflow": -15,
+      "title": "Booking & Presse | Dao Family Records",
+      "url": "https://daofamilyrecords.fr/controller/booking.php",
+      "viewport": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "mobile390": [
+    {
+      "h1": {
+        "bottom": 152.25,
+        "height": 65.25,
+        "left": 16,
+        "right": 276.734375,
+        "top": 87,
+        "width": 260.734375,
+        "x": 16,
+        "y": 87
+      },
+      "overflow": 0,
+      "smallTargets": [
+        {
+          "height": 20,
+          "label": "Live The Moment",
+          "width": 151.9375
+        },
+        {
+          "height": 20,
+          "label": "Port de l’embouchure, Toulouse",
+          "width": 279.890625
+        }
+      ],
+      "url": "https://daofamilyrecords.fr/",
+      "width": 390
+    },
+    {
+      "h1": {
+        "bottom": 121.546875,
+        "height": 34.546875,
+        "left": 16,
+        "right": 359,
+        "top": 87,
+        "width": 343,
+        "x": 16,
+        "y": 87
+      },
+      "overflow": 0,
+      "smallTargets": [],
+      "url": "https://daofamilyrecords.fr/controller/artiste.php",
+      "width": 390
+    },
+    {
+      "h1": {
+        "bottom": 121.546875,
+        "height": 34.546875,
+        "left": 16,
+        "right": 359,
+        "top": 87,
+        "width": 343,
+        "x": 16,
+        "y": 87
+      },
+      "overflow": 0,
+      "smallTargets": [],
+      "url": "https://daofamilyrecords.fr/controller/album.php",
+      "width": 390
+    },
+    {
+      "h1": {
+        "bottom": 121.546875,
+        "height": 34.546875,
+        "left": 16,
+        "right": 359,
+        "top": 87,
+        "width": 343,
+        "x": 16,
+        "y": 87
+      },
+      "overflow": 0,
+      "smallTargets": [],
+      "url": "https://daofamilyrecords.fr/controller/video.php",
+      "width": 390
+    },
+    {
+      "h1": {
+        "bottom": 121.546875,
+        "height": 34.546875,
+        "left": 16,
+        "right": 359,
+        "top": 87,
+        "width": 343,
+        "x": 16,
+        "y": 87
+      },
+      "overflow": 0,
+      "smallTargets": [],
+      "url": "https://daofamilyrecords.fr/controller/evenement.php",
+      "width": 390
+    },
+    {
+      "h1": {
+        "bottom": 156.09375,
+        "height": 69.09375,
+        "left": 16,
+        "right": 359,
+        "top": 87,
+        "width": 343,
+        "x": 16,
+        "y": 87
+      },
+      "overflow": 0,
+      "smallTargets": [],
+      "url": "https://daofamilyrecords.fr/controller/booking.php",
+      "width": 390
+    }
+  ],
+  "narrow320": [
+    {
+      "clipped": [],
+      "overflow": 0,
+      "url": "https://daofamilyrecords.fr/"
+    },
+    {
+      "clipped": [],
+      "overflow": 0,
+      "url": "https://daofamilyrecords.fr/controller/artiste.php"
+    },
+    {
+      "clipped": [],
+      "overflow": 0,
+      "url": "https://daofamilyrecords.fr/controller/album.php"
+    },
+    {
+      "clipped": [],
+      "overflow": 0,
+      "url": "https://daofamilyrecords.fr/controller/booking.php"
+    }
+  ],
+  "tests": {
+    "artistCloseEscape": true,
+    "artistFocusRestored": true,
+    "artistLastTabTrapped": true,
+    "nestedContact": true,
+    "daoBrothersFilterCount": 6,
+    "shotgunUpcomingNone": [
+      "The Red Night",
+      "Cœur Meurtri"
+    ],
+    "videoPlayback": true,
+    "videoKeyboardWithinIframe": "Échap avec focus dans iframe YouTube laisse la modale ouverte, confirmé. Échap depuis bouton de fermeture fonctionne.",
+    "videoEscapeFromClose": true,
+    "mobileNewestCover": "Pochette 300×300 chargée et affichée sans débordement à390px"
+  }
+}

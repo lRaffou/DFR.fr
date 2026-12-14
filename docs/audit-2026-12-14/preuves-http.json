@@ -1,0 +1,122 @@
+{
+  "checkedAt": "2026-12-14T09:49:00.661Z",
+  "headers": {
+    "alt-svc": "h3=\":443\"; ma=86400",
+    "connection": "keep-alive",
+    "content-encoding": "br",
+    "content-security-policy": "upgrade-insecure-requests",
+    "content-type": "text/html; charset=UTF-8",
+    "date": "Mon, 14 Dec 2026 09:49:00 GMT",
+    "panel": "hpanel",
+    "platform": "hostinger",
+    "server": "hcdn",
+    "transfer-encoding": "chunked",
+    "vary": "Accept-Encoding",
+    "x-hcdn-cache-status": "DYNAMIC",
+    "x-hcdn-request-id": "3dabbc1ea474a386ee69567a18839f91-int-edge7",
+    "x-hcdn-upstream-rt": "0.013",
+    "x-powered-by": "PHP/8.2.36"
+  },
+  "assets": [
+    {
+      "path": "/css/style.css",
+      "status": 200,
+      "bytes": 21945,
+      "normalizedSha256": "cf570ccf67f1d1c9a0738948785df532e6a8f427a25ebcf5ca383531f6e7c3ba",
+      "matchesLocalIgnoringLineEndings": true
+    },
+    {
+      "path": "/css/icons.css",
+      "status": 200,
+      "bytes": 9284,
+      "normalizedSha256": "06cd15d3aeff9f98c19ba0c9d6ddbdef8423c1a0b0c66940deb22c53c0baa92c",
+      "matchesLocalIgnoringLineEndings": true
+    },
+    {
+      "path": "/css/site-nav.css",
+      "status": 200,
+      "bytes": 3429,
+      "normalizedSha256": "a2884cb73b412f43c12f88c22de9a7b64fb867958b89500b58a31f0a0acf9a9f",
+      "matchesLocalIgnoringLineEndings": true
+    },
+    {
+      "path": "/css/footer.css",
+      "status": 200,
+      "bytes": 2430,
+      "normalizedSha256": "f6b55ba3eb2aa19cee851449fbce930014a3115ff374cb407cc2398343ed133b",
+      "matchesLocalIgnoringLineEndings": true
+    },
+    {
+      "path": "/css/contact.css",
+      "status": 200,
+      "bytes": 1852,
+      "normalizedSha256": "2c51b3559d698174f96c50788fc35a32119cc3942f98853b34523d05be5698ad",
+      "matchesLocalIgnoringLineEndings": true
+    },
+    {
+      "path": "/css/home.css",
+      "status": 200,
+      "bytes": 4362,
+      "normalizedSha256": "7b6727d0a407124813580c54f1288ae8f5ec60c0ba5691bdba3dcf6cc76e6419",
+      "matchesLocalIgnoringLineEndings": true
+    },
+    {
+      "path": "/css/artist-profile.css",
+      "status": 200,
+      "bytes": 4468,
+      "normalizedSha256": "339efca3352ca8f84b03348e6b5a41debf7564eb4e6d03897a6b93a9d7a8943f",
+      "matchesLocalIgnoringLineEndings": true
+    },
+    {
+      "path": "/js/script.js",
+      "status": 200,
+      "bytes": 3271,
+      "normalizedSha256": "c6502238e70d8c5be4da2c6a0c828ae622d806a7368e11058b3d93f4340d6976",
+      "matchesLocalIgnoringLineEndings": true
+    },
+    {
+      "path": "/js/contact.js",
+      "status": 200,
+      "bytes": 2578,
+      "normalizedSha256": "21e710993048952624a3719a2a8b98ceb415178cad67454b59c60f6d289857e1",
+      "matchesLocalIgnoringLineEndings": true
+    },
+    {
+      "path": "/js/scriptArtist.js",
+      "status": 200,
+      "bytes": 10489,
+      "normalizedSha256": "bec4b70bd018112fdbe9b7db98b0a2a5ef6b4002be7dded26b0c30b33a01fec0",
+      "matchesLocalIgnoringLineEndings": true
+    }
+  ],
+  "releaseMetadata": {
+    "generated_at": "2026-12-13T18:00:08+00:00",
+    "releaseCount": 62,
+    "newRelease": {
+      "id": "50fUvmfkfDKfJI3gJ0T5ir",
+      "title": "Nacido Para Volar",
+      "artist": "Frenzysax",
+      "artist_ids": [
+        "4NqtEeAINDNe0G3FiHbqbs"
+      ],
+      "image": "https://i.scdn.co/image/ab67616d0000b27366398eebb8534378a6667964",
+      "date": "2026-12-12",
+      "spotify": "https://open.spotify.com/album/50fUvmfkfDKfJI3gJ0T5ir",
+      "link_label": "Écouter sur Spotify",
+      "mobile_image": "https://i.scdn.co/image/ab67616d00001e0266398eebb8534378a6667964"
+    }
+  },
+  "coverMarkup": "an>\n                    <a href=\"?page=2#catalog\" rel=\"next\">Suivante →</a>\n            </nav>\n                </div>\n                            <div class=\"albumGrid\">\n                                                <article class=\"albumCard albumCard--lead\">\n        <a class=\"albumImage coverLink\" href=\"https://open.spotify.com/album/50fUvmfkfDKfJI3gJ0T5ir\" target=\"_blank\" rel=\"noopener noreferrer\">\n                            <picture>\n                    <source media=\"(max-width: 540px)\" srcset=\"https://i.scdn.co/image/ab67616d00001e0266398eebb8534378a6667964\" data-album-thumbnail>\n                        <img src=\"https://i.scdn.co/image/ab67616d0000b27366398eebb8534378a6667964\" alt=\"Nacido Para Volar - Frenzysax\" fetchpriority=\"high\">\n                            </picture>\n                    </a>\n        <div class=\"albumInfo\">\n            <p class=\"albumLeadLabel\">Dernière sortie</p>            <h3>Nacido Para Volar</h3>\n            <p class=\"artistName\">Frenzysax</p>\n                            <p class=\"releaseDate\">\n     ",
+  "pageSpeedAttempt": {
+    "strategy": "mobile",
+    "url": "https://daofamilyrecords.fr/",
+    "status": 429,
+    "reason": "Quota quotidien de l’API publique épuisé, aucun score obtenu."
+  },
+  "mobileCover": {
+    "url": "https://i.scdn.co/image/ab67616d00001e0266398eebb8534378a6667964",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "contentLength": 56371
+  }
+}

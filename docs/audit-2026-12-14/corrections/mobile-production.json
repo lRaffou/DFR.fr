@@ -1,0 +1,44 @@
+[
+  {
+    "informationLink": true,
+    "mainTargets": 1,
+    "overflow": 0,
+    "url": "/"
+  },
+  {
+    "informationLink": true,
+    "mainTargets": 1,
+    "overflow": 0,
+    "url": "/controller/artiste.php"
+  },
+  {
+    "informationLink": true,
+    "mainTargets": 1,
+    "overflow": 0,
+    "url": "/controller/album.php"
+  },
+  {
+    "informationLink": true,
+    "mainTargets": 1,
+    "overflow": 0,
+    "url": "/controller/video.php"
+  },
+  {
+    "informationLink": true,
+    "mainTargets": 1,
+    "overflow": 0,
+    "url": "/controller/evenement.php"
+  },
+  {
+    "informationLink": true,
+    "mainTargets": 1,
+    "overflow": 0,
+    "url": "/controller/booking.php"
+  },
+  {
+    "informationLink": true,
+    "mainTargets": 1,
+    "overflow": 0,
+    "url": "/controller/informations.php"
+  }
+]
