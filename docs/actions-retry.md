@@ -1,5 +1,10 @@
 # Relance automatique des tâches DFR
 
+La relance est active. Un [test réel sur GitHub](https://github.com/lRaffou/DFR.fr/actions/runs/50498427950)
+a confirmé la reprise automatique et le succès de la seconde tentative.
+La [recette du 19 décembre 2026](audit-2026-12-19/actions-retry.md) conserve les
+preuves et les limites vérifiées.
+
 ## Fonctionnement
 
 Le workflow `.github/workflows/auto-retry.yml` observe la fin des deux tâches
