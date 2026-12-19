@@ -62,10 +62,6 @@
     font-size: clamp(.8rem, 1vw, .9375rem);
 }
 
-.homeActions .btnSecondary span, .homeCaption span {
-    font: 1.3rem/1 Arial, sans-serif;
-}
-
 .homeShowcase {
     display: flex;
     align-items: center;
@@ -143,7 +139,7 @@
     background: var(--accent);
 }
 
-.homeArtistFeature:hover .homeCaption span { color: var(--accent-text); }
+.homeArtistFeature:hover .homeCaption .fa-chevron-right { color: var(--accent-text); }
 .homeControls:not([hidden]) { position: relative; display: flex; gap: .625rem; }
 
 .homeControls button {
@@ -158,7 +154,7 @@
 }
 
 .homeControls button:hover { color: black; background: white; }
-.homeControls button:first-child svg { transform: rotate(180deg); }
+.homeControls button .fas { font-size: 1.125rem; }
 
 @media (prefers-reduced-motion: no-preference) {
     .homePortrait img { animation: portraitIn .55s ease-out; }

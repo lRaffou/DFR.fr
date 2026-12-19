@@ -51,3 +51,13 @@ Le [commit de refonte 5f35402](https://github.com/lRaffou/DFR.fr/commit/5f35402)
 Le 19 décembre 2026, après déploiement sur [daofamilyrecords.fr](https://daofamilyrecords.fr/), les [contrôles publics](audit-2026-12-19/visuel/prod.json) confirment les sept réponses 200, la réponse 404 attendue et les 16 ressources CSS, JavaScript et WOFF2 examinées. Comparaison exacte des fichiers servis et locaux après normalisation des fins de ligne pour le texte. Les ressources conditionnelles non utilisées, comme le style de la prochaine date, ne figurent pas dans cette comparaison. La vérification ne permet pas de lire le code PHP du serveur.
 
 Le [test Chrome en production](audit-2026-12-19/visuel/live-chromium.json) a contrôlé la mise en page, les polices et la navigation entre portraits avec ouverture et fermeture de la fiche de Red Marshal aux cinq largeurs. Les deux flux publics sont restés accessibles. Aucun programme de synchronisation modifié.
+
+## Iconographie et identité du label · 19 décembre 2026
+
+Les commandes utilisent les SVG de [Font Awesome Free 6.5.2](https://github.com/FortAwesome/Font-Awesome/tree/6.5.2/svgs) intégrés à `css/icons.css` sous [licence CC BY 4.0](https://fontawesome.com/license/free). Pour ajouter un pictogramme, conserver son tracé et sa boîte de dessin, puis déclarer le masque dans cette feuille. Le libellé visible ou le nom accessible du bouton porte le sens de l’action. Masquer le pictogramme décoratif aux lecteurs d’écran avec `aria-hidden="true"`.
+
+Les flèches servent à parcourir les portraits et les pages. Le chevron ouvre une fiche. La flèche qui sort du carré reste réservée aux destinations externes. Le logo, l’onde sonore rouge et les sillons du disque gardent leur dessin propre à DFR.
+
+Les [retours de webdesigners](https://www.reddit.com/r/web_design/comments/1yavvmf/questions_on_seemingly_aigenerated_websites/) et les [critiques d’interfaces](https://www.reddit.com/r/UI_Design/comments/1xifkp9/what_is_it_about_aidesigned_interfaces_that_makes/) citent les pictogrammes systématiques, les textes répétitifs et les cartes toutes identiques. Ce sont des perceptions. [Nielsen Norman Group](https://www.nngroup.com/articles/ai-prototyping/) décrit aussi la tendance des outils de prototypage à répéter des modèles familiers. Pour DFR, privilégier les portraits, les pochettes, les lieux et les affiches du label. Avant d’ajouter une icône, vérifier quelle action elle permet de distinguer.
+
+Contrôles locaux sur Chrome 159 et WebKit 26.5, aux largeurs 320, 390, 768, 1 024 et 1 440 px. Vérification des masques, des commandes du portrait, des deux boutons de fermeture et des indicateurs de programme ouvert ou fermé. Les contrôles PHP des événements et du producteur Shotgun passent également.

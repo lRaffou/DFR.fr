@@ -6,7 +6,7 @@ function renderProjectLinks(array $links, string $name): void
         <?php foreach ($links as $label => $url): ?>
             <?php $external = str_starts_with($url, 'https://'); ?>
             <a href="<?= htmlspecialchars($url) ?>"<?= $external ? ' target="_blank" rel="noopener noreferrer"' : '' ?>
-                aria-label="<?= htmlspecialchars($name . ' — ' . $label) ?>"><?= htmlspecialchars($label) ?><span aria-hidden="true"><?= $external ? ' ↗' : ' →' ?></span></a>
+                aria-label="<?= htmlspecialchars($name . ' — ' . $label) ?>"><?= htmlspecialchars($label) ?> <i class="fas <?= $external ? 'fa-arrow-up-right-from-square' : 'fa-arrow-right' ?>" aria-hidden="true"></i></a>
         <?php endforeach; ?>
     </div>
     <?php
@@ -18,7 +18,7 @@ function renderHomeProjects(array $projects): string
     <section class="homeSection" aria-labelledby="projects-title">
         <div class="homeSectionHeading">
             <h2 id="projects-title">Les soirées DFR</h2>
-            <a href="/controller/evenement.php">Voir l’agenda <span aria-hidden="true">→</span></a>
+            <a href="/controller/evenement.php">Voir l’agenda <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
         <div class="dfrProjectGrid">
             <?php foreach ($projects as $id => $project): ?>

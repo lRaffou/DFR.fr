@@ -126,12 +126,12 @@ document.addEventListener("DOMContentLoaded", function () {
                                     artist.social_spotify
                                         ? `
                                     <a href="${escapeHtml(artist.social_spotify)}"
-                                    class="socialLink" target="_blank" rel="noopener noreferrer" aria-label="${name} sur Spotify"><i class="fab fa-spotify"></i></a>
+                                    class="socialLink" target="_blank" rel="noopener noreferrer" aria-label="${name} sur Spotify"><i class="fab fa-spotify" aria-hidden="true"></i></a>
                                 `
                                         : ""
                                 }
                                 <a href="${escapeHtml(artist.social_instagram)}"
-                                class="socialLink" target="_blank" rel="noopener noreferrer" aria-label="${name} sur Instagram"><i class="fab fa-instagram"></i></a>
+                                class="socialLink" target="_blank" rel="noopener noreferrer" aria-label="${name} sur Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                             </div>
                             <div class="artistShare">
                                 <button type="button" class="artistShareButton">Copier le lien</button>

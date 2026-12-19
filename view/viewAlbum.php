@@ -11,11 +11,11 @@ function renderCataloguePagination(array $pagination, string $location, array $f
     ?>
     <nav class="catalogPagination" aria-label="Pages du catalogue (<?= htmlspecialchars($location) ?>)">
         <?php if ($pagination['page'] > 1): ?>
-            <a href="<?= $pageUrl($pagination['page'] - 1) ?>" rel="prev">← Précédente</a>
+            <a href="<?= $pageUrl($pagination['page'] - 1) ?>" rel="prev"><i class="fas fa-arrow-left" aria-hidden="true"></i> Précédente</a>
         <?php endif; ?>
         <span aria-current="page">Page <?= $pagination['page'] ?> sur <?= $pagination['pages'] ?></span>
         <?php if ($pagination['page'] < $pagination['pages']): ?>
-            <a href="<?= $pageUrl($pagination['page'] + 1) ?>" rel="next">Suivante →</a>
+            <a href="<?= $pageUrl($pagination['page'] + 1) ?>" rel="next">Suivante <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         <?php endif; ?>
     </nav>
     <?php

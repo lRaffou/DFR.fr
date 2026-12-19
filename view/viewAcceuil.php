@@ -37,7 +37,7 @@ function renderAcceuil(string $nextEvent)
                     <h1 id="home-title">Dao Family <span>Records</span></h1>
                     <div class="homeActions">
                         <a href="#playlist-dfr" class="btnPrimary"><i class="fas fa-play" aria-hidden="true"></i> Écouter la playlist</a>
-                        <a href="/controller/evenement.php" class="btnSecondary">Nos événements <span aria-hidden="true">↗</span></a>
+                        <a href="/controller/evenement.php" class="btnSecondary">Nos événements</a>
                     </div>
                 </div>
                 <div class="homeShowcase" role="group" aria-label="Les artistes du label">
@@ -57,16 +57,14 @@ function renderAcceuil(string $nextEvent)
                                     <img src="<?= htmlspecialchars($portrait) ?>"
                                         alt="" <?= $first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?>>
                                 </span>
-                                <span class="homeCaption"><?= htmlspecialchars($artist['name']) ?> <span aria-hidden="true">↗</span></span>
+                                <span class="homeCaption"><?= htmlspecialchars($artist['name']) ?> <i class="fas fa-chevron-right" aria-hidden="true"></i></span>
                             </a>
                         <?php endforeach; ?>
                     </div>
                     <div class="homeControls" hidden>
                         <?php foreach ([-1 => 'Artiste précédent', 1 => 'Artiste suivant'] as $step => $label): ?>
                             <button type="button" data-step="<?= $step ?>" aria-label="<?= $label ?>">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                                    <path d="M3 12h17m-7-7 7 7-7 7"/>
-                                </svg>
+                                <i class="fas <?= $step < 0 ? 'fa-arrow-left' : 'fa-arrow-right' ?>" aria-hidden="true"></i>
                             </button>
                         <?php endforeach; ?>
                     </div>
@@ -79,7 +77,7 @@ function renderAcceuil(string $nextEvent)
         <section class="homeSection" aria-labelledby="home-releases-title">
             <div class="homeSectionHeading">
                 <h2 id="home-releases-title">À la une</h2>
-                <a href="/controller/album.php">Toutes les sorties <span aria-hidden="true">↗</span></a>
+                <a href="/controller/album.php">Toutes les sorties <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="releasesGrid">
                 <?php foreach ($releases['featured'] as $release): ?>
@@ -91,7 +89,7 @@ function renderAcceuil(string $nextEvent)
         <section class="homeSection homePlaylist" id="playlist-dfr" aria-labelledby="home-playlist-title">
             <div class="homeSectionHeading">
                 <h2 id="home-playlist-title">Écoutez nos artistes</h2>
-                <a href="<?= $playlistUrl ?>" target="_blank" rel="noopener noreferrer">Ouvrir sur Spotify <span aria-hidden="true">↗</span></a>
+                <a href="<?= $playlistUrl ?>" target="_blank" rel="noopener noreferrer">Ouvrir sur Spotify <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             </div>
             <div class="spotifyPlayer">
                 <a class="spotifyPreview" href="<?= $playlistUrl ?>"
@@ -105,7 +103,7 @@ function renderAcceuil(string $nextEvent)
         <section class="homeSection" aria-labelledby="home-videos-title">
             <div class="homeSectionHeading">
                 <h2 id="home-videos-title">Vidéos &amp; sets</h2>
-                <a href="/controller/video.php">Toutes les vidéos <span aria-hidden="true">→</span></a>
+                <a href="/controller/video.php">Toutes les vidéos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="homeVideos">
                 <?php foreach ($videoSelection as $video): ?>

@@ -59,7 +59,7 @@ return [
     ],
     [
         'project' => 'The Red Night', 'title' => 'Sushi/Techno #2 · Nouvel An 2026',
-        'start' => '2025-12-31T18:00:00+01:00', 'end' => '2026-01-01T05:00:00+01:00', 'date' => '31 décembre 2025 → 1er janvier 2026',
+        'start' => '2025-12-31T18:00:00+01:00', 'end' => '2026-01-01T05:00:00+01:00', 'date' => 'Du 31 décembre 2025 au 1er janvier 2026',
         'venue' => 'Dozo · Toulouse',
         'description' => 'Le réveillon au Dozo : deux scènes, sushis, musique électronique et performances, de 18h à 5h.',
         'lineup' => 'Hajar, Red Marshal, Tilda Massol, Greg Saelen, Fernando Gomez, Dao Brothers, 3HP, Hiyo. Performance : Nissou.',

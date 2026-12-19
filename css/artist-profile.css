@@ -53,9 +53,8 @@
     text-transform: uppercase;
 }
 
-.artistCardTitle svg {
-    flex: none;
-    width: clamp(1rem, 2vw, 1.5rem);
+.artistCardTitle .fa-chevron-right {
+    font-size: clamp(.85rem, 1.3vw, 1.1rem);
     color: var(--accent);
 }
 
@@ -163,7 +162,7 @@ body.modalOpen { overflow: hidden; }
     border: 1px solid #6b6b6f;
     background: var(--ink);
     color: #fff;
-    font: 32px/1 sans-serif;
+    font-size: 1.25rem;
     pointer-events: auto;
 }
 
@@ -396,8 +395,8 @@ body.modalOpen { overflow: hidden; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .artistImage img,
-    .artistCardTitle svg { transition: transform .3s ease; }
-    .artistCard:hover .artistCardTitle svg { transform: translate(2px, -2px); }
+    .artistCardTitle .fa-chevron-right { transition: transform .3s ease; }
+    .artistCard:hover .artistCardTitle .fa-chevron-right { transform: translateX(2px); }
     .artistCard:hover .artistImage img {
         transform: scale(calc(var(--artist-card-scale, 1) * 1.035));
     }

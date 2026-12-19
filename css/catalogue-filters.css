@@ -59,6 +59,7 @@
 
 .catalogueFilterActions a, .catalogPagination a {
     display: inline-flex;
+    gap: .5rem;
     align-items: center;
     min-height: 44px;
     color: var(--paper);

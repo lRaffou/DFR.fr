@@ -66,10 +66,10 @@ function renderBooking(): string
                         <div class="bookingLinks">
                             <a class="bookingAction btnSecondary" href="<?= $escape($bookingMail) ?>" aria-label="<?= $escape('Booking — ' . $name) ?>"><i class="fas fa-envelope" aria-hidden="true"></i> Booking</a>
                             <?php if ($pressImage !== null): ?>
-                                <a class="bookingTextLink" href="<?= $escape($pressImage) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= $escape('Voir le visuel — ' . $name) ?>">Voir le visuel <span aria-hidden="true">↗</span></a>
+                                <a class="bookingTextLink" href="<?= $escape($pressImage) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= $escape('Voir le visuel — ' . $name) ?>">Voir le visuel <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                             <?php endif; ?>
                             <a class="bookingTextLink" href="<?= $escape($profile) ?>" aria-label="<?= $escape('Fiche complète — ' . $name) ?>"
-                                aria-haspopup="dialog" data-artist-modal data-artist="<?= $escape($id) ?>">Fiche complète <span aria-hidden="true">→</span></a>
+                                aria-haspopup="dialog" data-artist-modal data-artist="<?= $escape($id) ?>">Fiche complète <i class="fas fa-chevron-right" aria-hidden="true"></i></a>
                         </div>
                     </article>
                 <?php endforeach; ?>

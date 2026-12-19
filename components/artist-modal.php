@@ -12,7 +12,7 @@ function renderArtistModal(array $artists): void
         data-artist-share-page="<?= htmlspecialchars(dfrAbsoluteUrl('/controller/artiste.php'), ENT_QUOTES, 'UTF-8') ?>">
         <div class="modalContent">
             <div class="artistModalBar">
-                <button type="button" class="closeModal" aria-label="Fermer la fiche artiste" autofocus>&times;</button>
+                <button type="button" class="closeModal" aria-label="Fermer la fiche artiste" autofocus><i class="fas fa-xmark" aria-hidden="true"></i></button>
             </div>
             <div id="artistDetailsContainer"></div>
         </div>

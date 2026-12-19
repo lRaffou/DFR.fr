@@ -77,9 +77,7 @@ function renderArtiste(array $artists, ?string $profileId = null): string
                     <div class="artistInfo">
                         <div class="artistCardTitle">
                             <h2><?= $escape($artist['name']) ?></h2>
-                            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M4 20 20 4M5 4h15v15"/>
-                            </svg>
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
                         </div>
                         <p><?= $escape($artist['role']) ?></p>
                         <div class="artistGenres">

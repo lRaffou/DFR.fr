@@ -7,7 +7,7 @@ function dfrSite(): array
         'navigation' => [
             ['/index.php', 'Accueil', 'fa-home'],
             ['/controller/evenement.php', 'Événements', 'fa-calendar-alt'],
-            ['/controller/artiste.php', 'Artistes', 'fa-music'],
+            ['/controller/artiste.php', 'Artistes', 'fa-users'],
             ['/controller/video.php', 'Vidéos', 'fa-video'],
             ['/controller/album.php', 'Sorties', 'fa-compact-disc'],
         ],

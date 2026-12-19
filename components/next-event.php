@@ -24,7 +24,7 @@ function renderNextDfrEvent(array $events, ?DateTimeImmutable $now = null): stri
             </p>
         </div>
         <a class="btnPrimary" href="<?= $escape($event['url']) ?>" target="_blank" rel="noopener noreferrer">
-            <?= $isShotgun ? 'Voir sur Shotgun' : 'Voir l’annonce' ?> <span aria-hidden="true">↗</span>
+            <?= $isShotgun ? 'Voir sur Shotgun' : 'Voir l’annonce' ?> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
         </a>
     </section>
     <?php

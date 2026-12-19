@@ -196,19 +196,13 @@
 
 .dfrEventDetails > summary::-webkit-details-marker { display: none; }
 
-.dfrEventDetails > summary::after {
-    content: "";
-    flex: none;
-    width: 1rem;
-    height: 1rem;
-    background:
-        linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat,
-        linear-gradient(var(--accent), var(--accent)) center / 2px 100% no-repeat;
+.dfrEventDetails > summary .fas {
+    color: var(--accent);
+    font-size: 1rem;
 }
 
-.dfrEventDetails[open] > summary::after {
-    background-size: 100% 2px, 0 0;
-}
+.dfrEventDetails:not([open]) .fa-minus,
+.dfrEventDetails[open] .fa-plus { display: none; }
 
 .dfrEventDetailsBody {
     padding-bottom: 1rem;
@@ -221,7 +215,7 @@
 
 @media (forced-colors: active) {
     .dfrEventDetails > summary { display: list-item; list-style: revert; }
-    .dfrEventDetails > summary::after { display: none; }
+    .dfrEventDetails > summary .fas { display: none; }
 }
 
 @media (min-width: 600px) {

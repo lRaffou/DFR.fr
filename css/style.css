@@ -136,9 +136,7 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
     text-decoration: none;
 }
 
-:is(.editorialSectionHeading, .homeSectionHeading) > a span {
-    font: 1.5rem/1 Arial, sans-serif;
-}
+:is(.editorialSectionHeading, .homeSectionHeading) > a .fa-arrow-right { font-size: 1.15em; }
 
 :is(.editorialSectionHeading, .homeSectionHeading) > a:hover, .dfrEyebrow, .videoFormat, .albumLeadLabel {
     color: var(--accent-text);
@@ -179,7 +177,6 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
 
 .videoSectionLinks, .dfrEventJump { margin-top: 1.25rem; }
 .dfrProjectLinks { margin-top: auto; }
-.dfrProjectLinks a span { font-size: 1rem; }
 
 #catalog, .videoGallery, #next-events-title, #past-events-title, #playlist-dfr {
     scroll-margin-top: calc(var(--desktop-header-height, 0px) + 1.25rem);

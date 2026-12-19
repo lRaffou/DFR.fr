@@ -31,7 +31,7 @@ function renderVideo()
         <section class="videoFeature" aria-labelledby="featured-video-title">
             <div class="editorialSectionHeading">
                 <h2 id="featured-video-title">À la une</h2>
-                <a href="<?= $escape($videos['channel']) ?>" target="_blank" rel="noopener noreferrer">Chaîne YouTube DFR <span aria-hidden="true">↗</span></a>
+                <a href="<?= $escape($videos['channel']) ?>" target="_blank" rel="noopener noreferrer">Chaîne YouTube DFR <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             </div>
             <article class="videoFeaturePanel">
                 <div class="videoFeatureMedia" data-video="<?= $escape($featured['id']) ?>" data-title="<?= $escape($featured['artist'] . ' — ' . $featured['title']) ?>"><?= renderYouTubePreview($featured) ?></div>
@@ -39,7 +39,7 @@ function renderVideo()
                     <p class="videoFormat">Audio officiel</p>
                     <h3><?= $escape($featured['title']) ?></h3>
                     <p class="videoCredits"><?= $escape($featured['artist']) ?> · Sortie le <time datetime="<?= $escape($featured['date']) ?>"><?= (new DateTimeImmutable($featured['date']))->format('d/m/Y') ?></time></p>
-                    <a class="videoFeatureLink" href="https://www.youtube.com/watch?v=<?= rawurlencode($featured['id']) ?>" target="_blank" rel="noopener noreferrer">Écouter sur YouTube <span aria-hidden="true">↗</span></a>
+                    <a class="videoFeatureLink" href="https://www.youtube.com/watch?v=<?= rawurlencode($featured['id']) ?>" target="_blank" rel="noopener noreferrer">Écouter sur YouTube <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                 </div>
             </article>
         </section>
@@ -49,7 +49,7 @@ function renderVideo()
                 <h2 id="video-player-title">Lecteur vidéo</h2>
                 <div class="videoInlineActions">
                     <button id="videoPlayerClose" type="button" class="btnSecondary">Fermer le lecteur</button>
-                    <a id="videoPlayerYoutube" class="btnSecondary" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube <span aria-hidden="true">↗</span></a>
+                    <a id="videoPlayerYoutube" class="btnSecondary" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div id="videoPlayerMedia" class="videoInlineMedia"></div>
@@ -60,7 +60,7 @@ function renderVideo()
                 <div class="editorialSectionHeading">
                     <h2 id="video-<?= $section ?>-title"><?= $gallery['heading'] ?></h2>
                     <?php if ($section === 'collection'): ?>
-                        <a href="<?= $escape($videos['playlist']) ?>" target="_blank" rel="noopener noreferrer">Playlist clips et lives <span aria-hidden="true">↗</span></a>
+                        <a href="<?= $escape($videos['playlist']) ?>" target="_blank" rel="noopener noreferrer">Playlist clips et lives <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                     <?php endif; ?>
                 </div>
                 <div class="videoGrid">
@@ -82,7 +82,7 @@ function renderVideo()
                                     <p>Sortie le <time datetime="<?= $escape($video['date']) ?>"><?= (new DateTimeImmutable($video['date']))->format('d/m/Y') ?></time></p>
                                 <?php endif; ?>
                                 <p class="videoExternalLink"><a href="https://www.youtube.com/watch?v=<?= rawurlencode($video['id']) ?>"
-                                    target="_blank" rel="noopener noreferrer" aria-label="<?= $escape('Voir ' . $label . ' sur YouTube') ?>">Voir sur YouTube <span aria-hidden="true">↗</span></a></p>
+                                    target="_blank" rel="noopener noreferrer" aria-label="<?= $escape('Voir ' . $label . ' sur YouTube') ?>">Voir sur YouTube</a></p>
                             </div>
                         </article>
                     <?php endforeach; ?>

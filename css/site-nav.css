@@ -49,7 +49,6 @@
 .siteMenu ul { list-style: none; }
 
 .siteBooking {
-    gap: .85rem;
     padding: .55rem 1.15rem;
     border: 1px solid #ffffff80;
     border-radius: 2px;
@@ -58,7 +57,6 @@
     text-transform: uppercase;
 }
 
-.siteBooking span { font: 1.275rem/1 Arial, sans-serif; }
 .siteBooking:is(:hover, [aria-current]) { background: white; color: var(--ink); }
 .siteNavLink { position: relative; color: #ceced0; }
 .siteNavLink:is(:hover, [aria-current]) { color: #fff; }
@@ -92,7 +90,7 @@
     .siteSocial { display: none; }
     .siteBrand { font-size: .8125rem; gap: .5rem; }
     .siteBrand img { height: 2.125rem; }
-    .siteBooking { padding-inline: .85rem; gap: .5rem; }
+    .siteBooking { padding-inline: 1.125rem; }
 
     .siteMenu {
         position: fixed;
@@ -155,7 +153,7 @@
         .siteSocial { display: none; }
         .siteBrand span { width: 1px; height: 1px; overflow: hidden; position: absolute; }
         .siteMenu ul { gap: 1.6vw; }
-        .siteBooking { padding-inline: .5rem; gap: .3rem; }
+        .siteBooking { padding-inline: .5rem; }
     }
 }
 

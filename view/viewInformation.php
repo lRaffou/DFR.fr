@@ -22,8 +22,8 @@ function renderInformation(): string
             <section aria-labelledby="information-hosting">
                 <h2 id="information-hosting">Hébergement</h2>
                 <p>Le site est hébergé par Hostinger. Ses coordonnées et ses informations de confidentialité sont disponibles sur ses pages officielles.</p>
-                <p><a href="https://www.hostinger.com/legal/universal-terms-of-service-agreement" target="_blank" rel="noopener noreferrer">Informations de l’hébergeur <span aria-hidden="true">↗</span></a></p>
-                <p><a href="https://www.hostinger.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Confidentialité chez Hostinger <span aria-hidden="true">↗</span></a></p>
+                <p><a href="https://www.hostinger.com/legal/universal-terms-of-service-agreement" target="_blank" rel="noopener noreferrer">Informations de l’hébergeur&nbsp;<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                <p><a href="https://www.hostinger.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Confidentialité chez Hostinger&nbsp;<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
             </section>
             <section aria-labelledby="information-email">
                 <h2 id="information-email">Vos demandes par e-mail</h2>
@@ -35,9 +35,9 @@ function renderInformation(): string
                 <p>Spotify fournit les écoutes et certaines pochettes, YouTube les vidéos et leurs miniatures, et Shotgun les agendas et les liens de billetterie.</p>
                 <p>L’affichage de ces contenus établit une connexion avec ces fournisseurs. Ils peuvent recevoir des informations techniques de connexion et utiliser des cookies selon leurs propres règles et les réglages de votre navigateur.</p>
                 <ul>
-                    <li><a href="https://www.spotify.com/fr/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Confidentialité Spotify <span aria-hidden="true">↗</span></a></li>
-                    <li><a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Confidentialité Google et YouTube <span aria-hidden="true">↗</span></a></li>
-                    <li><a href="https://support.shotgun.live/hc/fr/articles/14330537455762" target="_blank" rel="noopener noreferrer">Confidentialité Shotgun <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://www.spotify.com/fr/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Confidentialité Spotify&nbsp;<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+                    <li><a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Confidentialité Google et YouTube&nbsp;<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+                    <li><a href="https://support.shotgun.live/hc/fr/articles/14330537455762" target="_blank" rel="noopener noreferrer">Confidentialité Shotgun&nbsp;<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
                 </ul>
             </section>
         </div>

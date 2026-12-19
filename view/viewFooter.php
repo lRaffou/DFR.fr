@@ -54,7 +54,7 @@ function renderFooter(): string
         <div class="contactMailHeader">
             <h2 id="contact-mail-title">Écrire par e-mail</h2>
             <form method="dialog">
-                <button class="contactMailClose" type="submit" aria-label="Fermer le contact" autofocus>&times;</button>
+                <button class="contactMailClose" type="submit" aria-label="Fermer le contact" autofocus><i class="fas fa-xmark" aria-hidden="true"></i></button>
             </form>
         </div>
         <label for="contact-mail-address">Adresse e-mail</label>
@@ -65,8 +65,8 @@ function renderFooter(): string
         <p id="contact-mail-status" role="status"></p>
         <p id="contact-mail-subject" class="contactMailSubject" hidden></p>
         <div class="contactMailLinks">
-            <a id="contact-mail-gmail" target="_blank" rel="noopener noreferrer">Ouvrir dans Gmail <span aria-hidden="true">↗</span></a>
-            <a id="contact-mail-outlook" target="_blank" rel="noopener noreferrer">Ouvrir dans Outlook.com <span aria-hidden="true">↗</span></a>
+            <a id="contact-mail-gmail" target="_blank" rel="noopener noreferrer">Ouvrir dans Gmail <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a id="contact-mail-outlook" target="_blank" rel="noopener noreferrer">Ouvrir dans Outlook.com <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             <a id="contact-mail-native">Ouvrir mon application mail</a>
         </div>
     </dialog>

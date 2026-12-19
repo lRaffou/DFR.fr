@@ -31,11 +31,15 @@ function renderEventArchiveCard(array $event, bool $past): string
             <p class="dfrEventDate"><time datetime="<?= $escape($event['start']) ?>"><?= $escape($event['date']) ?></time></p>
             <p class="dfrEventVenue"><?= $escape($event['venue']) ?></p>
             <div class="dfrEventLinks">
-                <a href="<?= $escape($event['url']) ?>" target="_blank" rel="noopener noreferrer"><?= $past ? 'Infos de l’édition' : 'Voir les informations' ?> <span aria-hidden="true">↗</span></a>
+                <a href="<?= $escape($event['url']) ?>" target="_blank" rel="noopener noreferrer"><?= $past ? 'Infos de l’édition' : 'Voir les informations' ?> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             </div>
         </div>
         <details class="dfrEventDetails"<?= $past ? '' : ' open' ?>>
-            <summary><?= empty($event['media']) ? 'Programme' : 'Programme et retours' ?></summary>
+            <summary>
+                <?= empty($event['media']) ? 'Programme' : 'Programme et retours' ?>
+                <i class="fas fa-plus" aria-hidden="true"></i>
+                <i class="fas fa-minus" aria-hidden="true"></i>
+            </summary>
             <div class="dfrEventDetailsBody">
                 <p><?= $escape($event['description']) ?></p>
                 <?php if ($event['lineup'] !== ''): ?>
@@ -44,7 +48,7 @@ function renderEventArchiveCard(array $event, bool $past): string
                 <?php if (!empty($event['media'])): ?>
                     <div class="dfrEventLinks">
                         <?php foreach ($event['media'] as $label => $url): ?>
-                            <a href="<?= $escape($url) ?>" target="_blank" rel="noopener noreferrer"><?= $escape($label) ?> <span aria-hidden="true">↗</span></a>
+                            <a href="<?= $escape($url) ?>" target="_blank" rel="noopener noreferrer"><?= $escape($label) ?> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>

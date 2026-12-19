@@ -66,9 +66,11 @@
 }
 
 .contactMailDialog .contactMailClose {
+    display: grid;
+    place-items: center;
     width: 44px;
     padding: 0;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
 }
 
 .contactMailDialog button:hover,

@@ -95,7 +95,7 @@ function renderHeader(
                     <?php endforeach; ?>
                 </div>
                 <a class="siteBooking" href="<?= $escape($booking[0]) ?>"<?= $currentPath === $booking[0] ? ' aria-current="page"' : '' ?>>
-                    <?= $escape($booking[1]) ?> <span aria-hidden="true">↗</span>
+                    <?= $escape($booking[1]) ?>
                 </a>
             </nav>
         </header>
