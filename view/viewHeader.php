@@ -31,7 +31,9 @@ function renderHeader(
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-        <link rel="icon" type="image/png" href="/img/1logo_simple_dfr_blanc.png">
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+        <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
         <link rel="preload" href="/fonts/Anton/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
         <?php foreach (['style.css', 'icons.css', 'site-nav.css', 'footer.css', 'contact.css', ...$stylesheets] as $stylesheet): ?>
             <link rel="stylesheet" href="/css/<?= $escape($stylesheet) ?>?v=<?= filemtime(__DIR__ . '/../css/' . $stylesheet) ?>">
