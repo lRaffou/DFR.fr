@@ -32,7 +32,14 @@ jobs:
         run: |
           set -euo pipefail
           for route in / /controller/artiste.php /controller/album.php /controller/video.php /controller/evenement.php /controller/booking.php /controller/informations.php; do
-            status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 20 --retry 2 "https://daofamilyrecords.fr$route")
+            echo "Vérification de la page $route"
+            if status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 20 --retry 2 "https://daofamilyrecords.fr$route"); then
+              :
+            else
+              curl_exit=$?
+              echo "::error::La page $route est inaccessible (cURL $curl_exit, HTTP ${status:-000})."
+              exit "$curl_exit"
+            fi
             if [ "$status" != 200 ]; then
               echo "::error::La page $route répond $status."
               exit 1
