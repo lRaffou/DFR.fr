@@ -61,3 +61,35 @@ Les flèches servent à parcourir les portraits et les pages. Le chevron ouvre u
 Les [retours de webdesigners](https://www.reddit.com/r/web_design/comments/1yavvmf/questions_on_seemingly_aigenerated_websites/) et les [critiques d’interfaces](https://www.reddit.com/r/UI_Design/comments/1xifkp9/what_is_it_about_aidesigned_interfaces_that_makes/) citent les pictogrammes systématiques, les textes répétitifs et les cartes toutes identiques. Ce sont des perceptions. [Nielsen Norman Group](https://www.nngroup.com/articles/ai-prototyping/) décrit aussi la tendance des outils de prototypage à répéter des modèles familiers. Pour DFR, privilégier les portraits, les pochettes, les lieux et les affiches du label. Avant d’ajouter une icône, vérifier quelle action elle permet de distinguer.
 
 Contrôles locaux sur Chrome 159 et WebKit 26.5, aux largeurs 320, 390, 768, 1 024 et 1 440 px. Vérification des masques, des commandes du portrait, des deux boutons de fermeture et des indicateurs de programme ouvert ou fermé. Les contrôles PHP des événements et du producteur Shotgun passent également.
+
+## Direction éditoriale du label · 19 décembre 2026
+
+La [passe éditoriale 8c879b9](https://github.com/lRaffou/DFR.fr/commit/8c879b9) conserve le rouge, le logo, les caractères Anton et Montserrat et l’onde de DFR. Le [point de retour 4153ecd](https://github.com/lRaffou/DFR.fr/commit/4153ecd) a été créé avant la première modification. Les choix ci-dessous actualisent la direction graphique précédente. Le référentiel reste Patron-Web 1.4.0.
+
+Le public doit pouvoir reconnaître les artistes, écouter un titre et retrouver une soirée depuis son téléphone. Les programmateurs doivent pouvoir contacter le label ou ouvrir la fiche d’un artiste sans quitter Booking. Le prototype PHP utilise les mêmes données locales des deux côtés de la comparaison. Les [archives du label](../model/events.php) fournissent les lieux, les dates et les noms cités. Les photographies viennent des galeries DFR existantes.
+
+| Écran | Avant | Après |
+| --- | --- | --- |
+| 390 × 844 | [Accueil](audit-2026-12-19/edition/avant-390.jpg) | [Accueil](audit-2026-12-19/edition/apres-390.jpg) |
+| 1 440 × 900 | [Accueil](audit-2026-12-19/edition/avant-1440.jpg) | [Accueil](audit-2026-12-19/edition/apres-1440.jpg) |
+
+Sur [l’accueil entier](audit-2026-12-19/edition/accueil-entier.jpg), une pochette ouvre la sélection, deux autres l’accompagnent. Les liens vers les soirées associent une photo de scène à un texte court. Les visiteurs peuvent ouvrir le lecteur dans la page ou rejoindre Spotify. Sur un téléphone, la première pochette utilise sa source de 640 px. Pour Red Destruction, elle pèse 56 660 octets contre 8 736 pour la miniature de 256 px. Les deux autres conservent leurs miniatures. Toutes restent en chargement différé.
+
+Les titres seuls remplacent les phrases qui répétaient le nom des rubriques. Sur grand écran, la page Artistes montre trois portraits puis quatre. Les agendas et les archives sont séparés. Les dates, crédits, filtres, fiches, programmes et accès directs restent disponibles. Les synchronisations et leurs données ne changent pas.
+
+### Contrôles de la version 8c879b9
+
+Deux agents ont travaillé sur les portraits et les événements. Un troisième a testé le rendu indépendamment. Il a relevé deux défauts corrigés avant publication. Sur [tablette](audit-2026-12-19/edition/dao-brothers-tablette.jpg), le titre plus étroit laisse les visages de Dao Brothers dégagés. À [200 %](audit-2026-12-19/edition/playlist-zoom.jpg), le disque s’efface si la largeur disponible ne permet plus de lire le lien. Les vérifications de position du lien et du disque couvrent 24 largeurs entre 320 et 1 920 px à 100, 150 et 200 % dans chaque moteur.
+
+Les pages MDN consultées le 19 décembre 2026 documentent les [colonnes de grille](https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/grid-template-columns), le [cadrage](https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/object-position) et les [proportions des images](https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/aspect-ratio). La disposition de base garde les portraits en une colonne et le texte du disque sur fond clair. Les requêtes de conteneur adaptent la disposition quand il reste assez de place.
+
+- [Grille de contrôle](audit-2026-12-19/edition/checklist.csv) et mesures locales avec PHP 8.4.5, Node 20.19.2, [Chrome 159](audit-2026-12-19/edition/local-chromium.json) et [WebKit 26.5](audit-2026-12-19/edition/local-webkit.json). Sept pages et l’erreur 404 sur cinq largeurs. Aucun débordement horizontal constaté.
+- [Parcours](audit-2026-12-19/edition/parcours.json) et [mouvement réduit](audit-2026-12-19/edition/parcours-reduits.json). Les deux exécutions finales ont validé 76 scénarios chacune et 63 destinations internes. Un clic automatisé immédiat sur YouTube après l’ouverture de Spotify a dépassé le délai lors d’un premier essai Chrome à 390 px. Le changement de lecteur a ensuite réussi 18 fois par moteur après stabilisation du défilement, au clic et au toucher simulé.
+- Les tests des lecteurs simulent les services tiers. Ils vérifient les commandes, les URL et le chargement à la demande. Les deux agendas réels ont aussi répondu en HTTP 200. Aucun envoi de mail, essai sur téléphone physique, contrôle au lecteur d’écran ni validation de diffusion audio ou vidéo sur un compte tiers.
+- Les contrôles PHP passent pour les vues, le catalogue Spotify, les événements, Shotgun et la surveillance. Pour revenir à la version précédente, exécuter `git revert 8c879b9` sur une copie propre et à jour, vérifier le rendu puis pousser l’annulation sur `main`. L’application inverse des changements a été vérifiée à blanc avec `git apply --check --reverse`. Aucune restauration des flux n’est nécessaire.
+
+### Vérification publique
+
+Le 19 décembre 2026, [le contrôle sur le domaine du label](audit-2026-12-19/edition/prod.json) a retrouvé les sept pages publiques, la réponse 404 attendue et les 16 fichiers CSS, JavaScript et WOFF2 attendus pour la version 8c879b9, après normalisation des fins de ligne des fichiers texte. Les deux flux publics ont répondu. Le contrôle porte sur les ressources exposées, sans accès au PHP du serveur.
+
+[Chrome sur le site en ligne](audit-2026-12-19/edition/live-chromium.json) a vérifié la largeur, le menu et l’ouverture de la fiche depuis le portrait à cinq largeurs. À 390 et 1 440 px, les trois pochettes, les deux photos des soirées et les trois vignettes vidéo ont été décodées. Les liens depuis l’accueil ont atteint le bon agenda sous le menu, et les dialogues de fiche et de contact se sont ouverts dans Booking.
