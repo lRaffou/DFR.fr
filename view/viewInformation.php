@@ -10,7 +10,6 @@ function renderInformation(): string
     <main class="editorialPage mainInformation" id="main-content" tabindex="-1">
         <header class="editorialHeader">
             <h1>Informations et confidentialité</h1>
-            <p>Les coordonnées du label et les services utilisés sur ce site.</p>
         </header>
         <div class="informationSections">
             <section aria-labelledby="information-contact">

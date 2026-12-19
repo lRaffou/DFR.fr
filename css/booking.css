@@ -1,52 +1,35 @@
-.bookingOverview, .bookingGrid {
+#booking-title, #booking-contact, #booking-request, #booking-artists {
+    scroll-margin-top: calc(var(--desktop-header-height, 0px) + 1.25rem);
+}
+
+.bookingNote {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap);
-}
-
-.bookingOverview {
-    container: booking / inline-size;
+    gap: 1.25rem 5%;
     margin-bottom: var(--section);
-    background: var(--panel);
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 0;
 }
 
-.bookingContact, .bookingNote { padding: clamp(1.5rem, 3.25vw, 3rem); }
-
-.bookingContact {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    background: linear-gradient(90deg, #13080b 5%, #400718b3, #0b0b0b5c),
-        url(/img/gallerie/webp/red-marshal-2.webp) 72% 45% / cover;
+.bookingNote p, .bookingBio {
+    max-width: 62ch;
+    color: #d3d3d6;
+    font-size: .925rem;
+    line-height: 1.65;
 }
 
-.bookingOverview h2 {
-    margin-bottom: 1rem;
-    font: 400 clamp(1.75rem, 2.8vw, 2.625rem)/1.15 var(--display);
-    text-transform: uppercase;
+.bookingNote strong {
+    display: block;
+    margin-bottom: .35rem;
+    font-family: var(--bold);
+    color: var(--paper);
 }
-
-.bookingNote p, .bookingBio { color: #d3d3d6; font-size: .925rem; line-height: 1.65; }
-.bookingNote p + p { margin-top: .55rem; }
-.bookingNote strong { font-family: var(--bold); color: var(--paper); }
-.bookingGrid { column-gap: clamp(2rem, 5vw, 4.5rem); }
 
 .bookingCard {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding-block: .625rem var(--gap);
-    border-bottom: 1px solid var(--rule);
-}
-
-.bookingCardTop {
     display: grid;
-    grid-template-columns: 23% minmax(0, 1fr);
-    gap: clamp(.85rem, 1.8vw, 1.5rem);
-    align-items: start;
+    grid-template-columns: clamp(6.5rem, 11vw, 10rem) minmax(0, 1fr) fit-content(36%);
+    align-items: center;
+    gap: var(--gap) clamp(1.5rem, 3vw, 3rem);
+    padding-block: var(--gap);
+    border-top: 1px solid var(--rule);
 }
 
 .bookingPortrait {
@@ -74,35 +57,32 @@
 .bookingLinks {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: .25rem clamp(.75rem, 2vw, 1.75rem);
-    margin-top: auto;
+    gap: .25rem clamp(1rem, 2vw, 2rem);
 }
 
-.bookingLinks .bookingAction { padding-inline: .875rem; }
-.bookingTextLink {
+.bookingLinks a {
     display: inline-flex;
     align-items: center;
-    gap: .425rem;
     min-height: 44px;
-    color: var(--paper);
-    font-size: .85rem;
-    text-decoration: none;
+    font-size: .875rem;
+    text-underline-offset: .35em;
 }
 
-.bookingTextLink:hover { color: var(--accent-text); }
+.bookingLinks .bookingAction { color: var(--accent-text); font-family: var(--bold); }
+.bookingLinks a:hover { color: white; text-decoration-thickness: 2px; }
 
 @media (max-width: 930px) {
-    .bookingGrid { grid-template-columns: minmax(0, 1fr); }
-    .bookingCardTop { grid-template-columns: min(28%, 8rem) minmax(0, 1fr); }
+    .bookingCard {
+        grid-template-columns: min(28%, 9rem) minmax(0, 1fr);
+        align-items: start;
+        gap: .45rem var(--gap);
+    }
+    .bookingPortrait { grid-row: span 2; }
 }
 
-@container booking (width < 41.7rem) {
-    .bookingContact, .bookingNote { grid-column: 1 / -1; }
-}
-
-@media (max-width: 540px) {
+@media (max-width: 640px) {
+    .bookingNote { grid-template-columns: minmax(0, 1fr); }
     .bookingBio { font-size: .85rem; }
-    .bookingLinks .bookingAction { padding-inline: .6rem; font-size: .775rem; gap: .35rem; }
-    .bookingTextLink { font-size: .78rem; gap: .25rem; }
+    .bookingPortrait { grid-row: auto; }
+    .bookingLinks { grid-column: 1 / -1; justify-content: space-between; }
 }

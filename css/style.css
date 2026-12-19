@@ -64,35 +64,20 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
 }
 
 .editorialHeader {
-    position: relative;
-    isolation: isolate;
-    margin-bottom: clamp(1.75rem, 3.6vw, 3.5rem);
-    padding-block: clamp(2.5rem, 4.5vw, 4.25rem) clamp(1.6rem, 3vw, 3rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 2rem;
+    margin-bottom: clamp(1.25rem, 2.5vw, 2.5rem);
+    padding-block: clamp(1.875rem, 3.75vw, 3.5rem) clamp(1rem, 2vw, 2rem);
     border-bottom: 1px solid var(--rule);
 }
 
-.editorialHeader::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 0 45%;
-    z-index: -1;
-    background:
-        repeating-radial-gradient(circle at 75% 145%, transparent 0 6px, #ff3c4838 7px, transparent 8px 11px),
-        radial-gradient(ellipse at 75% 120%, #ac122934, transparent 70%);
-    mask-image: linear-gradient(90deg, transparent, black 62%, #0009 91%, transparent);
-}
-
 .editorialHeader h1 {
-    font-size: clamp(2.75rem, 7.3vw, 6.625rem);
+    font-size: clamp(2.5rem, 6.6vw, 6.25rem);
     line-height: 1.12;
     overflow-wrap: anywhere;
-}
-
-.editorialHeader > p {
-    max-width: 62ch;
-    margin-top: .8rem;
-    color: #d6d6d9;
-    line-height: 1.65;
 }
 
 .editorialSectionHeading, .homeSectionHeading {
@@ -112,7 +97,7 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
 }
 
 /* Deux obliques reprennent les angles du symbole du label. */
-:is(.editorialSectionHeading, .homeSectionHeading) h2::before {
+.editorialSectionHeading h2::before, #home-releases-title::before {
     content: "";
     flex: none;
     width: .32em;
@@ -122,27 +107,29 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
     border-inline: .12em solid var(--accent);
 }
 
-:is(.editorialSectionHeading, .homeSectionHeading) > a, .dfrEyebrow, .videoFormat, .albumLeadLabel {
+.dfrEyebrow, .videoFormat, .albumLeadLabel {
     font: .75rem/1.45 var(--bold);
     letter-spacing: .095em;
     text-transform: uppercase;
 }
 
-:is(.editorialSectionHeading, .homeSectionHeading) > a {
+:is(.editorialSectionHeading, .homeSectionHeading) > a, .videoSectionLinks a, .dfrEventJump a {
     display: inline-flex;
     align-items: center;
     gap: .625rem;
     min-height: 44px;
+    font: .9rem/1.4 var(--bold);
     text-decoration: none;
 }
 
 :is(.editorialSectionHeading, .homeSectionHeading) > a .fa-arrow-right { font-size: 1.15em; }
 
-:is(.editorialSectionHeading, .homeSectionHeading) > a:hover, .dfrEyebrow, .videoFormat, .albumLeadLabel {
+:is(.editorialSectionHeading, .homeSectionHeading, .dfrEventJump, .videoSectionLinks) > a:hover,
+.dfrEyebrow, .videoFormat, .albumLeadLabel {
     color: var(--accent-text);
 }
 
-.btnPrimary, .btnSecondary, .dfrProjectLinks a, .videoSectionLinks a, .dfrEventJump a {
+.btnPrimary, .btnSecondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -158,59 +145,27 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
 }
 
 .btnPrimary { background: var(--action); }
-.btnSecondary, .dfrProjectLinks a, .videoSectionLinks a, .dfrEventJump a {
+.btnSecondary {
     border: 1px solid #ffffff63;
     background: #08080b80;
 }
 
-:is(.btnPrimary, .btnSecondary):hover,
-:is(.dfrProjectLinks, .videoSectionLinks, .dfrEventJump) a:hover {
+:is(.btnPrimary, .btnSecondary):hover {
     color: var(--ink);
     background: var(--paper);
 }
 
-.dfrProjectLinks, .videoSectionLinks, .dfrEventJump {
+.videoSectionLinks, .dfrEventJump {
     display: flex;
     flex-wrap: wrap;
-    gap: .625rem;
+    gap: .25rem 1.5rem;
 }
 
-.videoSectionLinks, .dfrEventJump { margin-top: 1.25rem; }
-.dfrProjectLinks { margin-top: auto; }
+.videoSectionLinks a, .dfrEventJump a { text-decoration: underline; text-underline-offset: .4em; }
 
 #catalog, .videoGallery, #next-events-title, #past-events-title, #playlist-dfr {
     scroll-margin-top: calc(var(--desktop-header-height, 0px) + 1.25rem);
 }
-
-.dfrProject {
-    min-width: 0;
-    background: var(--panel);
-}
-
-.dfrProject--red-night {
-    --concert: url(/img/gallerie/webp/red-marshal-4.webp) right 36%;
-    --wash: #4a050adb;
-}
-
-.dfrProject--coeur-meurtri {
-    --concert: url(/img/gallerie/webp/dj-babe-1.webp) right 45%;
-    --wash: #211239e0;
-}
-
-.dfrProjectGrid .dfrProject, .dfrEventConceptIntro {
-    background: linear-gradient(95deg, #0d0b10 1%, var(--wash) 50%, #07070b80),
-        var(--concert) / cover no-repeat;
-}
-
-.dfrProject h3 {
-    margin: 1rem 0 .75rem;
-    font: 400 clamp(2.25rem, 4vw, 3.75rem)/1.12 var(--display);
-    text-transform: uppercase;
-}
-
-.dfrProject--red-night .dfrEyebrow { color: #ffc1c4; }
-.dfrProject--coeur-meurtri .dfrEyebrow { color: #e6befc; }
-.dfrProjectDescription { color: #f2f1f3; line-height: 1.65; }
 
 /* Lecteurs et vignettes partagés entre l'accueil et les vidéos. */
 .youtubePreview {
@@ -288,7 +243,7 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
     overflow-wrap: anywhere;
 }
 
-.albumInfo h3, .releaseInfo h3 {
+.albumInfo h2, .releaseInfo h3 {
     margin-bottom: .3rem;
     font-size: clamp(1.05rem, 1.5vw, 1.35rem);
 }
@@ -313,10 +268,8 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
 .btnListen:hover { color: #65e78f; }
 
 @media (max-width: 760px) {
-    .editorialHeader::before { opacity: .6; }
-    :is(.editorialSectionHeading, .homeSectionHeading) > a {
-        font-size: .6875rem;
-        letter-spacing: .045em;
+    :is(.editorialSectionHeading, .homeSectionHeading, .dfrEventJump, .videoSectionLinks) > a {
+        font-size: .8125rem;
         gap: .35rem;
     }
 }

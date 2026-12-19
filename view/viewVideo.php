@@ -7,7 +7,7 @@ function renderVideo()
     $featured = $videos['recent'][0];
     $escape = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
     $galleries = [];
-    foreach (['recent' => 'Sorties récentes', 'collection' => 'Clips et lives'] as $section => $heading) {
+    foreach (['recent' => 'Audios officiels', 'collection' => 'Clips et lives'] as $section => $heading) {
         $items = array_filter($videos[$section], static fn(array $video): bool => $video['id'] !== $featured['id']);
         if ($items) {
             $galleries[$section] = ['heading' => $heading, 'items' => $items];
@@ -17,28 +17,24 @@ function renderVideo()
     ?>
     <main class="mainVideo editorialPage" id="main-content" tabindex="-1">
         <header class="editorialHeader">
-            <h1>Nos vidéos</h1>
-            <p>Les clips, les lives et les audios officiels du label.</p>
+            <h1>Vidéos</h1>
             <?php if ($galleries): ?>
                 <nav class="videoSectionLinks" aria-label="Sections vidéos">
                     <?php foreach ($galleries as $section => $gallery): ?>
                         <a href="#video-<?= $section ?>"><?= $gallery['heading'] ?></a>
                     <?php endforeach; ?>
+                    <a href="<?= $escape($videos['channel']) ?>" target="_blank" rel="noopener noreferrer">YouTube DFR <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                 </nav>
             <?php endif; ?>
         </header>
 
         <section class="videoFeature" aria-labelledby="featured-video-title">
-            <div class="editorialSectionHeading">
-                <h2 id="featured-video-title">À la une</h2>
-                <a href="<?= $escape($videos['channel']) ?>" target="_blank" rel="noopener noreferrer">Chaîne YouTube DFR <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
             <article class="videoFeaturePanel">
                 <div class="videoFeatureMedia" data-video="<?= $escape($featured['id']) ?>" data-title="<?= $escape($featured['artist'] . ' — ' . $featured['title']) ?>"><?= renderYouTubePreview($featured) ?></div>
                 <div class="videoFeatureCopy">
                     <p class="videoFormat">Audio officiel</p>
-                    <h3><?= $escape($featured['title']) ?></h3>
-                    <p class="videoCredits"><?= $escape($featured['artist']) ?> · Sortie le <time datetime="<?= $escape($featured['date']) ?>"><?= (new DateTimeImmutable($featured['date']))->format('d/m/Y') ?></time></p>
+                    <h2 id="featured-video-title"><?= $escape($featured['title']) ?></h2>
+                    <p class="videoCredits"><?= $escape($featured['artist']) ?> · <time datetime="<?= $escape($featured['date']) ?>"><?= (new DateTimeImmutable($featured['date']))->format('d/m/Y') ?></time></p>
                     <a class="videoFeatureLink" href="https://www.youtube.com/watch?v=<?= rawurlencode($featured['id']) ?>" target="_blank" rel="noopener noreferrer">Écouter sur YouTube <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                 </div>
             </article>
@@ -75,14 +71,16 @@ function renderVideo()
                                 </button>
                             </div>
                             <div class="videoDetails">
-                                <span class="videoFormat"><?= $escape($video['format'] ?? 'Audio officiel') ?></span>
                                 <h3><?= $escape($video['title']) ?></h3>
-                                <p><?= $escape($video['artist']) ?></p>
-                                <?php if (isset($video['date'])): ?>
-                                    <p>Sortie le <time datetime="<?= $escape($video['date']) ?>"><?= (new DateTimeImmutable($video['date']))->format('d/m/Y') ?></time></p>
-                                <?php endif; ?>
+                                <p><?= $escape($video['artist']) ?>
+                                    <?php if (isset($video['date'])): ?>
+                                        · <time datetime="<?= $escape($video['date']) ?>"><?= (new DateTimeImmutable($video['date']))->format('d/m/Y') ?></time>
+                                    <?php elseif (isset($video['format'])): ?>
+                                        · <?= $escape($video['format']) ?>
+                                    <?php endif; ?>
+                                </p>
                                 <p class="videoExternalLink"><a href="https://www.youtube.com/watch?v=<?= rawurlencode($video['id']) ?>"
-                                    target="_blank" rel="noopener noreferrer" aria-label="<?= $escape('Voir ' . $label . ' sur YouTube') ?>">Voir sur YouTube</a></p>
+                                    target="_blank" rel="noopener noreferrer" aria-label="<?= $escape('YouTube — ' . $label) ?>">YouTube</a></p>
                             </div>
                         </article>
                     <?php endforeach; ?>

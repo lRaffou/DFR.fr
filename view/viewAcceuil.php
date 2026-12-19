@@ -13,9 +13,8 @@ function renderAcceuil(string $nextEvent)
     $firstArtist = array_key_first($artists);
     $videoSelection = [$videos['recent'][0]];
     foreach ($videos['collection'] as $video) {
-        if ($video['id'] === 'AAEuRLXiaZE') {
+        if (in_array($video['id'], ['AAEuRLXiaZE', 'X3FYFQ_Ywd0'], true)) {
             $videoSelection[] = $video;
-            break;
         }
     }
     $site = dfrSite();
@@ -28,16 +27,17 @@ function renderAcceuil(string $nextEvent)
         <section class="homeHero" aria-labelledby="home-title">
             <div class="homeStage">
                 <div class="homeIntro">
-                    <p class="homeLocation">
-                        <svg viewBox="0 0 42 24" width="42" height="24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
-                            <path d="M2 10v4m5-9v14m5-11v8m5-14v20m5-16v12m5-9v6m5-12v18m5-14v10m4-7v4"/>
-                        </svg>
-                        Label électronique <span aria-hidden="true">/</span> Toulouse, FR
-                    </p>
-                    <h1 id="home-title">Dao Family <span>Records</span></h1>
+                    <h1 id="home-title">Dao Family
+                        <span>Records
+                            <svg viewBox="0 0 42 24" width="42" height="24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                                <path d="M2 10v4m5-9v14m5-11v8m5-14v20m5-16v12m5-9v6m5-12v18m5-14v10m4-7v4"/>
+                            </svg>
+                        </span>
+                    </h1>
+                    <p class="homeLocation">Label de musique électronique à Toulouse</p>
                     <div class="homeActions">
                         <a href="#playlist-dfr" class="btnPrimary"><i class="fas fa-play" aria-hidden="true"></i> Écouter la playlist</a>
-                        <a href="/controller/evenement.php" class="btnSecondary">Nos événements</a>
+                        <a href="/controller/evenement.php" class="homeAgenda">Agenda</a>
                     </div>
                 </div>
                 <div class="homeShowcase" role="group" aria-label="Les artistes du label">
@@ -80,15 +80,17 @@ function renderAcceuil(string $nextEvent)
                 <a href="/controller/album.php">Toutes les sorties <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="releasesGrid">
-                <?php foreach ($releases['featured'] as $release): ?>
-                    <?= renderReleaseCard($release, spotifyMobileCovers: $spotifyMobileCovers) ?>
+                <?php foreach ($releases['featured'] as $index => $release): ?>
+                    <?= renderReleaseCard($release, spotifyMobileCovers: $spotifyMobileCovers, lead: $index === 0) ?>
                 <?php endforeach; ?>
             </div>
         </section>
 
+        <?= renderHomeProjects(require __DIR__ . '/../model/projects.php') ?>
+
         <section class="homeSection homePlaylist" id="playlist-dfr" aria-labelledby="home-playlist-title">
             <div class="homeSectionHeading">
-                <h2 id="home-playlist-title">Écoutez nos artistes</h2>
+                <h2 id="home-playlist-title">La playlist DFR</h2>
                 <a href="<?= $playlistUrl ?>" target="_blank" rel="noopener noreferrer">Ouvrir sur Spotify <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             </div>
             <div class="spotifyPlayer">
@@ -96,13 +98,13 @@ function renderAcceuil(string $nextEvent)
                     data-player-src="https://open.spotify.com/embed/playlist/<?= DFR_SPOTIFY_PLAYLIST ?>"
                     data-player-title="Playlist Dao Family Records sur Spotify"
                     data-player-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    target="_blank" rel="noopener noreferrer"><i class="fab fa-spotify" aria-hidden="true"></i> Afficher le lecteur Spotify</a>
+                    target="_blank" rel="noopener noreferrer"><i class="fab fa-spotify" aria-hidden="true"></i> Écouter ici</a>
             </div>
         </section>
 
         <section class="homeSection" aria-labelledby="home-videos-title">
             <div class="homeSectionHeading">
-                <h2 id="home-videos-title">Vidéos &amp; sets</h2>
+                <h2 id="home-videos-title">En vidéo</h2>
                 <a href="/controller/video.php">Toutes les vidéos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="homeVideos">
@@ -117,8 +119,6 @@ function renderAcceuil(string $nextEvent)
                 <?php endforeach; ?>
             </div>
         </section>
-
-        <?= renderHomeProjects(require __DIR__ . '/../model/projects.php') ?>
 
         <?php renderArtistModal($artists); ?>
     </main>

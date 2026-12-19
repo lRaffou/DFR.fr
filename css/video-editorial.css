@@ -4,7 +4,7 @@
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
     align-items: center;
-    background: linear-gradient(120deg, #35090f, var(--panel) 90%);
+    gap: clamp(1.5rem, 4vw, 4rem);
 }
 
 .videoFeatureMedia {
@@ -13,10 +13,9 @@
     background: #101012;
 }
 
-.videoFeatureCopy { padding: clamp(1.25rem, 3.2vw, 3rem); }
-.videoFeatureCopy h3 {
+.videoFeatureCopy h2 {
     margin: .75rem 0;
-    font: 400 clamp(2.25rem, 4vw, 3.75rem)/1.1 var(--display);
+    font: 400 clamp(2.25rem, 5vw, 5rem)/1.1 var(--display);
     text-transform: uppercase;
     overflow-wrap: anywhere;
 }
@@ -79,7 +78,7 @@
 
 .videoGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
     gap: 2rem var(--gap);
 }
 
@@ -88,7 +87,6 @@
     flex-direction: column;
     min-width: 0;
     cursor: pointer;
-    border-bottom: 1px solid var(--rule);
 }
 
 .videoThumbnail {
@@ -111,7 +109,7 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding-block: 1.125rem .5rem;
+    padding-top: .75rem;
     line-height: 1.6;
     color: var(--muted);
     font-size: .875rem;
@@ -119,12 +117,29 @@
 }
 
 .videoDetails h3 {
-    margin: .45rem 0;
+    margin-bottom: .35rem;
     font-size: 1.1rem;
     color: var(--paper);
 }
 
-.videoExternalLink { margin-top: auto; padding-top: .375rem; }
+.videoExternalLink { margin-top: auto; }
+.videoExternalLink a { text-decoration: underline; font-size: .8125rem; }
+
+@media (min-width: 761px) {
+    #video-recent .videoGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 1.5rem;
+    }
+
+    #video-recent .videoCard {
+        display: grid;
+        grid-template-columns: 46% minmax(0, 1fr);
+        align-items: center;
+        gap: var(--gap);
+    }
+
+    #video-recent .videoDetails { padding-top: 0; }
+}
 
 @media (max-width: 760px) {
     .videoFeaturePanel { grid-template-columns: minmax(0, 1fr); }
@@ -138,11 +153,9 @@
         gap: 1rem;
         padding-bottom: .5rem;
     }
-    .videoThumbnail { aspect-ratio: 1; }
     .videoThumbnail .playButton { inset: 50% auto auto 50%; transform: translate(-50%, -50%); }
     .videoDetails { padding: 0; font-size: .8125rem; }
     .videoDetails h3 { font-size: 1rem; margin-block: .25rem; }
     .videoFormat { font-size: .6875rem; }
-    .videoExternalLink { padding-top: 0; }
     .videoDetails a { font-size: .775rem; }
 }

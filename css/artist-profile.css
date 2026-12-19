@@ -1,17 +1,26 @@
-/* Le même cadrage est utilisé pour les portraits de la grille et du booking. */
+.mainArtist {
+    container: portraits / inline-size;
+}
+
 .artistGrid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(1.75rem, 3.5vw, 3.5rem) var(--gap);
 }
 
 .artistCard {
     display: grid;
-    grid-template-columns: 35vw minmax(0, 1fr);
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(.75rem, 1.25vw, 1.125rem);
+    align-content: start;
     align-items: center;
     color: var(--paper);
     text-decoration: none;
     overflow-wrap: anywhere;
+}
+
+.artistInfo {
+    container: caption / inline-size;
 }
 
 .artistImage,
@@ -42,19 +51,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: .5rem;
+    gap: .375rem;
 }
 
 .artistCardTitle h2,
 .artistTitle h2,
 .artistPublicContent h2 {
     margin: 0;
-    font: 400 clamp(1.25rem, 6vw, 2rem)/1.13 var(--display);
+    font: 400 clamp(1.125rem, 5.25vw, 2.25rem)/1.13 var(--display);
     text-transform: uppercase;
 }
 
 .artistCardTitle .fa-chevron-right {
-    font-size: clamp(.85rem, 1.3vw, 1.1rem);
+    font-size: clamp(.75rem, 1.2vw, 1rem);
     color: var(--accent);
 }
 
@@ -70,41 +79,52 @@
 .artistGenres {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem .9rem;
-    margin-top: .65rem;
+    gap: .25rem .3125rem;
+    margin-top: .375rem;
 }
 
 .artistGenre {
     display: inline-flex;
-    gap: .45rem;
+    gap: .3125rem;
     font: .75rem/1.5 var(--bold);
 }
 
-.artistGenre::before {
+.artistGenre + .artistGenre::before {
     content: "";
     flex: none;
-    width: .25rem;
+    width: .15rem;
     height: .8em;
-    margin: .35em 0 0 .1em;
+    margin-top: .35em;
     background: var(--accent);
     transform: skew(-14deg);
 }
 
-@media (min-width: 560px) {
+@container caption (width < 10.375rem) {
+    .artistGenres { flex-direction: column; gap: 0; }
+    .artistGenre + .artistGenre::before { content: none; }
+}
+
+/* Quand le dernier portrait est seul, sa légende occupe la deuxième colonne. */
+@container portraits (18rem <= width < 54rem) {
     .artistGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .artistCard {
-        grid-template-columns: minmax(0, 1fr);
-        align-content: start;
+    .artistCard:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--gap);
     }
-    .artistCardTitle h2 { font-size: clamp(1.75rem, 2.45vw, 2.25rem); }
 }
 
-@media (min-width: 900px) {
-    .artistGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 559px) {
+    .artistInfo p { font-size: .8125rem; margin-top: .375rem; }
 }
 
-@media (min-width: 1200px) {
-    .artistGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Trois portraits en ouverture, puis quatre par rangée sur les mêmes axes. */
+@container portraits (width >= 54rem) {
+    .artistGrid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .artistCard { grid-column: span 3; }
+    .artistCard--large { grid-column: span 4; }
+    .artistCardTitle h2 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
+    .artistCard--large .artistCardTitle h2 { font-size: clamp(2rem, 3.25vw, 3rem); }
 }
 
 /* Fiche intégrée et version publique sans JavaScript. */

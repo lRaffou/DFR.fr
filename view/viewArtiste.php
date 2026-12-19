@@ -5,15 +5,14 @@ function renderArtiste(array $artists, ?string $profileId = null): string
 {
     $profile = $profileId === null ? null : $artists[$profileId];
     $escape = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-    $artistCardSizes = '(min-width: 1467px) 309px, (min-width: 1200px) 21vw, (min-width: 900px) 29vw, (min-width: 560px) 44vw, 35vw';
+    $openingRow = array_slice($artists, 0, 3, true);
     $heroArtist = array_key_first($artists);
     ob_start();
     ?>
     <main class="mainArtist editorialPage" id="main-content" tabindex="-1">
 
         <header class="editorialHeader">
-            <h1>Nos artistes</h1>
-            <p>Les DJ, producteurs et duos de Dao Family Records.</p>
+            <h1>Artistes</h1>
         </header>
 
         <?php if ($profile !== null): ?>
@@ -53,17 +52,22 @@ function renderArtiste(array $artists, ?string $profileId = null): string
             <?php foreach ($artists as $id => $artist): ?>
                 <?php
                 $cardImage = $artist['card_image'] ?? null;
+                $large = isset($openingRow[$id]);
                 if ($cardImage !== null) {
+                    $artistCardSizes = $large
+                        ? '(min-width: 1467px) 422px, (min-width: 960px) 29vw, 44vw'
+                        : '(min-width: 1467px) 309px, (min-width: 960px) 21vw, 44vw';
                     $baseSrcset = $artist['image'] . ' ' . $cardImage['width'] . 'w, ';
                     $mobileSrcset = $baseSrcset . $cardImage['mobile']['src'] . ' ' . $cardImage['mobile']['width'] . 'w';
                     $desktopSrcset = $baseSrcset . $cardImage['desktop']['src'] . ' ' . $cardImage['desktop']['width'] . 'w';
                 }
                 ?>
-                <a class="artistCard" href="?artiste=<?= $escape($artist['slug'] ?? $id) ?>" aria-haspopup="dialog" data-artist-modal data-artist="<?= $escape($id) ?>">
+                <a class="artistCard<?= $large ? ' artistCard--large' : '' ?>" href="?artiste=<?= $escape($artist['slug'] ?? $id) ?>" aria-haspopup="dialog" data-artist-modal data-artist="<?= $escape($id) ?>">
                     <div class="artistImage">
                         <?php if ($cardImage !== null): ?>
                             <picture>
-                                <source media="(max-width: 768px)" srcset="<?= $escape($mobileSrcset) ?>" sizes="<?= $artistCardSizes ?>">
+                                <source media="(max-width: 430px)" srcset="<?= $escape($artist['image']) ?>">
+                                <source media="(max-width: 768px)" srcset="<?= $escape($mobileSrcset) ?>" sizes="44vw">
                         <?php endif; ?>
                         <img src="<?= $escape($cardImage['desktop']['src'] ?? $artist['image']) ?>"
                             <?php if ($cardImage !== null): ?>

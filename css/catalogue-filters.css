@@ -1,4 +1,4 @@
-.catalogueFilters, .catalogueFilterCollaboration, .catalogueFilterActions, .catalogueTitle, .catalogPagination {
+.catalogueFilters, .catalogueFilterCollaboration, .catalogueFilterActions, .catalogueToolbar, .catalogPagination {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -8,8 +8,6 @@
 .catalogueFilters {
     container: filters / inline-size;
     gap: .5rem clamp(1.25rem, 3vw, 2.5rem);
-    padding-bottom: var(--gap);
-    border-bottom: 1px solid var(--rule);
     font-size: .9rem;
 }
 
@@ -24,6 +22,7 @@
 }
 
 .catalogueFilterArtist select {
+    flex: 1;
     min-width: 0;
     width: 100%;
     text-overflow: ellipsis;
@@ -67,7 +66,11 @@
 }
 .catalogueFilterActions a:hover, .catalogPagination a:hover { color: var(--accent-text); }
 
-.catalogueToolbar { margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+.catalogueToolbar {
+    justify-content: space-between;
+    margin-block: 1.25rem 1rem;
+}
+.catalogueResults strong { color: var(--paper); }
 .catalogueResults, .catalogueEmpty, .catalogPagination { color: var(--muted); }
 .catalogueResults, .catalogPagination { font-size: .875rem; }
 .albumGrid + .catalogPagination { justify-content: center; margin-top: var(--section); }
@@ -81,15 +84,15 @@
 .albumCard--lead {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: minmax(0, clamp(7rem, 25vw, 16rem)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, clamp(7rem, 32vw, 23rem)) minmax(0, 1fr);
     align-items: center;
     gap: clamp(1rem, 4vw, 3.5rem);
-    padding: var(--gap);
-    background: linear-gradient(110deg, #41090f, var(--panel) 74%);
+    padding-block: var(--gap) 2.25rem;
+    border-block: 1px solid var(--rule);
 }
 
 .albumCard--lead .albumInfo { padding: 0; }
-.albumCard--lead h3 {
+.albumCard--lead h2 {
     margin: .5rem 0 .75rem;
     font: 400 clamp(1.75rem, 4.25vw, 4rem)/1.15 var(--display);
     text-transform: uppercase;
@@ -114,12 +117,10 @@
 @media (max-width: 540px) {
     .albumGrid { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
     .albumCard--lead {
-        grid-template-columns: 31% minmax(0, 1fr);
-        gap: .75rem;
-        padding: .875rem;
-        border: 0;
+        grid-template-columns: 42% minmax(0, 1fr);
+        padding-block: 1rem;
     }
-    .albumCard--lead h3 { margin: .375rem 0; }
+    .albumCard--lead h2 { font-size: clamp(1.35rem, 6vw, 2rem); margin: .375rem 0; }
     .albumCard--lead .artistName { font-size: .925rem; }
     .albumCard--lead .btnListen { margin-top: 0; }
 }

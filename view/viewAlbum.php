@@ -36,14 +36,12 @@ function renderAlbum(?array $selection = null)
     $pagination = $selection['pagination'];
     $collaborations = isset($filters['collaborations']);
     $showLatest = $filters === [] && $pagination['page'] === 1;
-    $catalogueTitle = $artist !== '' ? $artists[$artist]['name'] : 'Catalogue';
     ob_start();
     ?>
     <main class="mainAlbum editorialPage" id="main-content" tabindex="-1">
         <section class="albumCatalog" id="catalog" aria-labelledby="catalogue-title">
             <header class="editorialHeader">
-                <h1 id="catalogue-title">Nos sorties</h1>
-                <p>Singles, EP et albums, du plus récent au plus ancien.</p>
+                <h1 id="catalogue-title">Sorties</h1>
             </header>
             <form class="catalogueFilters" method="get" action="/controller/album.php#catalog" aria-label="Filtres du catalogue">
                 <label class="catalogueFilterArtist" for="catalogue-artist">
@@ -66,11 +64,11 @@ function renderAlbum(?array $selection = null)
                     <?php endif; ?>
                 </div>
             </form>
-            <div class="editorialSectionHeading catalogueToolbar">
-                <div class="catalogueTitle">
-                    <h2><?= htmlspecialchars($catalogueTitle) ?></h2>
-                    <p class="catalogueResults"><?= $count ?> sortie<?= $count > 1 ? 's' : '' ?></p>
-                </div>
+            <div class="catalogueToolbar">
+                <p class="catalogueResults">
+                    <?php if ($artist !== ''): ?><strong><?= htmlspecialchars($artists[$artist]['name']) ?></strong> · <?php endif; ?>
+                    <?= $count ?> sortie<?= $count > 1 ? 's' : '' ?>
+                </p>
                 <?php renderCataloguePagination($pagination, 'haut', $filters); ?>
             </div>
             <?php if ($count === 0): ?>

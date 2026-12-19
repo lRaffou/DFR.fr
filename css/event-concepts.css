@@ -1,4 +1,5 @@
-.dfrEventSection + .dfrEventSection {
+.dfrEventSection + .dfrEventSection,
+.dfrEventGrid + .dfrShotgunGrid {
     margin-top: var(--section);
 }
 
@@ -8,96 +9,66 @@
     gap: var(--gap);
 }
 
-.dfrEventGrid + .dfrShotgunGrid {
-    margin-top: var(--section);
-}
+.dfrEventJump { column-gap: clamp(.875rem, 1.6vw, 1.5rem); }
 
-/* Les deux concepts gardent un lien direct si l’agenda intégré est indisponible. */
+/* Deux photos de scène et les liens directs restent visibles sans les agendas externes. */
 .dfrEventConcept {
+    min-width: 0;
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     scroll-margin-top: calc(var(--desktop-header-height, 0px) + 1rem);
 }
 
 .dfrEventConceptIntro {
-    container-type: inline-size;
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: clamp(min(1rem, 5vw), 2.4vw, 2rem);
-    overflow-wrap: anywhere;
+    gap: 1rem var(--gap);
+    margin-bottom: var(--gap);
 }
 
-.dfrEventConceptHeading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+.dfrEventConceptText {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: .75rem;
 }
 
-.dfrEventConceptHeading h3 {
-    margin: .5rem 0 0;
-    font-size: clamp(1.75rem, 11cqi, 3rem);
-}
-
-.dfrEventConceptHeading .dfrProjectDescription {
-    max-width: 62ch;
-    font-size: .925rem;
-}
-
-.dfrEventConceptPoster {
-    display: grid;
-    justify-items: center;
-    gap: .5rem;
-    width: min(100%, 8rem);
-    color: var(--paper);
-    font-size: .75rem;
-    line-height: 1.4;
-    text-align: center;
-    text-underline-offset: .2em;
-}
-
-.dfrEventConceptPoster img {
+.dfrEventScene {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
-    object-fit: contain;
-    object-position: bottom;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center 32%;
 }
 
-.dfrEventConceptPoster:hover { text-decoration-thickness: 2px; }
+.dfrProject--coeur-meurtri .dfrEventScene { object-position: center 19%; }
 
-/* Selon la place réelle, l’affiche accompagne le titre seul ou toute l’intro. */
-@container (min-width: 15rem) {
-    .dfrEventConceptHeading { grid-template-columns: minmax(0, 1fr) auto; }
-    .dfrEventConceptPoster { width: clamp(5rem, 25cqi, 8rem); }
-    .dfrEventConceptHeading .dfrProjectDescription { grid-column: 1 / -1; }
+.dfrEventConceptIntro h3 {
+    margin: 0;
+    font: 400 clamp(2rem, 9cqi, 3.25rem)/1.1 var(--display);
+    text-transform: uppercase;
 }
 
-@container (min-width: 24rem) {
-    .dfrEventConceptPoster { grid-area: 1 / 2 / span 2 / 3; }
-    .dfrEventConceptHeading .dfrProjectDescription { grid-column: 1; }
+.dfrEventConceptIntro .dfrProjectDescription {
+    color: #d6d6d9;
+    font-size: .9375rem;
+    line-height: 1.6;
 }
 
-.dfrEventConcept .dfrProjectLinks a:first-child {
-    background: var(--paper);
-    color: var(--ink);
-}
+@container (min-width: 27rem) {
+    .dfrEventConceptIntro { flex-direction: row; }
 
-.dfrEventConcept .dfrProjectLinks a:first-child:hover {
-    background: var(--action);
-    color: #fff;
-}
-
-@container (max-width: 27rem) {
-    .dfrProjectLinks a { flex: 1 1 auto; padding-inline: .5rem; }
-    .dfrProjectLinks a:first-child { flex-basis: 100%; }
+    .dfrEventScene {
+        width: min(34cqi, 14rem);
+        aspect-ratio: 4 / 5;
+        min-height: 0;
+    }
 }
 
 .dfrShotgunAgenda {
     background: var(--panel);
-    border-top: 1px solid var(--rule);
 }
 
 .dfrShotgunAgenda iframe {
@@ -109,21 +80,17 @@
     color-scheme: dark;
 }
 
-/* Les affiches 16:9 et 4:5 restent entières dans une grille de même largeur. */
-.dfrEventArchiveGrid {
-    row-gap: clamp(2rem, 3.5vw, 3rem);
-    align-items: start;
-}
-
+/* Chaque affiche reste entière et le programme se déplie sur place. */
 .dfrEventCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: .5rem var(--gap);
     min-width: 0;
     overflow-wrap: anywhere;
 }
 
-.dfrEventPoster {
-    display: block;
-    background: var(--panel);
-}
+.dfrEventPoster { display: block; }
 
 .dfrEventPoster img {
     display: block;
@@ -138,13 +105,15 @@
 }
 
 .dfrEventContent {
-    padding-block: 1rem .5rem;
+    display: grid;
+    gap: .625rem var(--gap);
 }
 
 .dfrEventContent h3 {
-    margin: .45rem 0 .75rem;
-    font: 400 clamp(1.6rem, 2.35vw, 2.1rem)/1.16 var(--display);
+    margin-top: .35rem;
+    font: 400 clamp(1.5rem, 2.45vw, 2.25rem)/1.16 var(--display);
     text-transform: uppercase;
+    text-wrap: balance;
 }
 
 .dfrEventDate {
@@ -156,15 +125,16 @@
     color: var(--muted);
     font-size: .875rem;
     line-height: 1.5;
+    text-wrap: balance;
 }
 
-.dfrEventLinks {
+.dfrProjectLinks {
     display: flex;
     flex-wrap: wrap;
     gap: 0 1rem;
 }
 
-.dfrEventLinks a {
+.dfrProjectLinks a {
     display: inline-flex;
     align-items: center;
     gap: .375rem;
@@ -173,13 +143,18 @@
     font-size: .875rem;
 }
 
-.dfrEventLinks a:hover,
+.dfrEventConcept .dfrProjectLinks a {
+    font: .8125rem/1.5 var(--bold);
+    text-underline-offset: .4em;
+}
+
+.dfrProjectLinks a:hover,
 .dfrEventDetails > summary:hover {
     color: var(--accent-text);
 }
 
 .dfrEventDetails {
-    border-block: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
 }
 
 .dfrEventDetails > summary {
@@ -205,7 +180,7 @@
 .dfrEventDetails[open] .fa-plus { display: none; }
 
 .dfrEventDetailsBody {
-    padding-bottom: 1rem;
+    padding-block: .5rem 1rem;
     color: #d5d5d5;
     font-size: .9rem;
     line-height: 1.65;
@@ -218,25 +193,55 @@
     .dfrEventDetails > summary .fas { display: none; }
 }
 
-@media (min-width: 600px) {
-    .dfrEventGrid:where(:not(.dfrShotgunGrid)) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* Une seule annonce occupe les deux colonnes. */
-    .dfrEventCard:only-child {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: var(--gap);
-        align-items: start;
-    }
-
-    .dfrEventCard:only-child .dfrEventPoster { grid-row: span 2; }
-    .dfrEventCard:only-child .dfrEventContent { padding-top: 0; }
+.dfrEventArchiveGrid .dfrEventCard {
+    grid-template-columns: 35% minmax(0, 1fr);
 }
 
-@media (min-width: 960px) {
-    .dfrShotgunGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .dfrEventArchiveGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dfrEventArchiveGrid .dfrEventPoster img { aspect-ratio: 4 / 5; }
+.dfrEventArchiveGrid .dfrEventDetails { grid-column: 1 / -1; }
+
+@media (max-width: 18rem) {
+    .dfrEventArchiveGrid .dfrEventCard { grid-template-columns: minmax(0, 1fr); }
+    .dfrEventArchiveGrid .dfrEventPoster img { aspect-ratio: 16 / 9; }
+}
+
+@media (min-width: 36rem) {
+    .dfrEventCard {
+        grid-template-columns: 44% minmax(0, 1fr);
+    }
+
+    .dfrEventPoster { grid-row: 1 / 3; }
+    .dfrEventContent { align-self: end; }
+    .dfrEventDetails { align-self: start; }
+
+    .dfrEventArchiveGrid .dfrEventCard {
+        grid-template-columns: 25% minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        align-items: start;
+    }
+    .dfrEventArchiveGrid .dfrEventDetails { grid-column: 2; }
+    .dfrEventArchiveGrid .dfrEventCard:nth-child(n+3) .dfrEventPoster img { aspect-ratio: 16 / 9; }
+}
+
+@media (min-width: 62.5rem) {
+    .dfrShotgunGrid,
+    .dfrEventArchiveGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dfrEventArchiveGrid .dfrEventCard {
+        grid-template-columns: 38% minmax(0, 1fr);
+    }
+    .dfrEventArchiveGrid .dfrEventCard:nth-child(n+3) {
+        grid-column: 1 / -1;
+        grid-template-columns: 18% minmax(0, 1fr);
+        padding-top: var(--gap);
+        border-top: 1px solid var(--rule);
+    }
+
+    .dfrEventArchiveGrid .dfrEventCard:nth-child(n+3) .dfrEventDetails { border: 0; }
+
+    .dfrEventArchiveGrid .dfrEventCard:nth-child(n+3) .dfrEventContent {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        align-items: center;
+    }
 }

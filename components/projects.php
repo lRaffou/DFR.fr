@@ -4,9 +4,8 @@ function renderProjectLinks(array $links, string $name): void
     ?>
     <div class="dfrProjectLinks">
         <?php foreach ($links as $label => $url): ?>
-            <?php $external = str_starts_with($url, 'https://'); ?>
-            <a href="<?= htmlspecialchars($url) ?>"<?= $external ? ' target="_blank" rel="noopener noreferrer"' : '' ?>
-                aria-label="<?= htmlspecialchars($name . ' — ' . $label) ?>"><?= htmlspecialchars($label) ?> <i class="fas <?= $external ? 'fa-arrow-up-right-from-square' : 'fa-arrow-right' ?>" aria-hidden="true"></i></a>
+            <a href="<?= htmlspecialchars($url) ?>" target="_blank" rel="noopener noreferrer"
+                aria-label="<?= htmlspecialchars($name . ' — ' . $label) ?>"><?= htmlspecialchars($label) ?> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         <?php endforeach; ?>
     </div>
     <?php
@@ -15,20 +14,21 @@ function renderProjectLinks(array $links, string $name): void
 function renderHomeProjects(array $projects): string
 {
     ob_start(); ?>
-    <section class="homeSection" aria-labelledby="projects-title">
+    <section class="homeSection homeNights" aria-labelledby="projects-title">
         <div class="homeSectionHeading">
-            <h2 id="projects-title">Les soirées DFR</h2>
-            <a href="/controller/evenement.php">Voir l’agenda <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <h2 id="projects-title">Les soirées</h2>
+            <a href="/controller/evenement.php#past-events-title">Archives <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
         <div class="dfrProjectGrid">
             <?php foreach ($projects as $id => $project): ?>
                 <?php if (!isset($project['summary'])) { continue; } ?>
-                <article class="dfrProject dfrProject--<?= htmlspecialchars($id) ?>" id="<?= htmlspecialchars($id) ?>">
-                    <p class="dfrEyebrow"><?= htmlspecialchars($project['eyebrow']) ?></p>
-                    <h3><?= htmlspecialchars($project['name']) ?></h3>
-                    <p class="dfrProjectDescription"><?= htmlspecialchars($project['summary']) ?></p>
-                    <?php renderProjectLinks(['Découvrir le concept' => '/controller/evenement.php#' . rawurlencode($id)], $project['name']); ?>
-                </article>
+                <a class="homeNight" id="<?= htmlspecialchars($id) ?>" href="/controller/evenement.php#<?= rawurlencode($id) ?>">
+                    <img src="<?= htmlspecialchars($project['photo']) ?>" alt="" loading="lazy" decoding="async">
+                    <div>
+                        <h3><?= htmlspecialchars($project['name']) ?> <i class="fas fa-arrow-right" aria-hidden="true"></i></h3>
+                        <p><?= htmlspecialchars($project['summary']) ?></p>
+                    </div>
+                </a>
             <?php endforeach; ?>
         </div>
     </section>
