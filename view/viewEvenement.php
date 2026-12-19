@@ -95,7 +95,7 @@ function renderEvenement()
                 <?php foreach ($shotgunProjects as $id => $project): ?>
                     <?php
                     $shotgun = $project['links']['Shotgun'];
-                    $links = ['Shotgun' => $shotgun] + $project['links'];
+                    $links = ['Voir sur Shotgun' => $shotgun] + array_diff_key($project['links'], ['Shotgun' => true]);
                     ?>
                     <article class="dfrProject--<?= $escape($id) ?> dfrEventConcept" id="<?= $escape($id) ?>" aria-labelledby="<?= $escape($id) ?>-title">
                         <div class="dfrEventConceptIntro">

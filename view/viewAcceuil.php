@@ -37,7 +37,7 @@ function renderAcceuil(string $nextEvent)
                     <p class="homeLocation">Label de musique électronique à Toulouse</p>
                     <div class="homeActions">
                         <a href="#playlist-dfr" class="btnPrimary"><i class="fas fa-play" aria-hidden="true"></i> Écouter la playlist</a>
-                        <a href="/controller/evenement.php" class="homeAgenda">Agenda</a>
+                        <a href="/controller/evenement.php" class="homeAgenda">Agenda <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
                 <div class="homeShowcase" role="group" aria-label="Les artistes du label">
@@ -92,6 +92,9 @@ function renderAcceuil(string $nextEvent)
             <div class="homeSectionHeading">
                 <h2 id="home-playlist-title">La playlist DFR</h2>
                 <a href="<?= $playlistUrl ?>" target="_blank" rel="noopener noreferrer">Ouvrir sur Spotify <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <button class="playlistClose" type="button" aria-label="Fermer le lecteur Spotify" title="Fermer le lecteur Spotify" hidden>
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
             </div>
             <div class="spotifyPlayer">
                 <a class="spotifyPreview" href="<?= $playlistUrl ?>"

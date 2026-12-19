@@ -36,32 +36,27 @@ function renderBooking(): string
                     $artistContact = isset($artist['booking']) ? 'mailto:' . $artist['booking'] : $contact;
                     $bookingMail = $artistContact . '?subject=' . rawurlencode('Booking — ' . $name);
                     $profile = dfrArtistPath($id, $artist);
-                    $pressImage = $artist['card_image']['desktop']['src'] ?? null;
-                    if ($pressImage === null) {
-                        foreach ($artist['gallery'] as $photo) {
-                            if (str_starts_with($photo['src'], '/img/')) {
-                                $pressImage = $photo['src'];
-                                break;
-                            }
-                        }
-                    }
+                    $pressImage = $artist['press_image'] ?? $artist['card_image']['desktop']['src'] ?? $artist['image'];
                     ?>
                     <article class="bookingCard" data-artist="<?= $escape($id) ?>" aria-labelledby="booking-<?= $escape($id) ?>">
-                        <div class="bookingPortrait">
-                            <img src="<?= $escape($artist['image']) ?>" alt="" width="100" height="100" loading="lazy" decoding="async">
-                        </div>
+                        <a class="bookingPortrait" href="<?= $escape($pressImage) ?>" target="_blank" rel="noopener noreferrer"
+                            aria-label="<?= $escape('Ouvrir la photo de presse de ' . $name) ?>" title="Ouvrir la photo de presse">
+                            <span class="bookingCrop">
+                                <img src="<?= $escape($artist['image']) ?>" alt="" width="100" height="100" loading="lazy" decoding="async">
+                            </span>
+                            <span aria-hidden="true"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                        </a>
                         <div>
-                            <h3 id="booking-<?= $escape($id) ?>"><?= $escape($name) ?></h3>
+                            <h3 id="booking-<?= $escape($id) ?>">
+                                <a href="<?= $escape($profile) ?>" aria-haspopup="dialog" data-artist-modal data-artist="<?= $escape($id) ?>">
+                                    <?= $escape($name) ?> <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                </a>
+                            </h3>
                             <p class="bookingBio"><?= $escape($artist['press_bio']) ?></p>
                         </div>
-                        <div class="bookingLinks">
-                            <a class="bookingAction" href="<?= $escape($bookingMail) ?>" aria-label="<?= $escape('Booking — ' . $name) ?>">Booking</a>
-                            <?php if ($pressImage !== null): ?>
-                                <a href="<?= $escape($pressImage) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= $escape('Photo — ' . $name) ?>">Photo</a>
-                            <?php endif; ?>
-                            <a href="<?= $escape($profile) ?>" aria-label="<?= $escape('Fiche artiste — ' . $name) ?>"
-                                aria-haspopup="dialog" data-artist-modal data-artist="<?= $escape($id) ?>">Fiche artiste</a>
-                        </div>
+                        <a class="bookingAction" href="<?= $escape($bookingMail) ?>" aria-label="<?= $escape('Booking — ' . $name) ?>">
+                            <i class="fas fa-envelope" aria-hidden="true"></i> Booking
+                        </a>
                     </article>
                 <?php endforeach; ?>
             </div>

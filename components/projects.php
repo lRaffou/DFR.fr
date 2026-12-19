@@ -1,11 +1,19 @@
 <?php
 function renderProjectLinks(array $links, string $name): void
 {
+    $icons = ['Instagram' => 'fa-instagram', 'TikTok' => 'fa-tiktok'];
     ?>
     <div class="dfrProjectLinks">
         <?php foreach ($links as $label => $url): ?>
+            <?php $icon = $icons[$label] ?? null; ?>
             <a href="<?= htmlspecialchars($url) ?>" target="_blank" rel="noopener noreferrer"
-                aria-label="<?= htmlspecialchars($name . ' — ' . $label) ?>"><?= htmlspecialchars($label) ?> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                aria-label="<?= htmlspecialchars($label . ' — ' . $name) ?>"<?= $icon ? ' class="dfrProjectSocial" title="' . htmlspecialchars($label) . '"' : '' ?>>
+                <?php if ($icon): ?>
+                    <i class="fab <?= $icon ?>" aria-hidden="true"></i>
+                <?php else: ?>
+                    <?= htmlspecialchars($label) ?> <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <?php endif; ?>
+            </a>
         <?php endforeach; ?>
     </div>
     <?php

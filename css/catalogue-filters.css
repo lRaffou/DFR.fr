@@ -62,7 +62,8 @@
     align-items: center;
     min-height: 44px;
     color: var(--paper);
-    text-underline-offset: .25em;
+    font-family: var(--bold);
+    text-decoration: none;
 }
 .catalogueFilterActions a:hover, .catalogPagination a:hover { color: var(--accent-text); }
 
@@ -80,6 +81,22 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
     gap: 2.25rem var(--gap);
 }
+
+.albumCard:not(.albumCard--lead) .albumInfo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    column-gap: .75rem;
+}
+
+.albumCard:not(.albumCard--lead) .btnListen {
+    grid-area: 1 / 2 / span 3;
+    margin: 0;
+    min-height: 0;
+    color: var(--muted);
+}
+.albumCard:not(.albumCard--lead) .btnListen i { font-size: 1.375rem; }
+.albumCard:not(.albumCard--lead):is(:hover, :focus-visible) .btnListen { color: #65e78f; }
 
 .albumCard--lead {
     grid-column: 1 / -1;

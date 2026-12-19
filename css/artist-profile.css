@@ -131,6 +131,7 @@
 body.modalOpen { overflow: hidden; }
 
 .artistModal {
+    container: artistDialog / inline-size;
     position: fixed;
     inset: 0;
     width: 100%;
@@ -186,6 +187,42 @@ body.modalOpen { overflow: hidden; }
     pointer-events: auto;
 }
 
+/* Sur grand écran, la croix reste dans la marge. Sur écran étroit,
+   une barre opaque protège la ligne de texte pendant le défilement. */
+@container artistDialog (width >= calc(57rem + 136px)) {
+    .artistModalBar { margin-right: calc(-1 * var(--inset) - 56px); }
+}
+
+@container artistDialog (width < calc(57rem + 136px)) {
+    .artistScrolled .artistModalBar {
+        --bar-height: calc(48px + env(safe-area-inset-top, 0px));
+        top: 0;
+        height: var(--bar-height);
+        margin-inline: calc(-1 * var(--inset));
+        margin-bottom: calc(-1 * var(--bar-height));
+        padding: env(safe-area-inset-top, 0px) var(--inset) 0;
+        align-items: center;
+        background: var(--panel);
+        border-bottom: 1px solid var(--rule);
+        pointer-events: auto;
+    }
+
+    .artistScrolled .closeModal {
+        display: flex;
+        align-items: center;
+        gap: .625rem;
+        width: auto;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        font-size: 1rem;
+    }
+
+    .artistScrolled .closeModal::before { content: "Fermer"; font: .8125rem/1.2 var(--bold); }
+    .artistScrolled .closeModal:focus-visible { outline-offset: 0; }
+    .artistModal.artistScrolled .closeModal:hover { color: var(--accent-text); background: none; }
+}
+
 .artistPublicProfile:not([hidden]),
 .artistProfile {
     display: grid;
@@ -220,7 +257,8 @@ body.modalOpen { overflow: hidden; }
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    column-gap: 1rem;
+    gap: 0 1rem;
+    min-width: 0;
 }
 
 .artistTitle,
@@ -248,7 +286,8 @@ body.modalOpen { overflow: hidden; }
 
 .social_artist,
 .artistShare,
-.artistTextLinks,
+.artistPlatforms,
+.artistMusicHeading,
 .artistPublicLinks {
     display: flex;
     align-items: center;
@@ -256,12 +295,15 @@ body.modalOpen { overflow: hidden; }
 }
 
 .social_artist .socialLink,
-.artistTextLinks a,
+.artistMusic a,
+.artistResources a,
 .artistPublicLinks a {
     display: inline-flex;
     align-items: center;
+    gap: .55rem;
     min-height: 44px;
     color: var(--paper);
+    text-decoration: none;
 }
 
 .social_artist .socialLink {
@@ -270,13 +312,13 @@ body.modalOpen { overflow: hidden; }
     font-size: min(1.45rem, 32px);
 }
 
-.artistTextLinks,
+.artistResources a,
 .artistPublicLinks {
-    gap: 0 1.25rem;
     font-size: .9rem;
     line-height: 1.5;
 }
 
+.artistPublicLinks { gap: 0 1.25rem; font-family: var(--bold); }
 .artistShare { row-gap: .6rem; }
 .artistShareStatus { font-size: .85rem; }
 .artistShareStatus:not(:empty) { margin-left: .6rem; }
@@ -300,9 +342,10 @@ body.modalOpen { overflow: hidden; }
 
 .artistBio,
 .artistMusic,
+.artistResources,
 .artistGallery {
-    margin-top: var(--inset);
-    padding-top: var(--inset);
+    margin-top: min(var(--inset), 1.5rem);
+    padding-top: min(var(--inset), 1.5rem);
     border-top: 1px solid var(--rule);
 }
 
@@ -322,28 +365,88 @@ body.modalOpen { overflow: hidden; }
 .artistPublicContent p + p,
 .artistPublicLinks { margin-top: .9rem; }
 
-.artistRelease {
+.artistMusicHeading {
+    gap: 0 1rem;
+    justify-content: space-between;
+    margin-bottom: .75rem;
+}
+
+.artistMusicHeading h3 { margin: 0; }
+.artistMusicHeading a { font: .8125rem/1.5 var(--bold); }
+.artistMusicHeading i, .artistBooking i { color: var(--accent); }
+.artistBooking i { font-size: 1.15em; }
+
+.artistRelease { container: release / inline-size; }
+
+/* La pochette et le titre cèdent leur place au lecteur à la demande. */
+.artistListen {
+    display: flex;
+    width: 100%;
+    min-height: 152px;
+    align-items: center;
+    gap: var(--gap);
+    border: 0;
+    background: none;
+    color: var(--paper);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.artistListen img {
+    width: min(152px, 36%);
+    height: auto;
+    flex: none;
+}
+
+.artistReleaseTitle { font: 1.25rem/1.35 var(--bold); }
+
+.artistListenAction {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
+    gap: .6rem;
+    margin-top: .75rem;
+    font: .8125rem/1.45 var(--bold);
 }
 
-.artistRelease img {
-    width: min(7rem, 100%);
-    height: auto;
-}
-
-.artistRelease > div { flex: 1 1 14rem; }
-.artistRelease h4 { font: 1.125rem/1.4 var(--bold); }
+.artistListenAction i { color: var(--accent); }
 
 .artistMusic iframe {
     display: block;
     width: 100%;
     height: 152px;
-    margin-top: 1rem;
+    border-radius: 12px;
     border: 0;
 }
+
+.artistPlatforms {
+    gap: 0 clamp(.625rem, 5cqi, 2rem);
+    margin-top: .5rem;
+}
+
+.artistPlatforms a { font: .85rem/1.5 var(--bold); }
+.artistPlatforms i { font-size: 1.375em; }
+
+@container release (width < 23rem) {
+    .artistReleaseTitle { font-size: 1.0625rem; }
+    .artistPlatforms a { gap: .35rem; font-size: .75rem; }
+}
+
+@container release (width < 18rem) {
+    .artistPlatforms { column-gap: .625rem; }
+    .artistPlatforms a { gap: .25rem; }
+    .artistPlatforms i { font-size: 1.25em; }
+}
+
+@container release (width < 16rem) {
+    .artistListen, .artistPlatforms { flex-direction: column; align-items: start; }
+    .artistListen img { width: min(152px, 100%); }
+}
+
+.artistTextLinks { display: grid; grid-template-columns: minmax(0, 1fr); }
+.artistTextLinks a { justify-self: start; max-width: 100%; }
+.artistTextLinks .fas { color: var(--muted); font-size: .85em; }
+.artistResources h3 { margin-bottom: .35rem; }
+.artistResources .artistBooking { max-width: 100%; }
 
 .galleryGrid {
     display: grid;
@@ -384,20 +487,21 @@ body.modalOpen { overflow: hidden; }
 /* Les intertitres suivent l’axe du portrait et la biographie celui du nom. */
 @media (min-width: 860px) {
     .artistBio,
-    .artistMusic {
+    .artistMusic,
+    .artistResources {
         display: grid;
         grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
         align-items: start;
         column-gap: var(--gap);
     }
 
-    .artistBio > :not(h3),
-    .artistMusic > :not(h3) { grid-column: 2; }
+    .artistBio > :not(h3) { grid-column: 2; }
 
-    .artistBio h3,
-    .artistMusic h3 { margin: 0; }
+    .artistBio h3, .artistResources h3, .artistMusicHeading { margin: 0; }
 
-    .artistBio .artistTextLinks { margin-block: -.35rem; }
+    .artistMusicHeading { flex-direction: column; align-items: start; }
+    .artistResources h3 { padding-top: .25rem; }
+    .artistResources .artistBooking { justify-self: start; }
 }
 
 .artistModal .closeModal:hover,
@@ -408,7 +512,9 @@ body.modalOpen { overflow: hidden; }
 
 .artistCard:is(:hover, :focus-visible) .artistCardTitle,
 .artistPublicLinks a:hover,
-.artistTextLinks a:hover,
+.artistMusic a:hover,
+.artistResources a:hover,
+.artistListen:hover .artistListenAction,
 .social_artist .socialLink:hover {
     color: var(--accent-text);
 }

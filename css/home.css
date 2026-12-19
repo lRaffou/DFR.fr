@@ -44,7 +44,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: .5rem clamp(1.25rem, 2.5vw, 2.25rem);
+    gap: .5rem clamp(1rem, 2vw, 1.75rem);
 }
 
 .homeActions a {
@@ -56,9 +56,11 @@
 .homeAgenda {
     display: inline-flex;
     align-items: center;
+    gap: .625rem;
     font-family: var(--bold);
-    text-underline-offset: .4em;
+    text-decoration: none;
 }
+.homeAgenda i { font-size: 1.15em; }
 .homeAgenda:hover { color: var(--accent-text); }
 
 .homeShowcase {
@@ -277,7 +279,7 @@
 }
 
 /* Silhouette du disque avec son macaron DFR, dessinée sans image tierce. */
-.homePlaylist::before {
+.homePlaylist:has(.spotifyPreview)::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -299,7 +301,37 @@
 .homePlaylist h2 { font-size: clamp(2rem, 4.5vw, 4.5rem); }
 .homePlaylist .homeSectionHeading > a:hover { color: #a50e19; }
 .homePlaylist :focus-visible { outline-color: var(--action); }
-.spotifyPlayer iframe { height: clamp(21rem, 60svh, 36rem); }
+
+/* La pochette et le lecteur occupent le même emplacement, chacun à son tour. */
+.homePlaylist:has(iframe) {
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    color: var(--paper);
+}
+.homePlaylist:has(iframe) .homeSectionHeading {
+    flex-direction: row;
+    align-items: center;
+    max-width: none;
+}
+.homePlaylist:has(iframe) h2 {
+    max-width: none;
+    margin-right: auto;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+}
+.homePlaylist:has(iframe) .homeSectionHeading > a:hover, .playlistClose:hover { color: var(--accent-text); }
+.playlistClose {
+    min-width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.35rem;
+}
+.spotifyPlayer iframe {
+    height: clamp(21rem, 60svh, 36rem);
+    border-radius: 12px;
+}
 .spotifyPreview {
     display: inline-flex;
     align-items: center;
@@ -388,10 +420,20 @@
 @container playlist (width < 32rem) {
     .homePlaylist h2 { max-width: 5em; }
     .homePlaylist .homeSectionHeading > a { font-size: .75rem; }
+    .homePlaylist:has(iframe) .homeSectionHeading {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        row-gap: 0;
+    }
+    .homePlaylist:has(iframe) .homeSectionHeading > a {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+    .playlistClose { grid-area: 1 / 2; }
 }
 
 @container playlist (width < 15rem) {
-    .homePlaylist::before { content: none; }
+    .homePlaylist:has(.spotifyPreview)::before { content: none; }
     .spotifyPreview { gap: .375rem; padding-inline: .375rem; font-size: .8rem; }
 }
 

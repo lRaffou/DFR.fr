@@ -158,10 +158,19 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
 .videoSectionLinks, .dfrEventJump {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem 1.5rem;
+    gap: 0 clamp(.875rem, 2.5vw, 2.25rem);
 }
 
-.videoSectionLinks a, .dfrEventJump a { text-decoration: underline; text-underline-offset: .4em; }
+.videoSectionLinks a, .dfrEventJump a { color: #ddd; }
+.videoSectionLinks .fa-youtube { font-size: 1.45em; }
+
+@media (max-width: 760px) {
+    .videoSectionLinks, .dfrEventJump {
+        width: 100%;
+        justify-content: space-between;
+        column-gap: .625rem;
+    }
+}
 
 #catalog, .videoGallery, #next-events-title, #past-events-title, #playlist-dfr {
     scroll-margin-top: calc(var(--desktop-header-height, 0px) + 1.25rem);
@@ -184,7 +193,7 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
 }
 
 .youtubePreview img { position: absolute; inset: 0; }
-.youtubePreview:focus-visible, .coverLink:focus-visible { outline-offset: -4px; }
+.youtubePreview:focus-visible { outline-offset: -4px; }
 .youtubePreviewPlay, .playButton {
     position: relative;
     display: grid;
@@ -199,7 +208,7 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
     font-size: 1.1rem;
 }
 
-.youtubePreview:hover .youtubePreviewPlay, .videoCard:hover .playButton, .playButton:focus-visible {
+.youtubePreview:hover .youtubePreviewPlay, .videoCard:hover:not(:has(.videoExternalLink:hover)) .playButton, .playButton:focus-visible {
     border-color: var(--action);
     background: var(--action);
 }
@@ -209,6 +218,7 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
     display: flex;
     flex-direction: column;
     min-width: 0;
+    text-decoration: none;
 }
 
 .coverLink {
@@ -232,7 +242,7 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
     border: 1px solid #ffffff12;
 }
 
-.coverLink:hover::after { border: 2px solid var(--accent); }
+:is(.albumCard, .releaseCard):hover .coverLink::after { border: 2px solid var(--accent); }
 
 .albumInfo, .releaseInfo {
     display: flex;
@@ -265,13 +275,17 @@ h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
     text-decoration: none;
 }
 .btnListen i { font-size: 1.2rem; }
-.btnListen:hover { color: #65e78f; }
+:is(.albumCard, .releaseCard):is(:hover, :focus-visible) .btnListen { color: #65e78f; }
 
 @media (max-width: 760px) {
     :is(.editorialSectionHeading, .homeSectionHeading, .dfrEventJump, .videoSectionLinks) > a {
         font-size: .8125rem;
         gap: .35rem;
     }
+}
+
+@media (max-width: 360px) {
+    :is(.dfrEventJump, .videoSectionLinks) > a { font-size: .75rem; }
 }
 
 @media (max-width: 540px) {

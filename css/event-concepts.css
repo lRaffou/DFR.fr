@@ -9,8 +9,6 @@
     gap: var(--gap);
 }
 
-.dfrEventJump { column-gap: clamp(.875rem, 1.6vw, 1.5rem); }
-
 /* Deux photos de scène et les liens directs restent visibles sans les agendas externes. */
 .dfrEventConcept {
     min-width: 0;
@@ -141,11 +139,20 @@
     min-height: 44px;
     color: var(--paper);
     font-size: .875rem;
+    text-decoration: none;
 }
 
-.dfrEventConcept .dfrProjectLinks a {
-    font: .8125rem/1.5 var(--bold);
-    text-underline-offset: .4em;
+.dfrEventConcept .dfrProjectLinks { gap: 0; margin-top: auto; }
+.dfrEventConcept .dfrProjectLinks a:first-child {
+    font: .875rem/1.5 var(--bold);
+    gap: .625rem;
+    margin-right: 1.25rem;
+}
+
+.dfrProjectLinks .dfrProjectSocial {
+    width: 44px;
+    justify-content: center;
+    font-size: 1.25rem;
 }
 
 .dfrProjectLinks a:hover,

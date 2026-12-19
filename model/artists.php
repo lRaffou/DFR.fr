@@ -100,6 +100,7 @@ return [
         'social_youtube' => 'https://www.youtube.com/channel/UCD-H3-hzSU_kbyw_zLg431Q',
         'social_spotify' => 'https://open.spotify.com/artist/51UZk9XPK15uZgwQEWE3MK',
         'social_instagram' => 'https://www.instagram.com/fernando.gomez._music/',
+        'press_image' => '/img/gallerie/webp/fernando-gomez-1.webp',
         'press_bio' => 'Fernando Gomez joue et produit de la techno et de la hard techno à Toulouse. Parmi ses sorties figurent Discoteca et Paradox.',
         'bio' => [
             'Fernando Gomez est DJ et producteur techno et hard techno à Toulouse. Du piano et de la guitare au métal, il se tourne ensuite vers les musiques électroniques. Il travaille comme technicien son et lumière dans les clubs toulousains avant de passer derrière les platines.',
@@ -137,6 +138,7 @@ return [
         'social_youtube' => 'https://www.youtube.com/@DaoBrothers',
         'social_spotify' => 'https://open.spotify.com/artist/4FP9ILC4hO3YvOb2R0NIzj',
         'social_instagram' => 'https://www.instagram.com/daobrothers/',
+        'press_image' => '/img/gallerie/webp/dao-brothers-3.webp',
         'press_bio' => 'Thao et Yo Dao forment un duo toulousain de bass house. Basses sombres et rythmes dansants se retrouvent sur des titres comme Into the Club.',
         'bio' => [
             'Thao et Yo Dao forment Dao Brothers, un duo toulousain de bass house. Leurs productions mêlent basses sombres et rythmes dansants, comme sur Acid Conversation et Into the Club.',

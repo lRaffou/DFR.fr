@@ -68,6 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (publicProfile) publicProfile.hidden = true;
         if (!modal.open) modal.showModal();
         modal.scrollTop = 0;
+        modal.classList.remove("artistScrolled");
         document.body.classList.add("modalOpen");
         closeModal.focus({preventScroll: true});
 
@@ -100,13 +101,63 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    const brands = new Map([
+        ["YouTube", "fa-youtube"], ["Spotify", "fa-spotify"], ["Apple Music", "fa-apple"],
+        ["Instagram", "fa-instagram"], ["Facebook", "fa-facebook"], ["SoundCloud", "fa-soundcloud"]
+    ]);
+
+    function brandIcon(label) {
+        const icon = brands.get(label);
+        return icon ? `<i class="fab ${icon}" aria-hidden="true"></i>` : "";
+    }
+
+    function artistMusic(artist, slug) {
+        const {release, spotify} = artist;
+        if (!release && !spotify) return "";
+        const title = escapeHtml(release?.title ?? artist.name);
+        const cover = release ? `<img src="${escapeHtml(release.cover)}" alt="" width="152" height="152" loading="lazy">` : "";
+        const links = (release?.links ?? []).map(({label, href}) => `
+            <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer"
+                aria-label="${escapeHtml(label)} — ${title}">${brandIcon(label)}${escapeHtml(label)}</a>
+        `).join("");
+        return `
+            <div class="artistMusic">
+                <div class="artistMusicHeading">
+                    <h3>Écouter</h3>
+                    <a href="/controller/album.php?artiste=${encodeURIComponent(slug)}#catalog">Toutes ses sorties <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="artistRelease">
+                    ${spotify ? `
+                        <button type="button" class="artistListen"
+                            aria-label="${title} — Ouvrir le lecteur Spotify"
+                            data-player-src="${escapeHtml(spotify)}"
+                            data-player-title="${title} sur Spotify"
+                            data-player-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+                            ${cover}
+                            <span>
+                                <span class="artistReleaseTitle">${title}</span>
+                                <span class="artistListenAction"><i class="fas fa-play" aria-hidden="true"></i> Ouvrir le lecteur</span>
+                            </span>
+                        </button>` : `
+                        <div class="artistListen">${cover}<h4 class="artistReleaseTitle">${title}</h4></div>`}
+                    ${links ? `<div class="artistPlatforms">${links}</div>` : ""}
+                </div>
+            </div>`;
+    }
+
     function createArtistDetails(artistId, slug) {
         const artist = artistData[artistId];
-        const externalLinks = (links) => links.map(({label, href}) =>
-            `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
-        ).join("");
         const name = escapeHtml(artist.name);
-        const catalogueLink = `<a href="/controller/album.php?artiste=${encodeURIComponent(slug)}#catalog">Toutes ses sorties</a>`;
+        const social = [
+            {label: "YouTube", href: artist.social_youtube},
+            {label: "Spotify", href: artist.social_spotify},
+            {label: "Instagram", href: artist.social_instagram}
+        ];
+        const projects = [];
+        for (const link of artist.moreLinks ?? []) {
+            if (brands.has(link.label)) social.push(link);
+            else projects.push(link);
+        }
         return `
             <div class="artistDetails" data-artist="${escapeHtml(artistId)}">
                 <div class="artistHeader">
@@ -121,17 +172,9 @@ document.addEventListener("DOMContentLoaded", function () {
                                 ${artist.genres.map((genre) => `<span class="artistGenre">${escapeHtml(genre)}</span>`).join("")}
                             </div>
                             <div class="social_artist">
-                                ${artist.social_youtube ? `<a href="${escapeHtml(artist.social_youtube)}" class="socialLink" target="_blank" rel="noopener noreferrer" aria-label="${name} sur YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>` : ""}
-                                ${
-                                    artist.social_spotify
-                                        ? `
-                                    <a href="${escapeHtml(artist.social_spotify)}"
-                                    class="socialLink" target="_blank" rel="noopener noreferrer" aria-label="${name} sur Spotify"><i class="fab fa-spotify" aria-hidden="true"></i></a>
-                                `
-                                        : ""
-                                }
-                                <a href="${escapeHtml(artist.social_instagram)}"
-                                class="socialLink" target="_blank" rel="noopener noreferrer" aria-label="${name} sur Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                                ${social.filter(link => link.href).map(({label, href}) => `
+                                    <a href="${escapeHtml(href)}" class="socialLink" target="_blank" rel="noopener noreferrer"
+                                        aria-label="${name} sur ${escapeHtml(label)}">${brandIcon(label)}</a>`).join("")}
                             </div>
                             <div class="artistShare">
                                 <button type="button" class="artistShareButton">Copier le lien</button>
@@ -147,32 +190,25 @@ document.addEventListener("DOMContentLoaded", function () {
                     ${artist.bio.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
                 </div>
 
-                ${artist.spotify || artist.release ? `
-                    <div class="artistMusic">
-                        <h3>Écouter</h3>
-                        ${artist.release ? `
-                        <div class="artistRelease">
-                            <img src="${escapeHtml(artist.release.cover)}" alt="Pochette de ${escapeHtml(artist.release.title)}" width="320" height="320" loading="lazy">
-                            <div>
-                                <h4>${escapeHtml(artist.release.title)}</h4>
-                                <div class="artistTextLinks">${externalLinks(artist.release.links)}${catalogueLink}</div>
-                            </div>
-                        </div>` : `<p class="artistTextLinks">${catalogueLink}</p>`}
-                        ${artist.spotify ? `
-                            <iframe style="border-radius:12px" src="${escapeHtml(artist.spotify)}" title="Écouter ${name} sur Spotify" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        ` : ""}
-                    </div>` : ""}
+                ${artistMusic(artist, slug)}
 
-                ${artist.moreLinks ? `
-                    <div class="artistBio">
+                ${projects.length ? `
+                    <div class="artistResources">
                         <h3>À découvrir</h3>
-                        <div class="artistTextLinks">${externalLinks(artist.moreLinks)}</div>
+                        <div class="artistTextLinks">
+                            ${projects.map(({label, href}) => `
+                                <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+                                    ${escapeHtml(label)} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>`).join("")}
+                        </div>
                     </div>` : ""}
 
                 ${artist.booking ? `
-                    <div class="artistBio">
-                        <h3>Contact programmation</h3>
-                        <div class="artistTextLinks"><a href="mailto:${escapeHtml(artist.booking)}" aria-haspopup="dialog">${escapeHtml(artist.booking)}</a></div>
+                    <div class="artistResources">
+                        <h3>Booking</h3>
+                        <a class="artistBooking" href="mailto:${escapeHtml(artist.booking)}" aria-haspopup="dialog">
+                            <i class="fas fa-envelope" aria-hidden="true"></i> ${escapeHtml(artist.booking)}
+                        </a>
                     </div>` : ""}
 
                 ${artist.gallery.length ? `<div class="artistGallery">
@@ -210,6 +246,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     closeModal.addEventListener("click", closeArtistModal);
+    modal.addEventListener("scroll", () => {
+        modal.classList.toggle("artistScrolled", modal.scrollTop > 72);
+    });
     modal.addEventListener("click", function (event) {
         if (event.target === modal) closeArtistModal();
     });

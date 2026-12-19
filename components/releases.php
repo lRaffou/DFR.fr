@@ -22,17 +22,18 @@ function renderReleaseCard(array $release, bool $catalogue = false, array $spoti
     $listenLabel = htmlspecialchars($release['link_label']);
     ob_start();
     ?>
-    <article class="<?= $prefix ?>Card<?= $latest ? ' albumCard--lead' : '' ?>">
-        <a class="<?= $prefix ?>Image coverLink" href="<?= $spotify ?>" target="_blank" rel="noopener noreferrer">
+    <a class="<?= $prefix ?>Card<?= $latest ? ' albumCard--lead' : '' ?>" href="<?= $spotify ?>" target="_blank" rel="noopener noreferrer"
+        aria-label="<?= $title ?> — <?= $artist ?> · <?= $listenLabel ?>">
+        <span class="<?= $prefix ?>Image coverLink">
             <?php if ($mobileCover !== null): ?>
                 <picture>
                     <source media="(max-width: 540px)" srcset="<?= htmlspecialchars($mobileCover) ?>"<?= $remoteThumbnail ? ' data-album-thumbnail' : '' ?>>
             <?php endif; ?>
-            <img src="<?= htmlspecialchars($cover) ?>" alt="<?= $title ?> - <?= $artist ?>" <?= $latest ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?>>
+            <img src="<?= htmlspecialchars($cover) ?>" alt="" <?= $latest ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?>>
             <?php if ($mobileCover !== null): ?>
                 </picture>
             <?php endif; ?>
-        </a>
+        </span>
         <div class="<?= $prefix ?>Info">
             <?php if ($latest): ?><p class="albumLeadLabel">Dernière sortie</p><?php endif; ?>
             <?php if ($catalogue): ?>
@@ -46,13 +47,12 @@ function renderReleaseCard(array $release, bool $catalogue = false, array $spoti
                     <time datetime="<?= htmlspecialchars($release['date']) ?>"><?= dfrReleaseDateLabel($release['date']) ?></time>
                 </p>
             <?php endif; ?>
-            <a href="<?= $spotify ?>" class="btnListen" target="_blank" rel="noopener noreferrer"
-                aria-label="<?= $listenLabel ?> — <?= $title ?> par <?= $artist ?>">
+            <span class="btnListen">
                 <i class="fab fa-spotify" aria-hidden="true"></i>
-                <?= $listenLabel ?>
-            </a>
+                <?php if (!$catalogue || $latest): ?><?= $listenLabel ?><?php endif; ?>
+            </span>
         </div>
-    </article>
+    </a>
     <?php
     return ob_get_clean();
 }

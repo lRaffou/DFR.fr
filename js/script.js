@@ -8,22 +8,30 @@ document.querySelectorAll("source[data-album-thumbnail] + img").forEach(image =>
     if (image.complete && image.naturalWidth === 0) restoreCover();
 });
 
-// Le lecteur intégré est chargé à l’activation. Le lien reste utilisable sans JavaScript.
-document.querySelectorAll("a[data-player-src]").forEach(preview => {
-    if (preview.closest(".videoFeatureMedia")) return;
-    preview.addEventListener("click", event => {
-        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
+// Les fiches sont insérées après le chargement de la page.
+document.addEventListener("click", event => {
+    const preview = event.target.closest("[data-player-src]");
+    if (!preview || preview.closest(".videoFeatureMedia") || event.defaultPrevented) return;
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
 
-        const iframe = document.createElement("iframe");
-        iframe.src = preview.dataset.playerSrc;
-        iframe.title = preview.dataset.playerTitle;
-        iframe.allow = preview.dataset.playerAllow;
-        iframe.allowFullscreen = true;
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        preview.replaceWith(iframe);
-        iframe.focus({ preventScroll: true });
-    });
+    const iframe = document.createElement("iframe");
+    iframe.src = preview.dataset.playerSrc;
+    iframe.title = preview.dataset.playerTitle;
+    iframe.allow = preview.dataset.playerAllow;
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    const close = preview.closest(".homePlaylist")?.querySelector(".playlistClose");
+    if (close) {
+        close.hidden = false;
+        close.addEventListener("click", () => {
+            iframe.replaceWith(preview);
+            close.hidden = true;
+            preview.focus();
+        }, { once: true });
+    }
+    preview.replaceWith(iframe);
+    iframe.focus({ preventScroll: true });
 });
 
 // Un lecteur commun à la sélection et aux galeries de la page vidéos.

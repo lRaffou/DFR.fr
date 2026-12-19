@@ -93,5 +93,5 @@
     display: inline-flex;
     align-items: center;
     gap: .35rem;
-    text-underline-offset: .2em;
+    text-decoration: none;
 }

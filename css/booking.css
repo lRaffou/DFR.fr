@@ -23,9 +23,11 @@
     color: var(--paper);
 }
 
+.bookingGrid { container: roster / inline-size; }
+
 .bookingCard {
     display: grid;
-    grid-template-columns: clamp(6.5rem, 11vw, 10rem) minmax(0, 1fr) fit-content(36%);
+    grid-template-columns: clamp(6.5rem, 11vw, 10rem) minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--gap) clamp(1.5rem, 3vw, 3rem);
     padding-block: var(--gap);
@@ -33,10 +35,31 @@
 }
 
 .bookingPortrait {
+    position: relative;
+    display: block;
     aspect-ratio: 1;
-    overflow: hidden;
     background: var(--panel);
 }
+
+.bookingCrop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.bookingPortrait [aria-hidden] {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    background: #09090acf;
+    font-size: 15px;
+}
+
+.bookingPortrait:hover { outline: 2px solid var(--accent); }
 
 .bookingPortrait img {
     display: block;
@@ -49,40 +72,40 @@
 }
 
 .bookingCard h3 {
-    margin: 0 0 .45rem;
     font: 400 clamp(1.65rem, 2.3vw, 2.1rem)/1.2 var(--display);
     text-transform: uppercase;
 }
 
-.bookingLinks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem clamp(1rem, 2vw, 2rem);
-}
-
-.bookingLinks a {
+.bookingCard h3 a, .bookingCard .bookingAction {
     display: inline-flex;
     align-items: center;
+    gap: .625rem;
     min-height: 44px;
-    font-size: .875rem;
-    text-underline-offset: .35em;
+    max-width: 100%;
+    text-decoration: none;
 }
 
-.bookingLinks .bookingAction { color: var(--accent-text); font-family: var(--bold); }
-.bookingLinks a:hover { color: white; text-decoration-thickness: 2px; }
+.bookingCard h3 i { font-size: .48em; color: var(--accent); }
+.bookingCard .bookingAction { justify-self: start; font: .9rem/1.35 var(--bold); }
+.bookingCard .bookingAction i { font-size: 1.2em; color: var(--accent); }
+.bookingCard :is(h3 a, .bookingAction):hover { color: var(--accent-text); }
 
-@media (max-width: 930px) {
+@container roster (width < 46rem) {
     .bookingCard {
-        grid-template-columns: min(28%, 9rem) minmax(0, 1fr);
+        grid-template-columns: min(30%, 9rem) minmax(0, 1fr);
         align-items: start;
-        gap: .45rem var(--gap);
+        gap: .25rem var(--gap);
     }
     .bookingPortrait { grid-row: span 2; }
+}
+
+@container roster (width < 18rem) {
+    .bookingCard { grid-template-columns: minmax(0, 1fr); }
+    .bookingPortrait { width: min(60%, 10rem); }
 }
 
 @media (max-width: 640px) {
     .bookingNote { grid-template-columns: minmax(0, 1fr); }
     .bookingBio { font-size: .85rem; }
-    .bookingPortrait { grid-row: auto; }
-    .bookingLinks { grid-column: 1 / -1; justify-content: space-between; }
+    .bookingCard h3 { font-size: clamp(1.375rem, 7vw, 1.65rem); }
 }
