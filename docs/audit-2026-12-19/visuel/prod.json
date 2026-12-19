@@ -1,0 +1,123 @@
+{
+  "root": "https://daofamilyrecords.fr",
+  "commit": "5f35402",
+  "checkedAt": "2026-12-19T15:00:02.347Z",
+  "pages": {
+    "/": [
+      200,
+      true,
+      true
+    ],
+    "/controller/artiste.php": [
+      200,
+      true,
+      true
+    ],
+    "/controller/evenement.php": [
+      200,
+      true,
+      true
+    ],
+    "/controller/album.php": [
+      200,
+      true,
+      true
+    ],
+    "/controller/video.php": [
+      200,
+      true,
+      true
+    ],
+    "/controller/booking.php": [
+      200,
+      true,
+      true
+    ],
+    "/controller/informations.php": [
+      200,
+      true,
+      true
+    ],
+    "/controller/404.php": [
+      404,
+      true,
+      true
+    ]
+  },
+  "assets": {
+    "/fonts/Anton/anton-latin.woff2": [
+      200,
+      true
+    ],
+    "/css/style.css?v=1797692384": [
+      200,
+      true
+    ],
+    "/css/icons.css?v=1794792478": [
+      200,
+      true
+    ],
+    "/css/site-nav.css?v=1797692384": [
+      200,
+      true
+    ],
+    "/css/footer.css?v=1797692384": [
+      200,
+      true
+    ],
+    "/css/contact.css?v=1797692384": [
+      200,
+      true
+    ],
+    "/css/home.css?v=1797692384": [
+      200,
+      true
+    ],
+    "/css/artist-profile.css?v=1797692384": [
+      200,
+      true
+    ],
+    "/js/script.js?v=1797243445": [
+      200,
+      true
+    ],
+    "/js/contact.js?v=1797243445": [
+      200,
+      true
+    ],
+    "/js/scriptArtist.js?v=1797692384": [
+      200,
+      true
+    ],
+    "/css/event-concepts.css?v=1797692384": [
+      200,
+      true
+    ],
+    "/css/catalogue-filters.css?v=1797692384": [
+      200,
+      true
+    ],
+    "/css/video-editorial.css?v=1797692384": [
+      200,
+      true
+    ],
+    "/css/booking.css?v=1797692384": [
+      200,
+      true
+    ],
+    "/css/information.css?v=1797692384": [
+      200,
+      true
+    ]
+  },
+  "events": {
+    "status": 200,
+    "generated_at": "2026-12-14T11:35:43+00:00",
+    "count": 0
+  },
+  "releases": {
+    "status": 200,
+    "generated_at": "2026-12-18T18:00:06+00:00",
+    "count": 62
+  }
+}

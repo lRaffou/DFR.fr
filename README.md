@@ -48,6 +48,8 @@ node scripts/tests-workflow-retry.mjs
 
 Pour un fichier PHP, utiliser `php -l CHEMIN`. Pour les parcours, vérifier la navigation, la fiche depuis l’accueil et Booking, le partage, les lecteurs, le contact imbriqué, Précédent/Suivant et les vues mobiles. Le Patron-Web v1.3.0 est la référence de la [revue du 14 décembre 2026](docs/audit-2026-12-14/rapport.md).
 
+La [refonte visuelle du 19 décembre 2026](docs/refonte-visuelle.md) suit Patron-Web 1.4.0 et regroupe les choix graphiques, les comparaisons avant et après ainsi que les résultats des parcours.
+
 ## Données automatiques et services externes
 
 La playlist et le catalogue Spotify sont synchronisés quotidiennement par le serveur. La [procédure Spotify](docs/spotify-playlist.md) décrit les commandes, les quotas, les exclusions et la reconnexion du compte. Les secrets restent dans le dossier privé `.dfr-spotify`, voisin de `public_html` sur Hostinger.

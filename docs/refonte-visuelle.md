@@ -1,0 +1,53 @@
+# Refonte visuelle DFR · 19 décembre 2026
+
+## Brief et critères de publication
+
+La priorité pour le public du label toulousain est de découvrir les artistes, écouter leurs titres et retrouver les soirées. Les programmateurs doivent accéder à la fiche et au contact d’un artiste sans perdre leur page. La demande porte sur l’identité visuelle de toute la vitrine, en français, sur écran étroit et sur ordinateur.
+
+Le [point de retour d2ebe84](https://github.com/lRaffou/DFR.fr/commit/d2ebe84) précède les changements. Conserver le logo du label, les photos et leurs fonds, les couleurs des pochettes, les liens publics et les données de production. Aucun service supplémentaire. Le prototype de revue est le rendu PHP local, avec les mêmes contenus que la version précédente. Référence de travail Patron-Web 1.4.0.
+
+- Depuis l’accueil, changer de portrait, ouvrir une fiche puis revenir au portrait choisi. Sans JavaScript, conserver un lien direct vers le profil.
+- Consulter les sorties, appliquer les filtres et accéder à Spotify. Garder les pochettes entières.
+- Sur la page Vidéos, ouvrir un lecteur et revenir au déclencheur. Préserver les liens directs et le chargement à la demande.
+- Consulter les deux agendas Shotgun puis une édition archivée. Le calendrier reste la source de vérité.
+- Depuis Booking, ouvrir une fiche ou préparer un e-mail. Garder les solutions de copie et de webmail.
+
+Refuser la publication en cas de perte de contenu, d’action bloquée ou de navigation coupée. Le dépôt GitHub pilote le déploiement Hostinger. Pour revenir en arrière, annuler le commit de refonte avec `git revert`, vérifier les parcours puis pousser le commit d’annulation. Préserver les données de synchronisation.
+
+## Direction graphique et composants
+
+Le portrait et le nom du label partagent le premier écran. Le format horizontal réserve la partie gauche au texte. En format étroit les commandes passent sous les visages. Le bouton de lecture et les accents rouges guident vers la musique. Le motif de sillons revient dans les en-têtes et le disque de la playlist.
+
+- La grille de `css/style.css` utilise 90 % de la fenêtre dans la limite de 1 320 px. L’écart entre éléments varie de 16 à 28 px et celui des sections de 48 à 88 px. Les titres de section reprennent les deux obliques rouges. Les genres de chaque artiste restent distincts.
+- Les portraits proviennent des photos DFR déjà présentes. Pour Dao Brothers, la photo de groupe de la galerie garde les deux visages à distance du titre. Le premier portrait est prioritaire. Les suivants sont chargés à la demande. Les commandes changent le portrait sans minuteur. La fiche réutilise le dialogue et les URL partageables du site.
+- [Anton](https://fonts.google.com/specimen/Anton) sert aux titres d’affiche. Le fichier latin WOFF2 de 18 612 octets est livré localement avec [sa licence](../fonts/Anton/OFL.txt). Les textes et les commandes conservent Montserrat. Aucune police distante à l’ouverture du site.
+- Les boutons d’écoute restent visibles sans survol. Le triangle de lecture se décale légèrement à droite pour équilibrer son poids visuel. Le lecteur YouTube utilise une largeur explicite pour rester dans l’écran malgré sa hauteur minimale de 200 px.
+
+## Vérification locale
+
+[Grille des contrôles retenus](audit-2026-12-19/visuel/checklist.csv). Revue du rendu PHP et essais Playwright sous Windows le 19 décembre 2026. Deux agents ont travaillé sur les événements et les artistes. Un troisième a comparé les parcours avant et après indépendamment des modifications.
+
+| Format | Version de départ | Refonte |
+| --- | --- | --- |
+| Ordinateur 1 440 × 900 | [Avant](audit-2026-12-19/visuel/avant-1440.jpg) | [Après](audit-2026-12-19/visuel/apres-1440.jpg) |
+| Mobile 390 × 844 | [Avant](audit-2026-12-19/visuel/avant-390.jpg) | [Après](audit-2026-12-19/visuel/apres-390.jpg) |
+
+En grand écran, le départ des titres, des boutons et des pochettes suit le même axe. Sur mobile, le nom reste cliquable à droite des flèches. La comparaison utilise le même catalogue local, la même largeur et les polices chargées pour chaque version.
+
+- [Chrome 159](audit-2026-12-19/visuel/local-chromium.json) et [WebKit 26.5](audit-2026-12-19/visuel/local-webkit.json) ont affiché les sept pages et la 404 aux largeurs 320, 390, 768, 1 024 et 1 440 px. Chaque ligne de mesure indique largeur de fenêtre, largeur du document, bord inférieur du menu et nombre de titres h1.
+- Les [parcours](audit-2026-12-19/visuel/parcours.json) et leur [variante avec mouvement réduit](audit-2026-12-19/visuel/mouvement-reduit.json) utilisent des réponses simulées pour les services tiers. Ils couvrent les sept portraits, l’historique, le partage, les contacts, les filtres, les lecteurs et les archives. Le test porte sur les commandes et les liens. Il ne valide ni la diffusion de contenus sur un compte tiers ni la réception d’un e-mail.
+- Avec le texte à 200 %, le sélecteur d’artiste dépassait sur WebKit à 320, 375 et 390 px. Le passage du libellé au-dessus du champ ramène la largeur du document à celle de la fenêtre sur ces trois formats. Le lecteur ouvert a été retesté de 320 à 768 px. Les agendas Shotgun réels ont aussi répondu 200. Une date future a été simulée uniquement dans le navigateur.
+- Les mesures du libellé The Red Night sur le fond photographique ont conduit à éclaircir sa couleur en #ffc1c4. La revue a mesuré un minimum de 5,20 pour 1 sur 22 largeurs d’accueil. Cela couvre ce libellé uniquement. Essais mobiles en fenêtres redimensionnées ou émulées. Aucun contrôle sur téléphone physique ni avec lecteur d’écran.
+- Les contrôles PHP des événements, du producteur Shotgun, de la surveillance et de Spotify sont passés, ainsi que la vérification de syntaxe du JavaScript et les 32 scénarios de relance. Les workflows, les données et le code des synchronisations restent inchangés.
+
+## Références de compatibilité
+
+Pages MDN consultées le 19 décembre 2026. Les [requêtes de conteneur](https://developer.mozilla.org/fr/docs/Web/CSS/Reference/At-rules/@container) adaptent les composants selon la place disponible. Le cadrage utilise [object-position](https://developer.mozilla.org/fr/docs/Web/CSS/object-position). Le texte utilise [font-display](https://developer.mozilla.org/fr/docs/Web/CSS/@font-face/font-display) avec la valeur swap et des polices de repli. La transition du portrait est réservée aux navigateurs qui signalent une [préférence de mouvement](https://developer.mozilla.org/fr/docs/Web/CSS/@media/prefers-reduced-motion) sans réduction.
+
+## Livraison et reprise
+
+Le [commit de refonte 5f35402](https://github.com/lRaffou/DFR.fr/commit/5f35402) suit directement le point de retour. Pour retirer uniquement ce changement, exécuter `git revert 5f35402` depuis une copie propre et à jour, vérifier le résultat localement puis pousser le commit d’annulation. Le commit de documentation peut rester en place.
+
+Le 19 décembre 2026, après déploiement sur [daofamilyrecords.fr](https://daofamilyrecords.fr/), les [contrôles publics](audit-2026-12-19/visuel/prod.json) confirment les sept réponses 200, la réponse 404 attendue et les 16 ressources CSS, JavaScript et WOFF2 examinées. Comparaison exacte des fichiers servis et locaux après normalisation des fins de ligne pour le texte. Les ressources conditionnelles non utilisées, comme le style de la prochaine date, ne figurent pas dans cette comparaison. La vérification ne permet pas de lire le code PHP du serveur.
+
+Le [test Chrome en production](audit-2026-12-19/visuel/live-chromium.json) a contrôlé la mise en page, les polices et la navigation entre portraits avec ouverture et fermeture de la fiche de Red Marshal aux cinq largeurs. Les deux flux publics sont restés accessibles. Aucun programme de synchronisation modifié.

@@ -1,0 +1,327 @@
+{
+  "engine": "webkit 26.5",
+  "root": "http://127.0.0.1:8000",
+  "errors": [],
+  "routes": {
+    "/": {
+      "status": 200,
+      "loaded": [
+        "Anton",
+        "Montserrat-Regular",
+        "Montserrat-Bold"
+      ],
+      "layouts": [
+        [
+          1440,
+          1440,
+          64,
+          1
+        ],
+        [
+          390,
+          390,
+          844,
+          1
+        ],
+        [
+          320,
+          320,
+          844,
+          1
+        ],
+        [
+          768,
+          768,
+          900,
+          1
+        ],
+        [
+          1024,
+          1024,
+          58,
+          1
+        ]
+      ]
+    },
+    "/controller/artiste.php": {
+      "status": 200,
+      "loaded": [
+        "Anton",
+        "Montserrat-Regular",
+        "Montserrat-Bold"
+      ],
+      "layouts": [
+        [
+          1440,
+          1440,
+          64,
+          1
+        ],
+        [
+          390,
+          390,
+          844,
+          1
+        ],
+        [
+          320,
+          320,
+          844,
+          1
+        ],
+        [
+          768,
+          768,
+          900,
+          1
+        ],
+        [
+          1024,
+          1024,
+          58,
+          1
+        ]
+      ]
+    },
+    "/controller/evenement.php": {
+      "status": 200,
+      "loaded": [
+        "Anton",
+        "Montserrat-Regular",
+        "Montserrat-Bold"
+      ],
+      "layouts": [
+        [
+          1440,
+          1440,
+          64,
+          1
+        ],
+        [
+          390,
+          390,
+          844,
+          1
+        ],
+        [
+          320,
+          320,
+          844,
+          1
+        ],
+        [
+          768,
+          768,
+          900,
+          1
+        ],
+        [
+          1024,
+          1024,
+          58,
+          1
+        ]
+      ]
+    },
+    "/controller/video.php": {
+      "status": 200,
+      "loaded": [
+        "Anton",
+        "Montserrat-Regular",
+        "Montserrat-Bold"
+      ],
+      "layouts": [
+        [
+          1440,
+          1440,
+          64,
+          1
+        ],
+        [
+          390,
+          390,
+          844,
+          1
+        ],
+        [
+          320,
+          320,
+          844,
+          1
+        ],
+        [
+          768,
+          768,
+          900,
+          1
+        ],
+        [
+          1024,
+          1024,
+          58,
+          1
+        ]
+      ]
+    },
+    "/controller/album.php": {
+      "status": 200,
+      "loaded": [
+        "Anton",
+        "Montserrat-Regular",
+        "Montserrat-Bold"
+      ],
+      "layouts": [
+        [
+          1440,
+          1440,
+          64,
+          1
+        ],
+        [
+          390,
+          390,
+          844,
+          1
+        ],
+        [
+          320,
+          320,
+          844,
+          1
+        ],
+        [
+          768,
+          768,
+          900,
+          1
+        ],
+        [
+          1024,
+          1024,
+          58,
+          1
+        ]
+      ]
+    },
+    "/controller/booking.php": {
+      "status": 200,
+      "loaded": [
+        "Anton",
+        "Montserrat-Regular",
+        "Montserrat-Bold"
+      ],
+      "layouts": [
+        [
+          1440,
+          1440,
+          64,
+          1
+        ],
+        [
+          390,
+          390,
+          844,
+          1
+        ],
+        [
+          320,
+          320,
+          844,
+          1
+        ],
+        [
+          768,
+          768,
+          900,
+          1
+        ],
+        [
+          1024,
+          1024,
+          58,
+          1
+        ]
+      ]
+    },
+    "/controller/informations.php": {
+      "status": 200,
+      "loaded": [
+        "Anton",
+        "Montserrat-Regular",
+        "Montserrat-Bold"
+      ],
+      "layouts": [
+        [
+          1440,
+          1440,
+          64,
+          1
+        ],
+        [
+          390,
+          390,
+          844,
+          1
+        ],
+        [
+          320,
+          320,
+          844,
+          1
+        ],
+        [
+          768,
+          768,
+          900,
+          1
+        ],
+        [
+          1024,
+          1024,
+          58,
+          1
+        ]
+      ]
+    },
+    "/controller/404.php": {
+      "status": 404,
+      "loaded": [
+        "Anton",
+        "Montserrat-Regular",
+        "Montserrat-Bold"
+      ],
+      "layouts": [
+        [
+          1440,
+          1440,
+          64,
+          1
+        ],
+        [
+          390,
+          390,
+          844,
+          1
+        ],
+        [
+          320,
+          320,
+          844,
+          1
+        ],
+        [
+          768,
+          768,
+          900,
+          1
+        ],
+        [
+          1024,
+          1024,
+          58,
+          1
+        ]
+      ]
+    }
+  }
+}
