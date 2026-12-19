@@ -9,8 +9,8 @@ function renderAcceuil(string $nextEvent)
 {
     $releases = require __DIR__ . '/../model/releases.php';
     $videos = require __DIR__ . '/../model/videos.php';
-    $featuredArtistId = 'red-marshal';
-    $featuredArtist = (require __DIR__ . '/../model/artists.php')[$featuredArtistId];
+    $artists = require __DIR__ . '/../model/artists.php';
+    $firstArtist = array_key_first($artists);
     $videoSelection = [$videos['recent'][0]];
     foreach ($videos['collection'] as $video) {
         if ($video['id'] === 'AAEuRLXiaZE') {
@@ -26,20 +26,52 @@ function renderAcceuil(string $nextEvent)
     <main class="mainHome" id="main-content" tabindex="-1">
 
         <section class="homeHero" aria-labelledby="home-title">
-            <div class="homeIntro">
-                <h1 id="home-title">Dao Family Records</h1>
-                <p>Label de musique électronique à Toulouse, de la bass house à la hard techno.</p>
-                <div class="homeActions">
-                    <a href="#playlist-dfr" class="btnPrimary">Écouter la playlist</a>
-                    <a href="/controller/evenement.php" class="btnSecondary">Voir les événements</a>
+            <div class="homeStage">
+                <div class="homeIntro">
+                    <p class="homeLocation">
+                        <svg viewBox="0 0 42 24" width="42" height="24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                            <path d="M2 10v4m5-9v14m5-11v8m5-14v20m5-16v12m5-9v6m5-12v18m5-14v10m4-7v4"/>
+                        </svg>
+                        Label électronique <span aria-hidden="true">/</span> Toulouse, FR
+                    </p>
+                    <h1 id="home-title">Dao Family <span>Records</span></h1>
+                    <div class="homeActions">
+                        <a href="#playlist-dfr" class="btnPrimary"><i class="fas fa-play" aria-hidden="true"></i> Écouter la playlist</a>
+                        <a href="/controller/evenement.php" class="btnSecondary">Nos événements <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+                <div class="homeShowcase" role="group" aria-label="Les artistes du label">
+                    <div aria-live="polite" aria-atomic="true">
+                        <?php foreach ($artists as $id => $artist): ?>
+                            <?php
+                            $first = $id === $firstArtist;
+                            $portrait = $artist['card_image']['desktop']['src'] ?? $artist['image'];
+                            if ($id === 'dao-brothers') {
+                                $portrait = '/img/gallerie/webp/dao-brothers-3.webp';
+                            }
+                            ?>
+                            <a class="homeArtistFeature" href="<?= htmlspecialchars(dfrArtistPath($id, $artist)) ?>"
+                                aria-label="<?= htmlspecialchars('Découvrir ' . $artist['name']) ?>" aria-haspopup="dialog"
+                                data-artist-modal data-artist="<?= htmlspecialchars($id) ?>"<?= $first ? '' : ' hidden' ?>>
+                                <span class="homePortrait">
+                                    <img src="<?= htmlspecialchars($portrait) ?>"
+                                        alt="" <?= $first ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?>>
+                                </span>
+                                <span class="homeCaption"><?= htmlspecialchars($artist['name']) ?> <span aria-hidden="true">↗</span></span>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                    <div class="homeControls" hidden>
+                        <?php foreach ([-1 => 'Artiste précédent', 1 => 'Artiste suivant'] as $step => $label): ?>
+                            <button type="button" data-step="<?= $step ?>" aria-label="<?= $label ?>">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 12h17m-7-7 7 7-7 7"/>
+                                </svg>
+                            </button>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
             </div>
-            <a class="homeArtistFeature" href="<?= htmlspecialchars(dfrArtistPath($featuredArtistId, $featuredArtist)) ?>"
-                aria-label="<?= htmlspecialchars('Découvrir ' . $featuredArtist['name']) ?>" aria-haspopup="dialog"
-                data-artist-modal data-artist="<?= htmlspecialchars($featuredArtistId) ?>">
-                <img src="/img/gallerie/webp/red-marshal-2.webp" alt="" width="840" height="473" fetchpriority="high">
-                <span><?= htmlspecialchars($featuredArtist['name']) ?> <span aria-hidden="true">→</span></span>
-            </a>
         </section>
 
         <?= $nextEvent ?>
@@ -47,7 +79,7 @@ function renderAcceuil(string $nextEvent)
         <section class="homeSection" aria-labelledby="home-releases-title">
             <div class="homeSectionHeading">
                 <h2 id="home-releases-title">À la une</h2>
-                <a href="/controller/album.php">Toutes les sorties <span aria-hidden="true">→</span></a>
+                <a href="/controller/album.php">Toutes les sorties <span aria-hidden="true">↗</span></a>
             </div>
             <div class="releasesGrid">
                 <?php foreach ($releases['featured'] as $release): ?>
@@ -90,7 +122,7 @@ function renderAcceuil(string $nextEvent)
 
         <?= renderHomeProjects(require __DIR__ . '/../model/projects.php') ?>
 
-        <?php renderArtistModal([$featuredArtistId => $featuredArtist]); ?>
+        <?php renderArtistModal($artists); ?>
     </main>
     <?php
     return ob_get_clean();

@@ -1,228 +1,404 @@
-.artistPublicProfile,
-#artistModal .modalContent {
-    border: 1px solid #353535;
-    border-radius: 1rem;
-    background: #171717;
-    color: #f5f5f5;
-}
-
-.artistPublicProfile {
+/* Le même cadrage est utilisé pour les portraits de la grille et du booking. */
+.artistGrid {
     display: grid;
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(1.25rem, 4vw, 2.5rem);
-    padding: clamp(1.125rem, 3vw, 2rem);
-    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    gap: clamp(1.75rem, 3.5vw, 3.5rem) var(--gap);
 }
 
-.artistPublicProfile[hidden] {
-    display: none;
+.artistCard {
+    display: grid;
+    grid-template-columns: 35vw minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    color: var(--paper);
+    text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
+.artistImage,
+.artistPortrait,
 .artistPublicPortrait {
-    overflow: hidden;
     aspect-ratio: 1;
-    border-radius: 0.75rem;
-    background: #252525;
+    overflow: hidden;
+    background: var(--panel);
 }
 
-.artistPublicPortrait img {
+.artistImage img,
+.artistPortrait img,
+.artistPublicPortrait img,
+.galleryItem img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.artistImage img {
+    object-position: var(--artist-card-position, center);
+    transform: scale(var(--artist-card-scale, 1));
+    transform-origin: var(--artist-card-origin, center);
+}
+
+.artistCardTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.artistCardTitle h2,
+.artistTitle h2,
+.artistPublicContent h2 {
+    margin: 0;
+    font: 400 clamp(1.25rem, 6vw, 2rem)/1.13 var(--display);
+    text-transform: uppercase;
+}
+
+.artistCardTitle svg {
+    flex: none;
+    width: clamp(1rem, 2vw, 1.5rem);
+    color: var(--accent);
+}
+
+.artistInfo p,
+.artistTitle > p,
+.artistPublicContent .artistPublicRole {
+    margin-top: .5rem;
+    color: var(--muted);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+.artistGenres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .9rem;
+    margin-top: .65rem;
+}
+
+.artistGenre {
+    display: inline-flex;
+    gap: .45rem;
+    font: .75rem/1.5 var(--bold);
+}
+
+.artistGenre::before {
+    content: "";
+    flex: none;
+    width: .25rem;
+    height: .8em;
+    margin: .35em 0 0 .1em;
+    background: var(--accent);
+    transform: skew(-14deg);
+}
+
+@media (min-width: 560px) {
+    .artistGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .artistCard {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+    }
+    .artistCardTitle h2 { font-size: clamp(1.75rem, 2.45vw, 2.25rem); }
+}
+
+@media (min-width: 900px) {
+    .artistGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+    .artistGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Fiche intégrée et version publique sans JavaScript. */
+body.modalOpen { overflow: hidden; }
+
+.artistModal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    margin: 0;
+    overflow: hidden auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px));
+    border: 0;
+    background: transparent;
+    color: var(--paper);
+}
+
+.artistModal::backdrop { background: rgb(0 0 0 / 82%); }
+
+.artistPublicProfile,
+.artistModal .modalContent {
+    --inset: clamp(16px, 4vw, 2.5rem);
+    padding: var(--inset);
+    overflow-wrap: anywhere;
+    border-top: 3px solid var(--accent);
+    background: var(--panel);
+}
+
+.artistModal .modalContent {
+    width: min(57rem, 100% - 24px);
+    margin: max(.75rem, env(safe-area-inset-top, 0px)) auto max(.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.artistModalBar {
+    position: sticky;
+    top: calc(.5rem + env(safe-area-inset-top, 0px));
+    z-index: 1;
+    display: flex;
+    justify-content: end;
+    height: 0;
+    pointer-events: none;
+}
+
+.artistModal .closeModal {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #6b6b6f;
+    background: var(--ink);
+    color: #fff;
+    font: 32px/1 sans-serif;
+    pointer-events: auto;
+}
+
+.artistPublicProfile:not([hidden]),
+.artistProfile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+}
+
+.artistPublicProfile {
+    margin-bottom: var(--section);
+    align-items: start;
+}
+
+.artistProfile {
+    text-align: center;
+    align-items: center;
+}
+
+.artistPortrait,
+.artistPublicPortrait {
+    width: min(100% - 96px, 12rem);
+    margin-inline: auto;
+}
+
+.artistPortrait img,
+.artistPublicPortrait img {
     object-position: var(--artist-portrait-position, center);
     transform: scale(var(--artist-portrait-scale, 1));
     transform-origin: var(--artist-portrait-origin, center);
 }
 
+.artistTitle {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+}
+
+.artistTitle,
+.artistTitle .artistGenres,
+.artistShare {
+    justify-content: center;
+}
+
+.artistTitle > :is(h2, p, .artistGenres) { width: 100%; }
+
+.artistTitle h2,
 .artistPublicContent h2 {
-    font-size: clamp(1.65rem, 4vw, 2.6rem);
-    margin: 0 0 1rem;
+    font-size: clamp(2.375rem, 6.5vw, 4rem);
 }
 
-.artistPublicContent h2::after {
-    content: none;
-}
-
-.artistPublicContent p,
-#artistModal .artistBio p {
-    color: #e1e1e1;
-}
-
-.artistPublicContent p {
-    margin-bottom: 0.85rem;
-    line-height: 1.65;
-}
-
-.artistPublicContent .artistPublicRole,
-#artistModal .artistTitle > p {
-    color: #ff9b9b;
-    font-family: "Montserrat-Bold", sans-serif;
-}
-
+.artistTitle > p,
 .artistPublicContent .artistPublicRole {
-    margin-bottom: 0.5rem;
+    font-size: 1rem;
 }
 
+.artistTitle .artistGenres,
 .artistPublicContent .artistGenres {
-    margin-bottom: 1.125rem;
+    margin-bottom: 1rem;
 }
 
+.social_artist,
+.artistShare,
+.artistTextLinks,
 .artistPublicLinks {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    margin-top: 1rem;
 }
 
+.social_artist .socialLink,
+.artistTextLinks a,
 .artistPublicLinks a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: #fff;
-    text-underline-offset: 0.2em;
+    color: var(--paper);
 }
 
-#artistModal .social_artist .socialLink,
-#artistModal .artistTextLinks a {
-    color: #fff;
+.social_artist .socialLink {
+    justify-content: center;
+    width: 44px;
+    font-size: min(1.45rem, 32px);
 }
 
-#artistModal .social_artist .socialLink {
-    display: inline-flex;
-    align-items: center;
-    font-size: 1.6rem;
-    text-decoration: none;
-}
-
-#artistModal .socialLink:hover,
-#artistModal .artistTextLinks a:hover {
-    color: #ff9b9b;
-}
-
-#artistModal .closeModal,
-#artistModal .artistShareButton,
-#artistModal .artistShareInput {
-    border: 1px solid #777;
-    background: #252525;
-    color: #fff;
-}
-
-#artistModal .closeModal:hover,
-#artistModal .artistShareButton:hover {
-    background: #373737;
-}
-
-#artistModal .artistShareStatus {
-    color: #e1e1e1;
-}
-
-#artistModal :focus-visible {
-    outline-color: #ff9b9b;
-}
-
-@media (max-width: 700px) {
-    .artistPublicProfile {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .artistPublicPortrait {
-        width: min(100%, 15rem);
-    }
-}
-.artistGrid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(.75rem, 2vw, 1.5rem);
-    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
-}
-
-.artistGrid .artistCard {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid #353535;
-    border-radius: 8px;
-    background: #171717;
-    color: #f5f5f5;
-    text-decoration: none;
-}
-
-.artistGrid .artistCard:hover {
-    border-color: #b06470;
-}
-
-.artistGrid .artistImage {
-    display: block;
-    aspect-ratio: 1;
-    overflow: hidden;
-    background: #252525;
-}
-
-.artistGrid .artistImage img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.artistGrid .artistInfo {
-    display: grid;
-    min-width: 0;
-    gap: .4rem;
-    padding: clamp(.75rem, 2vw, 1rem);
-    overflow-wrap: break-word;
-}
-
-.artistCardTitle {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: .35rem;
-}
-
-.artistCardTitle h2 {
-    min-width: 0;
-    margin: 0;
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-}
-
-.artistCardTitle span {
-    color: #ff9b9b;
-}
-
-.artistGrid .artistInfo p {
-    margin: 0;
-    color: #cdcdcd;
-    font-size: .875rem;
+.artistTextLinks,
+.artistPublicLinks {
+    gap: 0 1.25rem;
+    font-size: .9rem;
     line-height: 1.5;
 }
 
-.artistGrid .artistGenre {
-    padding: .2rem .5rem;
-    border: 1px solid #4b4b4b;
-    border-radius: 5px;
-    background: #232323;
-    font-size: .75rem;
+.artistShare { row-gap: .6rem; }
+.artistShareStatus { font-size: .85rem; }
+.artistShareStatus:not(:empty) { margin-left: .6rem; }
+
+.artistShareButton,
+.artistShareInput {
+    min-height: 44px;
+    padding: .5rem 1rem;
+    border: 1px solid #747478;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--paper);
+    font: .8125rem/1.5 var(--bold);
 }
 
-
-@media (max-width: 1199px) {
-    .artistGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.artistShareInput:not([hidden]) {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
 }
 
-@media (max-width: 899px) {
-    .artistGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.artistBio,
+.artistMusic,
+.artistGallery {
+    margin-top: var(--inset);
+    padding-top: var(--inset);
+    border-top: 1px solid var(--rule);
 }
 
-@media (max-width: 559px) {
-    .artistGrid { grid-template-columns: minmax(0, 1fr); }
+.artistDetails h3 {
+    margin-bottom: 1rem;
+    font: 400 clamp(1.45rem, 4vw, 1.85rem)/1.2 var(--display);
+    text-transform: uppercase;
+}
 
-    .artistGrid .artistCard {
+.artistBio p,
+.artistPublicContent p {
+    color: #dfdfe0;
+    line-height: 1.75;
+}
+
+.artistBio p + p,
+.artistPublicContent p + p,
+.artistPublicLinks { margin-top: .9rem; }
+
+.artistRelease {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.artistRelease img {
+    width: min(7rem, 100%);
+    height: auto;
+}
+
+.artistRelease > div { flex: 1 1 14rem; }
+.artistRelease h4 { font: 1.125rem/1.4 var(--bold); }
+
+.artistMusic iframe {
+    display: block;
+    width: 100%;
+    height: 152px;
+    margin-top: 1rem;
+    border: 0;
+}
+
+.galleryGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: .75rem;
+    align-items: start;
+}
+
+.galleryItem {
+    aspect-ratio: var(--gallery-photo-ratio, 1);
+    max-width: 24rem;
+    overflow: hidden;
+}
+
+.galleryItem img { object-position: var(--gallery-photo-position, center); }
+
+@media (min-width: 700px) {
+    .artistModal .modalContent { margin-block: 2.5rem; }
+
+    .artistProfile,
+    .artistPublicProfile:not([hidden]) {
+        grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
+        text-align: start;
+    }
+
+    .artistPortrait,
+    .artistPublicPortrait { width: 100%; }
+
+    .artistTitle { padding-right: 3.5rem; }
+
+    .artistTitle,
+    .artistTitle .artistGenres,
+    .artistShare { justify-content: start; }
+
+    .social_artist { margin-left: -.6rem; }
+}
+
+/* Les intertitres suivent l’axe du portrait et la biographie celui du nom. */
+@media (min-width: 860px) {
+    .artistBio,
+    .artistMusic {
         display: grid;
-        grid-template-columns: clamp(92px, 28vw, 132px) minmax(0, 1fr);
-        align-items: center;
+        grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
+        align-items: start;
+        column-gap: var(--gap);
+    }
+
+    .artistBio > :not(h3),
+    .artistMusic > :not(h3) { grid-column: 2; }
+
+    .artistBio h3,
+    .artistMusic h3 { margin: 0; }
+
+    .artistBio .artistTextLinks { margin-block: -.35rem; }
+}
+
+.artistModal .closeModal:hover,
+.artistShareButton:hover {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.artistCard:is(:hover, :focus-visible) .artistCardTitle,
+.artistPublicLinks a:hover,
+.artistTextLinks a:hover,
+.social_artist .socialLink:hover {
+    color: var(--accent-text);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .artistImage img,
+    .artistCardTitle svg { transition: transform .3s ease; }
+    .artistCard:hover .artistCardTitle svg { transform: translate(2px, -2px); }
+    .artistCard:hover .artistImage img {
+        transform: scale(calc(var(--artist-card-scale, 1) * 1.035));
     }
 }

@@ -5,7 +5,7 @@ function renderArtiste(array $artists, ?string $profileId = null): string
 {
     $profile = $profileId === null ? null : $artists[$profileId];
     $escape = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-    $artistCardSizes = '(min-width: 1264px) 282px, (min-width: 1200px) 23vw, (min-width: 900px) 31vw, (min-width: 560px) 46vw, clamp(92px, 28vw, 132px)';
+    $artistCardSizes = '(min-width: 1467px) 309px, (min-width: 1200px) 21vw, (min-width: 900px) 29vw, (min-width: 560px) 44vw, 35vw';
     $heroArtist = array_key_first($artists);
     ob_start();
     ?>
@@ -77,7 +77,9 @@ function renderArtiste(array $artists, ?string $profileId = null): string
                     <div class="artistInfo">
                         <div class="artistCardTitle">
                             <h2><?= $escape($artist['name']) ?></h2>
-                            <span aria-hidden="true">→</span>
+                            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 20 20 4M5 4h15v15"/>
+                            </svg>
                         </div>
                         <p><?= $escape($artist['role']) ?></p>
                         <div class="artistGenres">

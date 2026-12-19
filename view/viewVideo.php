@@ -48,8 +48,8 @@ function renderVideo()
             <div class="videoInlineHeading">
                 <h2 id="video-player-title">Lecteur vidéo</h2>
                 <div class="videoInlineActions">
-                    <button id="videoPlayerClose" type="button">Fermer le lecteur</button>
-                    <a id="videoPlayerYoutube" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube <span aria-hidden="true">↗</span></a>
+                    <button id="videoPlayerClose" type="button" class="btnSecondary">Fermer le lecteur</button>
+                    <a id="videoPlayerYoutube" class="btnSecondary" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <div id="videoPlayerMedia" class="videoInlineMedia"></div>

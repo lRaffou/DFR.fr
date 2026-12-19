@@ -32,6 +32,7 @@ function renderHeader(
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
         <link rel="icon" type="image/png" href="/img/1logo_simple_dfr_blanc.png">
+        <link rel="preload" href="/fonts/Anton/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
         <?php foreach (['style.css', 'icons.css', 'site-nav.css', 'footer.css', 'contact.css', ...$stylesheets] as $stylesheet): ?>
             <link rel="stylesheet" href="/css/<?= $escape($stylesheet) ?>?v=<?= filemtime(__DIR__ . '/../css/' . $stylesheet) ?>">
         <?php endforeach; ?>
@@ -71,16 +72,14 @@ function renderHeader(
             <nav class="siteNavigation" aria-label="Navigation principale">
                 <a class="siteBrand" href="/index.php">
                     <img src="/img/1logo_simple_dfr_blanc.png" alt="" width="193" height="327">
-                    <span>Dao Family Records</span>
+                    <span>Dao Family<br>Records</span>
                 </a>
-                <a class="siteBooking mobileBooking" href="<?= $escape($booking[0]) ?>"<?= $currentPath === $booking[0] ? ' aria-current="page"' : '' ?>><?= $escape($booking[1]) ?></a>
                 <div class="siteMenu">
                     <ul>
-                        <?php foreach ($allNavigation as [$path, $label, $icon]): ?>
-                            <?php $isBooking = $path === $booking[0]; ?>
-                            <li<?= $isBooking ? ' class="desktopBooking"' : '' ?>>
-                                <a class="<?= $isBooking ? 'siteBooking' : 'siteNavLink' ?>" href="<?= $escape($path) ?>"<?= $currentPath === $path ? ' aria-current="page"' : '' ?>>
-                                    <?php if (!$isBooking): ?><i class="fas <?= $escape($icon) ?>" aria-hidden="true"></i><?php endif; ?>
+                        <?php foreach ($navigation as [$path, $label, $icon]): ?>
+                            <li>
+                                <a class="siteNavLink" href="<?= $escape($path) ?>"<?= $currentPath === $path ? ' aria-current="page"' : '' ?>>
+                                    <i class="fas <?= $escape($icon) ?>" aria-hidden="true"></i>
                                     <span><?= $escape($label) ?></span>
                                 </a>
                             </li>
@@ -95,6 +94,9 @@ function renderHeader(
                         </a>
                     <?php endforeach; ?>
                 </div>
+                <a class="siteBooking" href="<?= $escape($booking[0]) ?>"<?= $currentPath === $booking[0] ? ' aria-current="page"' : '' ?>>
+                    <?= $escape($booking[1]) ?> <span aria-hidden="true">↗</span>
+                </a>
             </nav>
         </header>
         <?php

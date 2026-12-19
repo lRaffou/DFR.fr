@@ -1,783 +1,340 @@
-/* Fichier style.css optimisé et nettoyé pour Dao Family Records */
-
-:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 4px;
-}
-
-.videoDetails a {
-    color: #fff;
-    text-underline-offset: 0.25em;
-}
-
-button.closeModal,
-button.playButton {
-    border: 0;
-    font: inherit;
-}
-
-button.closeModal {
-    position: static;
-    font-size: 2rem;
-    cursor: pointer;
-    z-index: 1001;
-}
-
-body.modalOpen {
-    overflow: hidden;
-}
-
-/* Reset de base et configuration globale */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background-color: #000;
-    color: #fff;
-    font-family: "Montserrat-Regular", sans-serif;
+/* Fondations communes aux pages et aux lecteurs DFR. */
+@font-face {
+    font-family: Anton;
+    src: url(/fonts/Anton/anton-latin.woff2) format("woff2");
+    font-display: swap;
 }
 
 @font-face {
-    font-family: "Montserrat-Regular";
+    font-family: Montserrat-Regular;
     src: url(/fonts/Montserrat/static/Montserrat-Regular.woff2) format("woff2"),
         url(/fonts/Montserrat/static/Montserrat-Regular.ttf) format("truetype");
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Montserrat-Bold";
+    font-family: Montserrat-Bold;
     src: url(/fonts/Montserrat/static/Montserrat-Bold.woff2) format("woff2"),
         url(/fonts/Montserrat/static/Montserrat-Bold.ttf) format("truetype");
     font-display: swap;
 }
 
-/* Titres généraux */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: "Montserrat-Bold", sans-serif;
-    margin-bottom: 1rem;
-    line-height: 1.2;
-    position: relative;
+:root {
+    --ink: #09090a;
+    --panel: #141416;
+    --rule: #333336;
+    --paper: #f7f6f2;
+    --muted: #b7b7ba;
+    --accent: #ff343c;
+    --accent-text: #ff7176;
+    --action: #d92330;
+    --bold: Montserrat-Bold, Arial, sans-serif;
+    --display: Anton, Impact, "Arial Narrow", sans-serif;
+    --gap: clamp(1rem, 2vw, 1.75rem);
+    --section: clamp(3rem, 6vw, 5.5rem);
+    --shell: min(90%, 1320px);
+    color-scheme: dark;
 }
 
-h1,
-h2 {
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+body {
+    background: var(--ink);
+    color: var(--paper);
+    font: 1rem/1.5 Montserrat-Regular, Arial, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+a { color: inherit; text-underline-offset: .25em; }
+button, select { cursor: pointer; }
+h1, h2, h3, h4 { font: 400 1.25rem/1.2 var(--bold); }
+h1, .homeSectionHeading h2, .editorialSectionHeading h2 {
+    font: 400 clamp(2rem, 3.2vw, 3rem)/1.13 var(--display);
     text-transform: uppercase;
 }
 
-h1 {
-    font-size: 3.5rem;
-    letter-spacing: 2px;
-    background: linear-gradient(45deg, #ffffff, #fae4e4);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 6px rgba(255, 255, 255, 0.12);
-}
+:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+::selection { color: white; background: var(--action); }
+[hidden] { display: none; }
 
-h2 {
-    font-size: 2.5rem;
-    letter-spacing: 1.5px;
-}
-
-h2::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 60px;
-    height: 3px;
-    background: linear-gradient(90deg, #ff0000, transparent);
-}
-
-h3 {
-    font-size: 1.8rem;
-}
-
-h4 {
-    font-size: 1.4rem;
-}
-
-h5 {
-    font-size: 1.2rem;
-    color: #ccc;
-}
-
-h6 {
-    font-size: 1rem;
-    color: #aaa;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* Responsive titres */
-@media screen and (max-width: 768px) {
-    h1 {
-        font-size: 2.8rem;
-    }
-    h2 {
-        font-size: 2rem;
-    }
-    h3 {
-        font-size: 1.5rem;
-    }
-    h4 {
-        font-size: 1.2rem;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    h1 {
-        font-size: 2.2rem;
-    }
-    h2 {
-        font-size: 1.8rem;
-    }
-    h3 {
-        font-size: 1.3rem;
-    }
-    h4 {
-        font-size: 1.1rem;
-    }
-}
-
-.editorialPage {
-    max-width: 1264px;
+.siteNavigation, .editorialPage, .homeSection, .dfrNextEvent, .footerInner {
+    width: var(--shell);
     margin-inline: auto;
-    padding: clamp(1.625rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem) 0;
 }
 
 .editorialHeader {
-    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-    padding-bottom: clamp(.875rem, 2vw, 1.5rem);
-    border-bottom: 1px solid #333;
+    position: relative;
+    isolation: isolate;
+    margin-bottom: clamp(1.75rem, 3.6vw, 3.5rem);
+    padding-block: clamp(2.5rem, 4.5vw, 4.25rem) clamp(1.6rem, 3vw, 3rem);
+    border-bottom: 1px solid var(--rule);
+}
+
+.editorialHeader::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 45%;
+    z-index: -1;
+    background:
+        repeating-radial-gradient(circle at 75% 145%, transparent 0 6px, #ff3c4838 7px, transparent 8px 11px),
+        radial-gradient(ellipse at 75% 120%, #ac122934, transparent 70%);
+    mask-image: linear-gradient(90deg, transparent, black 62%, #0009 91%, transparent);
 }
 
 .editorialHeader h1 {
-    margin-bottom: .625rem;
-    font-size: clamp(2rem, 5vw, 3.75rem);
-    line-height: 1.08;
-    letter-spacing: .02em;
+    font-size: clamp(2.75rem, 7.3vw, 6.625rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
 }
 
 .editorialHeader > p {
     max-width: 62ch;
-    color: #dedede;
-    line-height: 1.6;
+    margin-top: .8rem;
+    color: #d6d6d9;
+    line-height: 1.65;
 }
 
-.editorialSectionHeading,
-.homeSectionHeading {
+.editorialSectionHeading, .homeSectionHeading {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0 .875rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid #333;
+    gap: .25rem .75rem;
+    margin-bottom: clamp(1.125rem, 1.9vw, 1.75rem);
 }
 
 :is(.editorialSectionHeading, .homeSectionHeading) h2 {
-    margin: 0;
-    padding-block: .5rem;
-    font-size: clamp(1.3rem, 2.6vw, 2rem);
-    letter-spacing: .035em;
+    display: flex;
+    align-items: center;
+    gap: .42em;
+    overflow-wrap: anywhere;
 }
 
-:is(.editorialSectionHeading, .homeSectionHeading) h2::after {
-    width: 2rem;
-    height: 2px;
+/* Deux obliques reprennent les angles du symbole du label. */
+:is(.editorialSectionHeading, .homeSectionHeading) h2::before {
+    content: "";
+    flex: none;
+    width: .32em;
+    height: .86em;
+    margin-left: .11em;
+    transform: skew(-14deg);
+    border-inline: .12em solid var(--accent);
+}
+
+:is(.editorialSectionHeading, .homeSectionHeading) > a, .dfrEyebrow, .videoFormat, .albumLeadLabel {
+    font: .75rem/1.45 var(--bold);
+    letter-spacing: .095em;
+    text-transform: uppercase;
 }
 
 :is(.editorialSectionHeading, .homeSectionHeading) > a {
     display: inline-flex;
     align-items: center;
-    gap: .375rem;
+    gap: .625rem;
     min-height: 44px;
-    color: #f4f4f4;
-    font-size: .875rem;
-    text-underline-offset: .22em;
+    text-decoration: none;
 }
 
-:is(.editorialSectionHeading, .homeSectionHeading) > a:hover {
-    color: #ff9a9e;
+:is(.editorialSectionHeading, .homeSectionHeading) > a span {
+    font: 1.5rem/1 Arial, sans-serif;
 }
 
-/* Fiches artistes modales */
-.artistModal {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
+:is(.editorialSectionHeading, .homeSectionHeading) > a:hover, .dfrEyebrow, .videoFormat, .albumLeadLabel {
+    color: var(--accent-text);
 }
 
-.artistModal::backdrop {
-    background: rgba(0, 0, 0, 0.8);
+.btnPrimary, .btnSecondary, .dfrProjectLinks a, .videoSectionLinks a, .dfrEventJump a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    max-width: 100%;
+    gap: .625rem;
+    padding: .65rem 1rem;
+    border-radius: 2px;
+    color: white;
+    font: .85rem/1.4 var(--bold);
+    text-decoration: none;
+    text-align: center;
 }
 
-.artistModal:not([open]) { display: none; }
-
-.albumInfo h3,
-.releaseInfo h3 {
-    font-size: 1.25rem;
-    line-height: 1.3;
-    margin-bottom: 0.5rem;
-    color: #fff;
+.btnPrimary { background: var(--action); }
+.btnSecondary, .dfrProjectLinks a, .videoSectionLinks a, .dfrEventJump a {
+    border: 1px solid #ffffff63;
+    background: #08080b80;
 }
 
+:is(.btnPrimary, .btnSecondary):hover,
+:is(.dfrProjectLinks, .videoSectionLinks, .dfrEventJump) a:hover {
+    color: var(--ink);
+    background: var(--paper);
+}
+
+.dfrProjectLinks, .videoSectionLinks, .dfrEventJump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .625rem;
+}
+
+.videoSectionLinks, .dfrEventJump { margin-top: 1.25rem; }
+.dfrProjectLinks { margin-top: auto; }
+.dfrProjectLinks a span { font-size: 1rem; }
+
+#catalog, .videoGallery, #next-events-title, #past-events-title, #playlist-dfr {
+    scroll-margin-top: calc(var(--desktop-header-height, 0px) + 1.25rem);
+}
+
+.dfrProject {
+    min-width: 0;
+    background: var(--panel);
+}
+
+.dfrProject--red-night {
+    --concert: url(/img/gallerie/webp/red-marshal-4.webp) right 36%;
+    --wash: #4a050adb;
+}
+
+.dfrProject--coeur-meurtri {
+    --concert: url(/img/gallerie/webp/dj-babe-1.webp) right 45%;
+    --wash: #211239e0;
+}
+
+.dfrProjectGrid .dfrProject, .dfrEventConceptIntro {
+    background: linear-gradient(95deg, #0d0b10 1%, var(--wash) 50%, #07070b80),
+        var(--concert) / cover no-repeat;
+}
+
+.dfrProject h3 {
+    margin: 1rem 0 .75rem;
+    font: 400 clamp(2.25rem, 4vw, 3.75rem)/1.12 var(--display);
+    text-transform: uppercase;
+}
+
+.dfrProject--red-night .dfrEyebrow { color: #ffc1c4; }
+.dfrProject--coeur-meurtri .dfrEyebrow { color: #e6befc; }
+.dfrProjectDescription { color: #f2f1f3; line-height: 1.65; }
+
+/* Lecteurs et vignettes partagés entre l'accueil et les vidéos. */
 .youtubePreview {
     position: absolute;
     inset: 0;
     display: grid;
     place-items: center;
-    background-color: #111;
     text-decoration: none;
 }
 
-.youtubePreview img {
-    position: absolute;
-    inset: 0;
+.youtubePreview img, .videoThumbnail img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.youtubePreview:focus-visible {
-    outline-offset: -4px;
-}
-
-.youtubePreviewPlay {
+.youtubePreview img { position: absolute; inset: 0; }
+.youtubePreview:focus-visible, .coverLink:focus-visible { outline-offset: -4px; }
+.youtubePreviewPlay, .playButton {
     position: relative;
     display: grid;
     place-items: center;
     width: 4rem;
-    height: 3rem;
-    border-radius: .8rem;
-    background: #b51520;
-    color: #fff;
-    font-size: 1.25rem;
-}
-
-.youtubePreview:hover .youtubePreviewPlay,
-.youtubePreview:focus-visible .youtubePreviewPlay {
-    background: #dc1724;
-}
-
-.videoFormat {
-    display: inline-block;
-    color: #ff9a68;
-    font-size: 0.8rem;
-    margin-bottom: 0.75rem;
-}
-
-.videoDetails .videoExternalLink {
-    margin-top: 1rem;
-}
-
-.videoGallery h2 {
-    font-family: "Montserrat-Bold";
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
-    text-transform: uppercase;
-}
-
-.videoGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.videoCard {
-    background-color: #1a1a1a;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-}
-
-.videoCard:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
-}
-
-.videoThumbnail {
-    position: relative;
-    width: 100%;
-    height: 180px;
-    overflow: hidden;
-}
-
-.videoThumbnail img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-}
-
-.videoCard:hover .videoThumbnail img {
-    transform: scale(1.05);
-}
-
-.playButton {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 50px;
-    height: 50px;
-    background-color: rgba(255, 85, 0, 0.8);
+    height: 4rem;
+    padding-left: .15rem;
+    border: 1px solid #ffffffac;
     border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.videoCard:hover .playButton,
-.videoCard:focus-within .playButton {
-    opacity: 1;
-}
-
-@media (hover: none), (max-width: 768px) {
-    .videoCard .playButton {
-        opacity: 1;
-    }
-}
-
-.playButton i {
     color: white;
-    font-size: 1.2rem;
+    background: #09090abf;
+    font-size: 1.1rem;
 }
 
-.videoDetails {
-    padding: 1.5rem;
+.youtubePreview:hover .youtubePreviewPlay, .videoCard:hover .playButton, .playButton:focus-visible {
+    border-color: var(--action);
+    background: var(--action);
 }
 
-.videoDetails h3 {
-    font-family: "Montserrat-Bold";
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-}
-
-.videoDetails p {
-    color: #ccc;
-    font-size: 0.9rem;
-}
-
-.artistInfo h2,
-.artistTitle h2,
-.artistPublicContent h2 {
-    letter-spacing: normal;
-    text-transform: none;
-}
-
-.artistInfo h2::after,
-.artistTitle h2::after {
-    content: none;
-}
-
-.artistGenres {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-}
-
-.artistGenre {
-    padding: 0.25rem 0.75rem;
-    background-color: rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
-    font-size: 0.9rem;
-}
-
-.artistHeader {
-    margin-bottom: 2rem;
-}
-
-.artistProfile {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-}
-
-.social_artist {
-    display: flex;
-    justify-content: start;
-}
-
-.artistTitle h2 {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-}
-
-.artistTitle .artistGenres {
-    margin-top: 0.5rem;
-}
-
-.artistBio,
-.artistMusic,
-.artistGallery {
-    margin-bottom: 2rem;
-}
-
-.artistBio h3,
-.artistMusic h3,
-.artistGallery h3 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-}
-
-.artistBio p {
-    margin-bottom: 1rem;
-    line-height: 1.6;
-}
-
-.artistRelease {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-
-.artistRelease img {
-    width: 7rem;
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-}
-
-.artistRelease h4 {
-    margin: 0 0 .5rem;
-}
-
-.artistTextLinks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem 1rem;
-}
-
-.artistTextLinks a {
-    text-decoration: underline;
-    text-underline-offset: .2em;
-}
-
-.galleryGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
-    gap: 1rem;
-}
-
-.galleryItem {
-    position: relative;
-    aspect-ratio: var(--gallery-photo-ratio, 1);
-    align-self: start;
-    overflow: hidden;
-    border-radius: 8px;
-}
-
-.galleryItem img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: var(--gallery-photo-position, center);
-    transition: transform 0.3s ease;
-}
-
-.galleryItem:hover img {
-    transform: scale(1.05);
-}
-
-/* Media Queries */
-@media (max-width: 768px) {
-    .artistProfile {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .artistTitle .artistGenres,
-    .social_artist {
-        justify-content: center;
-    }
-}
-
-.btnPrimary,
-.btnSecondary {
-    padding: 1rem 2rem;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: transform 0.3s ease;
-}
-
-.btnPrimary {
-    background: #c92431;
-    color: white;
-}
-
-.btnSecondary {
-    background: transparent;
-    border: 2px solid #ff0000;
-    color: #ff0000;
-}
-
-.btnPrimary:hover,
-.btnSecondary:hover {
-    transform: translateY(-3px);
-}
-
-.btnListen {
-    align-self: flex-start;
-    min-height: 44px;
-    border: 1px solid #4b4b4b;
-    border-radius: 6px;
-    background: #212121;
-    color: #fff;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: bold;
-}
-
-.btnListen:hover {
-    background: #303030;
-}
-
-.btnListen .fa-spotify { color: #31d565; }
-
-/* Catalogue Spotify : pochettes intactes et liens accessibles sans survol. */
-.coverLink {
-    display: block;
-}
-.albumImage.coverLink img,
-.releaseImage.coverLink img {
-    display: block;
-    object-fit: contain;
-    transform: none;
-}
-.albumCard,
-.releaseCard {
+/* Catalogue et sélection de l'accueil. Les pochettes restent entières. */
+.albumCard, .releaseCard {
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
-.albumInfo,
-.releaseInfo {
-    flex: 1;
+
+.coverLink {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    background: var(--panel);
+}
+
+.coverLink img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.coverLink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #ffffff12;
+}
+
+.coverLink:hover::after { border: 2px solid var(--accent); }
+
+.albumInfo, .releaseInfo {
     display: flex;
+    flex: 1;
     flex-direction: column;
+    align-items: flex-start;
+    padding-top: 1rem;
     overflow-wrap: anywhere;
 }
-.albumInfo .btnListen,
-.releaseInfo .btnListen {
-    margin-top: auto;
-    padding: 0.8rem 1rem;
-    font-size: 0.9rem;
-}
-.releaseInfo p {
-    margin-bottom: 1.25rem;
-}
-#catalog,
-.videoGallery,
-#next-events-title,
-#past-events-title {
-    scroll-margin-top: .75rem;
+
+.albumInfo h3, .releaseInfo h3 {
+    margin-bottom: .3rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
 }
 
-.videoSectionLinks {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: .5rem;
-    margin-top: .75rem;
+.releaseInfo p, .albumInfo .artistName, .releaseDate {
+    color: var(--muted);
+    font-size: .925rem;
 }
+.releaseDate { font-size: .8125rem; }
 
-.videoSectionLinks a {
-    padding: .5rem .75rem;
-    border: 1px solid #555;
-    border-radius: 8px;
-    color: #fff;
-    text-decoration: none;
-}
-
-.videoSectionLinks a,
-.videoExternalLink a {
+.btnListen {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    gap: .5rem;
+    margin-top: auto;
+    font: .8rem/1.45 var(--bold);
+    color: var(--paper);
+    text-decoration: none;
 }
+.btnListen i { font-size: 1.2rem; }
+.btnListen:hover { color: #65e78f; }
 
-@media (min-width: 1000px) {
-    #catalog,
-    .videoGallery,
-    #next-events-title,
-    #past-events-title {
-        scroll-margin-top: calc(var(--desktop-header-height) + .75rem);
+@media (max-width: 760px) {
+    .editorialHeader::before { opacity: .6; }
+    :is(.editorialSectionHeading, .homeSectionHeading) > a {
+        font-size: .6875rem;
+        letter-spacing: .045em;
+        gap: .35rem;
     }
 }
 
 @media (max-width: 540px) {
-    .albumCard,
-    .releaseCard,
-    .videoCard {
+    .albumCard, .releaseCard {
         display: grid;
-        grid-template-columns: clamp(76px, 24vw, 106px) minmax(0, 1fr);
-        align-items: start;
-        gap: .75rem;
-        padding: .75rem;
+        grid-template-columns: min(34%, 8rem) minmax(0, 1fr);
+        align-items: center;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--rule);
     }
-
-    .albumImage,
-    .releaseImage,
-    .videoThumbnail {
-        border-radius: 5px;
-    }
-
-    .albumInfo,
-    .releaseInfo,
-    .videoDetails {
-        padding: 0;
-        overflow-wrap: anywhere;
-    }
-
-    .albumInfo h3,
-    .releaseInfo h3,
-    .videoDetails h3 {
-        margin-bottom: .25rem;
-        font-size: 1rem;
-    }
-
-    .albumInfo p,
-    .releaseInfo p {
-        margin-bottom: .25rem;
-        font-size: .875rem;
-    }
-
-    .albumInfo .btnListen,
-    .releaseInfo .btnListen {
-        margin-top: .25rem;
-        padding: .375rem .75rem;
-    }
-
-    .videoThumbnail {
-        height: auto;
-        aspect-ratio: 4 / 3;
-    }
-
-    .videoThumbnail img {
-        display: block;
-    }
-
-    .videoDetails .videoFormat,
-    .videoDetails .videoExternalLink {
-        margin: 0;
-    }
-}
-
-.artistGrid .artistCard:focus-visible {
-    outline: 3px solid #ff9d9d;
-    outline-offset: 4px;
-}
-
-.artistShare {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .4rem .7rem;
-    margin-top: .75rem;
-}
-
-.artistShareButton {
-    padding: .45rem .75rem;
-    border-radius: 6px;
-    font: inherit;
-    font-size: .9rem;
-    cursor: pointer;
-}
-
-.artistShareStatus { font-size: .85rem; }
-.artistShareInput:not([hidden]) { width: 100%; min-width: 0; padding: .35rem; font-size: 1rem; }
-
-@media (max-width: 768px) {
-    .artistShare { justify-content: center; }
-}
-
-#artistModal {
-    overflow: hidden auto;
-    overscroll-behavior-y: contain;
-    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
-}
-
-#artistModal .modalContent {
-    position: relative;
-    width: 80%;
-    max-width: 1000px;
-    margin: 2rem auto;
-    padding: 2rem;
-    overflow: visible;
-}
-
-.artistModalBar {
-    position: sticky;
-    top: calc(.5rem + env(safe-area-inset-top, 0px));
-    z-index: 2;
-    display: flex;
-    justify-content: flex-end;
-    align-items: flex-start;
-    height: 0;
-    pointer-events: none;
-}
-
-#artistModal .closeModal {
-    display: grid;
-    place-items: center;
-    margin: -.4rem -.4rem 0 0;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border-radius: 50%;
-    line-height: 1;
-    pointer-events: auto;
-}
-
-#artistModal .artistShareButton { min-height: 44px; }
-#artistModal .social_artist { gap: .5rem; }
-#artistModal .social_artist .socialLink { min-width: 44px; min-height: 44px; justify-content: center; }
-#artistModal .artistMusic iframe {
-    display: block;
-    width: 100%;
-    height: 152px;
-    border: 0;
-}
-
-@media (max-width: 768px) {
-    #artistModal .modalContent {
-        width: calc(100% - 1.5rem);
-        margin: max(.75rem, env(safe-area-inset-top, 0px)) auto max(.75rem, env(safe-area-inset-bottom, 0px));
-        padding: 1rem;
-    }
-
-    #artistModal .artistProfile { gap: 1.25rem; }
-    #artistModal .artistTitle, #artistModal .artistRelease, #artistModal .artistTextLinks { overflow-wrap: anywhere; }
+    .releaseInfo, .albumInfo { padding: 0; }
+    .btnListen { font-size: .76rem; }
 }
 
 /* Les cadrages sont réglés par artiste pour chaque format. */
@@ -826,154 +383,16 @@ h6 {
     --artist-portrait-origin: 34% 5%;
 }
 
-.artistCard .artistImage img {
-    object-position: var(--artist-card-position, center);
-    transform: scale(var(--artist-card-scale, 1));
-    transform-origin: var(--artist-card-origin, center);
-}
-
-.artistCard:hover .artistImage img {
-    transform: scale(calc(var(--artist-card-scale, 1) * 1.05));
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .videoCard,
-    .videoThumbnail img,
-    .playButton,
-    .galleryItem img,
-    .btnPrimary,
-    .btnSecondary {
-        transition: none;
-    }
-
-    .videoCard:hover,
-    .videoCard:hover .videoThumbnail img,
-    .galleryItem:hover img,
-    .btnPrimary:hover,
-    .btnSecondary:hover {
-        transform: none;
-    }
-
-    .artistCard:hover .artistImage img {
-        transform: scale(var(--artist-card-scale, 1));
-    }
-}
-
-.artistPortrait {
-    width: 150px;
-    aspect-ratio: 1;
-    flex: none;
-    overflow: hidden;
-    border-radius: 50%;
-}
-
-.artistProfile .artistPortrait img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: 0;
-    object-fit: cover;
-    object-position: var(--artist-portrait-position, center);
-    transform: scale(var(--artist-portrait-scale, 1));
-    transform-origin: var(--artist-portrait-origin, center);
-}
-
-@media (max-width: 768px) {
-    .artistPortrait { width: 120px; }
-}
-
-/* Les projets DFR et les archives partagent les mêmes données éditoriales. */
-.dfrEventSection {
-    max-width: 1200px;
-    margin: 0 auto 4rem;
-}
-.dfrEyebrow {
-    color: #ff9d9d;
-    font-size: 0.8rem;
-    font-weight: bold;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.6;
-}
-.dfrProjectGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 1.25rem;
-}
-.dfrProject {
-    border: 1px solid #393939;
-    border-top: 3px solid #ddd;
-    border-radius: 12px;
-    background: #151515;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-.dfrProject--red-night { border-top-color: #ff5151; background: linear-gradient(145deg, #2b1010, #151515); }
-.dfrProject--coeur-meurtri { border-top-color: #da96f3; background: linear-gradient(145deg, #25122d, #151515); }
-.dfrProject--coeur-meurtri .dfrEyebrow { color: #dda4f0; }
-.dfrProject h3 { font-size: 1.65rem; margin: 0.75rem 0 1rem; color: #fff; text-transform: uppercase; }
-.dfrProjectDescription { color: #ccc; line-height: 1.7; margin-bottom: 1.5rem; }
-.dfrProjectLinks { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
-.dfrProjectLinks a {
-    color: #fff;
-    text-decoration: none;
-    border: 1px solid #555;
-    border-radius: 7px;
-    padding: 0.7rem 0.85rem;
-    font-size: 0.9rem;
-}
-.dfrProjectLinks a:hover { background: #333; }
-.dfrEventGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-.dfrEventJump { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-.dfrEventJump a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .75rem; border: 1px solid #555; border-radius: 8px; color: #fff; text-decoration: none; }
-.dfrShotgunGrid { margin-top: 1rem; }
-.dfrShotgunAgenda { background: #171717; border: 1px solid #333; border-radius: 12px; overflow: hidden; min-width: 0; }
-.dfrShotgunAgenda iframe { display: block; width: 100%; height: 26rem; border: 0; color-scheme: dark; }
-.dfrEventCard { background: #171717; border: 1px solid #333; border-radius: 12px; overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
-.dfrEventPoster { display: block; background: #0c0c0c; }
-.dfrEventPoster img { display: block; width: 100%; height: 300px; object-fit: contain; }
-.dfrEventContent { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
-.dfrEventContent h3 { color: #fff; font-size: 1.4rem; margin: 0.5rem 0 1rem; }
-.dfrEventContent > p { color: #ccc; line-height: 1.65; margin-bottom: 0.8rem; }
-.dfrEventContent > .dfrEyebrow { color: #ff9d9d; font-size: 0.75rem; margin: 0; }
-.dfrEventContent > .dfrEventDate { color: #fff; font-weight: bold; margin-bottom: 0.25rem; }
-.dfrEventVenue { font-size: 0.95rem; }
-.dfrEventLineup { font-size: 0.9rem; }
-.dfrEventLinks { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding-top: 1rem; margin-top: auto; }
-.dfrEventLinks a { display: inline-flex; gap: .25rem; align-items: center; min-height: 44px; color: #fff; text-decoration: underline; text-underline-offset: 0.3em; line-height: 1.6; }
-@media (max-width: 700px) {
-    .dfrEventGrid { grid-template-columns: 1fr; }
-    .dfrShotgunAgenda iframe { height: 22rem; height: clamp(14rem, 58svh, 24rem); }
-    .dfrProject { padding: 1.5rem; }
-    .dfrEventPoster img { height: 280px; }
-}
-
 .mainNotFound {
-    padding: clamp(3rem, 9vh, 6rem) 1rem;
+    width: var(--shell);
+    margin: var(--section) auto;
     text-align: center;
 }
+.mainNotFound h1 { font-size: clamp(3rem, 7vw, 6rem); }
+.mainNotFound p { color: var(--muted); margin: 1rem 0 2rem; }
 
-.mainNotFound h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-}
-
-.mainNotFound a {
-    display: inline-block;
-    margin-top: 1.5rem;
-}
-
-@media (min-width: 1200px) {
-    .dfrEventSection[aria-labelledby="past-events-title"] .dfrEventGrid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (prefers-reduced-motion: no-preference) {
+    a, button, .youtubePreviewPlay {
+        transition: color .18s, background-color .18s, border-color .18s;
     }
-
-    .dfrEventSection[aria-labelledby="past-events-title"] .dfrEventPoster img {
-        height: 250px;
-    }
-}
-
-.coverLink:focus-visible {
-    outline-offset: -4px;
 }

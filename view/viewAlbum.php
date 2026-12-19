@@ -60,7 +60,7 @@ function renderAlbum(?array $selection = null)
                     <span>Collaborations uniquement</span>
                 </label>
                 <div class="catalogueFilterActions">
-                    <button type="submit">Filtrer</button>
+                    <button type="submit" class="btnPrimary">Filtrer</button>
                     <?php if ($filters): ?>
                         <a href="/controller/album.php#catalog">Réinitialiser</a>
                     <?php endif; ?>

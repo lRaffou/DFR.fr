@@ -12,7 +12,7 @@ function renderYouTubePreview(array $video, bool $eager = true): string
         target="_blank" rel="noopener noreferrer" aria-label="Lire <?= $title ?>">
         <img src="https://img.youtube.com/vi/<?= $id ?>/hqdefault.jpg" alt=""
             width="480" height="360" <?= $eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?>>
-        <span class="youtubePreviewPlay" aria-hidden="true">▶</span>
+        <span class="youtubePreviewPlay" aria-hidden="true"><i class="fas fa-play"></i></span>
     </a>
     <?php
     return ob_get_clean();

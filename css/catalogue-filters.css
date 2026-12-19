@@ -1,223 +1,124 @@
-.catalogueFilters {
+.catalogueFilters, .catalogueFilterCollaboration, .catalogueFilterActions, .catalogueTitle, .catalogPagination {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
-    gap: .75rem 1rem;
-    padding: clamp(.9rem, 2.2vw, 1.4rem);
-    border: 1px solid #353535;
-    border-radius: 8px;
-    background: #171717;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+
+.catalogueFilters {
+    container: filters / inline-size;
+    gap: .5rem clamp(1.25rem, 3vw, 2.5rem);
+    padding-bottom: var(--gap);
+    border-bottom: 1px solid var(--rule);
+    font-size: .9rem;
 }
 
 .catalogueFilterArtist {
-    display: grid;
-    flex: 1 1 13rem;
-    gap: .45rem;
-    min-width: min(100%, 13rem);
-    max-width: 20rem;
-    font-size: .9rem;
-    font-weight: 700;
+    display: flex;
+    flex: 1 1 16rem;
+    min-width: 0;
+    max-width: 26rem;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--bold);
 }
 
 .catalogueFilterArtist select {
+    min-width: 0;
     width: 100%;
-    min-height: 44px;
+    text-overflow: ellipsis;
+    min-height: 46px;
     padding: .5rem .75rem;
-    border: 1px solid #656565;
-    border-radius: 6px;
-    background: #222;
-    color: #fff;
-    color-scheme: dark;
-    font: inherit;
-    font-size: 1rem;
+    border: 1px solid #777;
+    border-radius: 2px;
+    background: var(--panel);
+    color: white;
+    font: 1rem/1.3 Montserrat-Regular, sans-serif;
 }
 
 .catalogueFilterCollaboration {
-    display: inline-flex;
-    align-items: center;
-    gap: .6rem;
+    flex-wrap: nowrap;
     min-height: 44px;
+    gap: .65rem;
     cursor: pointer;
 }
 
 .catalogueFilterCollaboration input {
     flex: none;
-    width: 1.15rem;
-    height: 1.15rem;
-    accent-color: #e23841;
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--action);
     cursor: pointer;
-}
-
-.catalogueFilterActions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .35rem .75rem;
-}
-
-.catalogueFilterActions button,
-.catalogueFilterActions a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: .55rem .85rem;
-    color: #fff;
-    font: inherit;
-    font-weight: 700;
 }
 
 .catalogueFilterActions button {
-    border: 1px solid #e23a45;
-    border-radius: 6px;
-    background: #b11927;
-    cursor: pointer;
+    min-height: 46px;
+    padding-inline: 1.625rem;
+    border: 0;
 }
 
-.catalogueFilterActions button:hover {
-    background: #8d141f;
-}
-
-.catalogueFilterActions a {
-    text-underline-offset: .2em;
-}
-
-.catalogueFilters :focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-}
-
-.catalogueToolbar {
-    margin-top: clamp(1.25rem, 3vw, 2rem);
-}
-
-.catalogueTitle {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: .125rem .875rem;
-}
-
-.catalogueResults,
-.catalogueEmpty {
-    color: #d4d4d4;
-}
-
-.catalogueResults {
-    font-size: .875rem;
-}
-
-.catalogPagination {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: .25rem .75rem;
-    margin: 1.5rem 0 0;
-    font-size: .875rem;
-}
-
-.catalogueToolbar .catalogPagination {
-    margin: 0;
-    justify-content: flex-start;
-}
-
-.catalogPagination a {
+.catalogueFilterActions a, .catalogPagination a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: #fff;
-    text-underline-offset: .2em;
+    color: var(--paper);
+    text-underline-offset: .25em;
 }
+.catalogueFilterActions a:hover, .catalogPagination a:hover { color: var(--accent-text); }
 
-.catalogPagination a:hover {
-    color: #ff9a9e;
-}
+.catalogueToolbar { margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+.catalogueResults, .catalogueEmpty, .catalogPagination { color: var(--muted); }
+.catalogueResults, .catalogPagination { font-size: .875rem; }
+.albumGrid + .catalogPagination { justify-content: center; margin-top: var(--section); }
 
 .albumGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
-    gap: clamp(.75rem, 2vw, 1.5rem);
-}
-
-.albumCard {
-    overflow: hidden;
-    border: 1px solid #333;
-    border-radius: 8px;
-    background: #171717;
-}
-
-.albumImage {
-    aspect-ratio: 1;
-    overflow: hidden;
-}
-
-.albumImage img {
-    width: 100%;
-    height: 100%;
-}
-
-.albumInfo {
-    padding: 1rem;
-}
-
-.albumInfo .artistName,
-.albumInfo .releaseDate {
-    color: #cdcdcd;
-    margin-bottom: .45rem;
-}
-
-.albumInfo .releaseDate {
-    margin-bottom: .875rem;
-    font-size: .85rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 2.25rem var(--gap);
 }
 
 .albumCard--lead {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: minmax(0, clamp(7rem, 25vw, 15rem)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, clamp(7rem, 25vw, 16rem)) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(.875rem, 4vw, 2.75rem);
-    padding: clamp(.75rem, 2vw, 1.375rem);
-    border-color: #523139;
-    background: linear-gradient(110deg, #27141c, #171717 72%);
+    gap: clamp(1rem, 4vw, 3.5rem);
+    padding: var(--gap);
+    background: linear-gradient(110deg, #41090f, var(--panel) 74%);
 }
 
-.albumCard--lead .albumImage { border-radius: 6px; }
 .albumCard--lead .albumInfo { padding: 0; }
-
 .albumCard--lead h3 {
-    font-size: clamp(1.25rem, 3.6vw, 2.75rem);
-    line-height: 1.12;
-}
-
-.albumLeadLabel {
-    margin-bottom: .4rem;
-    color: #ff9fa6;
-    font-size: .75rem;
-    font-weight: bold;
-    letter-spacing: .07em;
+    margin: .5rem 0 .75rem;
+    font: 400 clamp(1.75rem, 4.25vw, 4rem)/1.15 var(--display);
     text-transform: uppercase;
 }
 
+.albumCard--lead .btnListen { margin-top: .75rem; }
+.albumCard--lead .artistName { color: var(--paper); font-size: 1.125rem; }
+
 @media (max-width: 640px) {
+    .catalogueFilterArtist { flex-basis: 100%; max-width: none; }
+    .catalogueFilterActions button { padding-inline: 1rem; }
+}
+
+@container filters (width < 17rem) {
     .catalogueFilterArtist {
-        flex-basis: 100%;
-        max-width: none;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: .35rem;
     }
 }
 
 @media (max-width: 540px) {
-    .albumGrid { grid-template-columns: minmax(0, 1fr); }
-    .albumInfo { padding: 0; }
-
+    .albumGrid { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
     .albumCard--lead {
-        grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+        grid-template-columns: 31% minmax(0, 1fr);
         gap: .75rem;
+        padding: .875rem;
+        border: 0;
     }
-
-    .albumInfo .artistName,
-    .albumInfo .releaseDate {
-        margin-bottom: .25rem;
-    }
+    .albumCard--lead h3 { margin: .375rem 0; }
+    .albumCard--lead .artistName { font-size: .925rem; }
+    .albumCard--lead .btnListen { margin-top: 0; }
 }

@@ -1,72 +1,58 @@
-.bookingOverview {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: clamp(.75rem, 2vw, 1.5rem);
-    margin-bottom: clamp(1.5rem, 4vw, 3rem);
-}
-
-.bookingContact,
-.bookingNote,
-.bookingCard {
-    min-width: 0;
-    padding: clamp(1rem, 2.25vw, 1.5rem);
-    border: 1px solid #353535;
-    border-radius: 8px;
-    background: #171717;
-}
-
-.bookingContact {
-    border-color: #5f343a;
-    background: linear-gradient(110deg, #2b171e, #171717 85%);
-}
-
-.bookingContact h2,
-.bookingNote h2 {
-    margin-bottom: .75rem;
-    font-size: clamp(1.15rem, 2vw, 1.35rem);
-    letter-spacing: normal;
-    text-transform: none;
-}
-
-.bookingContact h2::after,
-.bookingNote h2::after {
-    content: none;
-}
-
-.bookingNote p {
-    color: #dedede;
-    font-size: .9rem;
-    line-height: 1.6;
-}
-
-.bookingNote p + p {
-    margin-top: .45rem;
-}
-
-.bookingGrid {
+.bookingOverview, .bookingGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(.75rem, 2vw, 1.5rem);
+    gap: var(--gap);
 }
 
+.bookingOverview {
+    container: booking / inline-size;
+    margin-bottom: var(--section);
+    background: var(--panel);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0;
+}
+
+.bookingContact, .bookingNote { padding: clamp(1.5rem, 3.25vw, 3rem); }
+
+.bookingContact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    background: linear-gradient(90deg, #13080b 5%, #400718b3, #0b0b0b5c),
+        url(/img/gallerie/webp/red-marshal-2.webp) 72% 45% / cover;
+}
+
+.bookingOverview h2 {
+    margin-bottom: 1rem;
+    font: 400 clamp(1.75rem, 2.8vw, 2.625rem)/1.15 var(--display);
+    text-transform: uppercase;
+}
+
+.bookingNote p, .bookingBio { color: #d3d3d6; font-size: .925rem; line-height: 1.65; }
+.bookingNote p + p { margin-top: .55rem; }
+.bookingNote strong { font-family: var(--bold); color: var(--paper); }
+.bookingGrid { column-gap: clamp(2rem, 5vw, 4.5rem); }
+
 .bookingCard {
-    display: grid;
-    grid-template-rows: 1fr auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block: .625rem var(--gap);
+    border-bottom: 1px solid var(--rule);
 }
 
 .bookingCardTop {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: 23% minmax(0, 1fr);
+    gap: clamp(.85rem, 1.8vw, 1.5rem);
     align-items: start;
-    gap: clamp(.75rem, 2vw, 1rem);
 }
 
 .bookingPortrait {
-    width: clamp(4rem, 18vw, 6.25rem);
     aspect-ratio: 1;
     overflow: hidden;
-    border-radius: 6px;
-    background: #252123;
+    background: var(--panel);
 }
 
 .bookingPortrait img {
@@ -80,66 +66,43 @@
 }
 
 .bookingCard h3 {
-    margin: 0 0 .3rem;
-    font-size: clamp(1.08rem, 2.5vw, 1.35rem);
-    line-height: 1.2;
-}
-
-.bookingBio {
-    color: #ddd;
-    line-height: 1.55;
-    font-size: .875rem;
+    margin: 0 0 .45rem;
+    font: 400 clamp(1.65rem, 2.3vw, 2.1rem)/1.2 var(--display);
+    text-transform: uppercase;
 }
 
 .bookingLinks {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem 1rem;
     align-items: center;
-    margin-top: .875rem;
-    padding-top: .75rem;
-    border-top: 1px solid #383838;
+    gap: .25rem clamp(.75rem, 2vw, 1.75rem);
+    margin-top: auto;
 }
 
-.bookingAction,
+.bookingLinks .bookingAction { padding-inline: .875rem; }
 .bookingTextLink {
     display: inline-flex;
     align-items: center;
+    gap: .425rem;
     min-height: 44px;
-    gap: .4rem;
-    color: #fff;
-    font-size: .875rem;
-    text-underline-offset: .25em;
-}
-
-.bookingAction {
-    justify-content: center;
-    padding: .55rem .8rem;
-    background: #c92431;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    font-weight: bold;
+    color: var(--paper);
+    font-size: .85rem;
     text-decoration: none;
 }
 
-.bookingAction:hover {
-    background: #ab2130;
-}
+.bookingTextLink:hover { color: var(--accent-text); }
 
-.bookingLinks .bookingAction {
-    border-color: #6b3c42;
-    background: #26181c;
-}
-
-.bookingLinks .bookingAction:hover {
-    background: #3d242d;
-}
-
-.bookingTextLink:hover {
-    color: #ff9a9e;
-}
-
-@media (max-width: 740px) {
-    .bookingOverview,
+@media (max-width: 930px) {
     .bookingGrid { grid-template-columns: minmax(0, 1fr); }
+    .bookingCardTop { grid-template-columns: min(28%, 8rem) minmax(0, 1fr); }
+}
+
+@container booking (width < 41.7rem) {
+    .bookingContact, .bookingNote { grid-column: 1 / -1; }
+}
+
+@media (max-width: 540px) {
+    .bookingBio { font-size: .85rem; }
+    .bookingLinks .bookingAction { padding-inline: .6rem; font-size: .775rem; gap: .35rem; }
+    .bookingTextLink { font-size: .78rem; gap: .25rem; }
 }

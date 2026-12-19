@@ -1,34 +1,27 @@
 .mainInformation .editorialHeader h1 {
-    font-size: clamp(1.65rem, 5vw, 3.8rem);
-    overflow-wrap: anywhere;
+    font-size: clamp(2.125rem, 5vw, 5rem);
+    text-wrap: balance;
 }
 
-.informationSections {
-    max-width: 76ch;
-}
-
+.informationSections { max-width: 76ch; }
 .informationSections section + section {
     margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #353535;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
 }
 
 .informationSections h2 {
-    margin-bottom: .8rem;
-    font-size: clamp(1.2rem, 3vw, 1.5rem);
-    text-transform: none;
-    letter-spacing: normal;
+    font: 400 clamp(1.625rem, 2.4vw, 2.25rem)/1.2 var(--display);
+    text-transform: uppercase;
 }
 
-.informationSections h2::after { content: none; }
-
-.informationSections p,
-.informationSections ul {
-    margin-top: .75rem;
-    line-height: 1.75;
-    color: #dedede;
+.informationSections p, .informationSections ul {
+    margin-top: .875rem;
+    line-height: 1.8;
+    color: #ddd;
+    overflow-wrap: anywhere;
 }
 
 .informationSections ul { padding-left: 1.25rem; }
-.informationSections a { color: #ffb4bc; text-underline-offset: .2em; }
-.informationSections a:hover { color: #fff; }
+.informationSections a { color: #ffafb2; }
+.informationSections a:hover { color: white; }

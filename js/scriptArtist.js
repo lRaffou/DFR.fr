@@ -19,6 +19,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const cardsBySlug = new Map(Array.from(artistLinks, (card) => [slugForCard(card), card]));
     let activeCard = null;
 
+    // L'accueil avance uniquement sur demande. Garder la bonne photo sous la fiche,
+    // y compris lors d'un accès direct ou d'un retour dans l'historique.
+    const controls = document.querySelector(".homeControls");
+    const portraits = Array.from(document.querySelectorAll(".homeArtistFeature"));
+    function selectPortrait(current) {
+        portraits.forEach(portrait => { portrait.hidden = portrait !== current; });
+    }
+
+    if (controls && portraits.length > 1) {
+        controls.hidden = false;
+        controls.querySelectorAll("button[data-step]").forEach(button => {
+            button.addEventListener("click", () => {
+                const index = portraits.findIndex(portrait => !portrait.hidden);
+                selectPortrait(portraits[(index + Number(button.dataset.step) + portraits.length) % portraits.length]);
+            });
+        });
+    }
+
     function hideArtistModal() {
         if (!activeCard) return;
         const previousCard = activeCard;
@@ -44,6 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function showArtistModal(card) {
         const artistId = card.dataset.artist;
+        if (portraits.includes(card)) selectPortrait(card);
         activeCard = card;
         artistDetailsContainer.innerHTML = createArtistDetails(artistId, slugForCard(card));
         if (publicProfile) publicProfile.hidden = true;

@@ -96,7 +96,6 @@ function renderEvenement()
                                 <div>
                                     <p class="dfrEyebrow"><?= $escape($project['eyebrow']) ?></p>
                                     <h3 id="<?= $escape($id) ?>-title"><?= $escape($project['name']) ?></h3>
-                                    <p class="dfrProjectDescription"><?= $escape($project['description']) ?></p>
                                 </div>
                                 <?php if ($archive !== null): ?>
                                     <a class="dfrEventConceptPoster" href="<?= $escape($archive['image']) ?>" target="_blank" rel="noopener noreferrer" aria-label="Voir l’affiche d’archive de <?= $escape($project['name'] . ' — ' . $archive['title']) ?>">
@@ -104,6 +103,7 @@ function renderEvenement()
                                         <span>Affiche d’archive</span>
                                     </a>
                                 <?php endif; ?>
+                                <p class="dfrProjectDescription"><?= $escape($project['description']) ?></p>
                             </div>
                             <?php renderProjectLinks($links, $project['name']); ?>
                         </div>

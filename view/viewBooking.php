@@ -21,7 +21,7 @@ function renderBooking(): string
         <div class="bookingOverview">
             <section class="bookingContact" aria-labelledby="booking-contact">
                 <h2 id="booking-contact">Contact du label</h2>
-                <a class="bookingAction" href="<?= $escape($labelMail) ?>">
+                <a class="bookingAction btnPrimary" href="<?= $escape($labelMail) ?>">
                     <i class="fas fa-envelope" aria-hidden="true"></i> Contacter le label
                 </a>
             </section>
@@ -64,7 +64,7 @@ function renderBooking(): string
                             </div>
                         </div>
                         <div class="bookingLinks">
-                            <a class="bookingAction" href="<?= $escape($bookingMail) ?>" aria-label="<?= $escape('Booking — ' . $name) ?>"><i class="fas fa-envelope" aria-hidden="true"></i> Booking</a>
+                            <a class="bookingAction btnSecondary" href="<?= $escape($bookingMail) ?>" aria-label="<?= $escape('Booking — ' . $name) ?>"><i class="fas fa-envelope" aria-hidden="true"></i> Booking</a>
                             <?php if ($pressImage !== null): ?>
                                 <a class="bookingTextLink" href="<?= $escape($pressImage) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= $escape('Voir le visuel — ' . $name) ?>">Voir le visuel <span aria-hidden="true">↗</span></a>
                             <?php endif; ?>
