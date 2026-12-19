@@ -1,0 +1,40 @@
+{
+  "mode": "live",
+  "date": "2026-12-19T16:32:15.042Z",
+  "base": "https://daofamilyrecords.fr",
+  "routes": {
+    "/": 200,
+    "/controller/evenement.php": 200,
+    "/controller/artiste.php": 200,
+    "/controller/video.php": 200,
+    "/controller/album.php": 200,
+    "/controller/booking.php": 200,
+    "/controller/informations.php": 200,
+    "/controller/artiste.php?artiste=red-marshal": 200,
+    "/controller/artiste.php?artiste=dj-babe": 200,
+    "/controller/artiste.php?artiste=fernando-gomez": 200,
+    "/controller/artiste.php?artiste=dao-brothers": 200,
+    "/controller/artiste.php?artiste=zoe-kunter": 200,
+    "/controller/artiste.php?artiste=clarity": 200,
+    "/controller/artiste.php?artiste=frenzysax": 200,
+    "/index.php": 200,
+    "/controller/404.php": 404
+  },
+  "assets": {
+    "/favicon.png": {
+      "sizes": "96x96",
+      "mime": "image/png",
+      "bytes": 1040
+    },
+    "/favicon.ico": {
+      "sizes": "16x16 32x32 48x48",
+      "mime": "image/x-icon",
+      "bytes": 15086
+    },
+    "/apple-touch-icon.png": {
+      "sizes": "180x180",
+      "mime": "image/png",
+      "bytes": 2800
+    }
+  }
+}

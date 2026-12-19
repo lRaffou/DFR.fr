@@ -118,3 +118,12 @@ La [grille Patron-Web 1.4.0](audit-2026-12-19/finition/checklist.csv) concerne l
 - Sur [le domaine DFR](audit-2026-12-19/finition/fin-prod.json), les 16 fichiers CSS, JavaScript et WOFF2 correspondent à la copie Git, après normalisation des fins de ligne pour le texte. Les [tests du lecteur](audit-2026-12-19/finition/live-cycles.json) vérifient deux ouvertures et fermetures successives de la playlist et le remplacement de la pochette dans la fiche avec une réponse Spotify simulée. Les captures montrent aussi le vrai lecteur Spotify.
 - Le lecteur peut tronquer le nom de la playlist sur téléphone et rogner le texte de la pochette. Dans WebKit sous Windows, utiliser Tab pour sortir du lecteur avant Échap, ou la commande visible pour fermer la fiche. Aucun essai sur téléphone physique ni lecture audio. Aucun message envoyé.
 - Pour rétablir la présentation de `933f497`, exécuter `git revert 6efcfe4` sur une copie propre à jour, tester et pousser sur `main`. Le correctif inverse a été vérifié avec `git apply --check --reverse` sans modifier le site.
+
+## Favicon du 19 décembre 2026
+
+Le contrôle indépendant a retrouvé le logo de navigation blanc et transparent (193 × 327 px) dans le favicon de toutes les pages. Le fichier de secours à la racine répondait en 404. La version `af904d5` garde ce logo dans la navigation et reprend le monogramme blanc sur fond noir pour les onglets et la recherche.
+
+[Comparaison simulée sur fond clair et dans une pastille ronde](audit-2026-12-19/favicon.png) · [Contrôles en production](audit-2026-12-19/favicon.json)
+
+- **WEB-140 et WEB-170** · Les 14 URL du sitemap, `/index.php` et la page 404 déclarent les mêmes icônes. Les trois fichiers répondent en HTTP 200. Le PNG 96 px et l’icône tactile 180 px sont opaques et identiques pixel par pixel aux originaux. Les trois tailles du fichier ICO (16, 32 et 48 px) ont été décodées sous Windows.
+- **WEB-146** · La propriété Search Console confirme que l’accueil est indexé. La demande du 19 décembre a rejoint la file d’exploration prioritaire. L’icône publique dans les résultats reste à vérifier après traitement par Google. [Consignes de Google Search Central sur les favicons](https://developers.google.com/search/docs/appearance/favicon-in-search?hl=fr).
