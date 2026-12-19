@@ -1,0 +1,78 @@
+{
+  "base": "https://daofamilyrecords.fr",
+  "externalPlayer": "mocked",
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "openCloseCycles": 2,
+      "focusReturned": true,
+      "artistEmbed": "https://open.spotify.com/embed/album/3Geztn2dXF5YyW5TGZpBz8",
+      "artistLinks": 4,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "openCloseCycles": 2,
+      "focusReturned": true,
+      "artistEmbed": "https://open.spotify.com/embed/album/3Geztn2dXF5YyW5TGZpBz8",
+      "artistLinks": 4,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "openCloseCycles": 2,
+      "focusReturned": true,
+      "artistEmbed": "https://open.spotify.com/embed/album/3Geztn2dXF5YyW5TGZpBz8",
+      "artistLinks": 4,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "openCloseCycles": 2,
+      "focusReturned": true,
+      "artistEmbed": "https://open.spotify.com/embed/album/3Geztn2dXF5YyW5TGZpBz8",
+      "artistLinks": 4,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "openCloseCycles": 2,
+      "focusReturned": true,
+      "artistEmbed": "https://open.spotify.com/embed/album/3Geztn2dXF5YyW5TGZpBz8",
+      "artistLinks": 4,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "openCloseCycles": 2,
+      "focusReturned": true,
+      "artistEmbed": "https://open.spotify.com/embed/album/3Geztn2dXF5YyW5TGZpBz8",
+      "artistLinks": 4,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "openCloseCycles": 2,
+      "focusReturned": true,
+      "artistEmbed": "https://open.spotify.com/embed/album/3Geztn2dXF5YyW5TGZpBz8",
+      "artistLinks": 4,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "openCloseCycles": 2,
+      "focusReturned": true,
+      "artistEmbed": "https://open.spotify.com/embed/album/3Geztn2dXF5YyW5TGZpBz8",
+      "artistLinks": 4,
+      "errors": []
+    }
+  ]
+}

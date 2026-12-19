@@ -93,3 +93,28 @@ Les pages MDN consultées le 19 décembre 2026 documentent les [colonnes de gril
 Le 19 décembre 2026, [le contrôle sur le domaine du label](audit-2026-12-19/edition/prod.json) a retrouvé les sept pages publiques, la réponse 404 attendue et les 16 fichiers CSS, JavaScript et WOFF2 attendus pour la version 8c879b9, après normalisation des fins de ligne des fichiers texte. Les deux flux publics ont répondu. Le contrôle porte sur les ressources exposées, sans accès au PHP du serveur.
 
 [Chrome sur le site en ligne](audit-2026-12-19/edition/live-chromium.json) a vérifié la largeur, le menu et l’ouverture de la fiche depuis le portrait à cinq largeurs. À 390 et 1 440 px, les trois pochettes, les deux photos des soirées et les trois vignettes vidéo ont été décodées. Les liens depuis l’accueil ont atteint le bon agenda sous le menu, et les dialogues de fiche et de contact se sont ouverts dans Booking.
+
+## Lisibilité des actions · 19 décembre 2026
+
+Pour cette seconde passe, les sept captures fournies ont servi de référence. Deux agents ont travaillé sur les fiches et les liens de Booking et des vidéos. Un troisième a contrôlé les parcours indépendamment. Le site conserve les photos, les polices et les couleurs du label. Les actions directement liées à un nom, une photo ou un titre occupent moins de place. Les liens dans les paragraphes conservent leur soulignement.
+
+| Zone | Avant | Après | Choix |
+| --- | --- | --- | --- |
+| Booking | [1440 px](audit-2026-12-19/finition/avant-booking-1440.jpg) | [1440 px](audit-2026-12-19/finition/apres-booking-1440.jpg) | Nom vers la fiche, portrait vers la photo de presse et enveloppe pour le contact. Le lien photo de Dao Brothers montre le duo. |
+| Vidéos | [1440 px](audit-2026-12-19/finition/avant-video-1440.jpg) | [1440 px](audit-2026-12-19/finition/apres-video-1440.jpg) | La vignette ouvre le lecteur et le logo ouvre YouTube. |
+| Fiche artiste | [390 px](audit-2026-12-19/finition/avant-fiche-390.jpg) | [390 px](audit-2026-12-19/finition/apres-fiche-390.jpg) | Le lecteur remplace la pochette à la demande. Les liens directs restent disponibles. La fermeture laisse la biographie lisible. |
+| Événements | [1440 px](audit-2026-12-19/finition/avant-events-1440.jpg) | [1440 px](audit-2026-12-19/finition/apres-events-1440.jpg) | Les ancres des soirées et des archives sont regroupées et espacées. |
+| Cœur Meurtri | [390 px](audit-2026-12-19/finition/avant-coeur-390.jpg) | [390 px](audit-2026-12-19/finition/apres-coeur-390.jpg) | Shotgun garde un libellé. Les logos identifient les réseaux. |
+| Accueil | [390 px](audit-2026-12-19/finition/avant-intro-390.jpg) | [390 px](audit-2026-12-19/finition/apres-intro-390.jpg) | La flèche accompagne le lien vers l’agenda. |
+| Playlist | [390 px](audit-2026-12-19/finition/avant-open-390.jpg) | [390 px](audit-2026-12-19/finition/apres-open-390.jpg) | Le vinyle disparaît à l’ouverture. Fermer le lecteur restaure la commande et son focus. |
+| Sorties | [390 px](audit-2026-12-19/finition/avant-album-390.jpg) | [390 px](audit-2026-12-19/finition/apres-album-390.jpg) | Un seul arrêt au clavier par disque. |
+
+La [grille Patron-Web 1.4.0](audit-2026-12-19/finition/checklist.csv) concerne les composants modifiés. Le vinyle utilise [le sélecteur CSS :has()](https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Selectors/:has) pour détecter l’aperçu. Sans prise en charge, le lecteur garde un fond clair sans disque. Les pictogrammes [Font Awesome Free](https://fontawesome.com/license/free) sont servis localement. Les synchronisations, les données et le compte Spotify restent inchangés.
+
+### Vérifications de la version 6efcfe4
+
+- [Chrome](audit-2026-12-19/finition/local-chromium.json) et [WebKit](audit-2026-12-19/finition/local-webkit.json) ont affiché sept pages et la 404 aux largeurs 320, 390, 768, 1 024 et 1 440 px. La recherche de débordements a aussi porté sur 13 largeurs de 320 à 1 920 px avec du texte à 100 et 200 %. Un premier test à 390 px a fait ressortir une croix de playlist mal alignée. La version publiée la maintient à droite du titre.
+- Les [parcours habituels](audit-2026-12-19/finition/parcours.json) et [à mouvement réduit](audit-2026-12-19/finition/parcours-reduits.json) ont couvert 76 scénarios chacun et 63 destinations internes. Les services tiers étaient simulés. Les contrôles PHP des événements, de Shotgun, de Spotify et de la surveillance ont réussi.
+- Sur [le domaine DFR](audit-2026-12-19/finition/fin-prod.json), les 16 fichiers CSS, JavaScript et WOFF2 correspondent à la copie Git, après normalisation des fins de ligne pour le texte. Les [tests du lecteur](audit-2026-12-19/finition/live-cycles.json) vérifient deux ouvertures et fermetures successives de la playlist et le remplacement de la pochette dans la fiche avec une réponse Spotify simulée. Les captures montrent aussi le vrai lecteur Spotify.
+- Le lecteur peut tronquer le nom de la playlist sur téléphone et rogner le texte de la pochette. Dans WebKit sous Windows, utiliser Tab pour sortir du lecteur avant Échap, ou la commande visible pour fermer la fiche. Aucun essai sur téléphone physique ni lecture audio. Aucun message envoyé.
+- Pour rétablir la présentation de `933f497`, exécuter `git revert 6efcfe4` sur une copie propre à jour, tester et pousser sur `main`. Le correctif inverse a été vérifié avec `git apply --check --reverse` sans modifier le site.
