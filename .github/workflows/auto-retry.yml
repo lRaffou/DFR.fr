@@ -1,0 +1,97 @@
+name: Relance automatique des tâches DFR
+
+on:
+  workflow_run:
+    workflows:
+      - Synchronisation des événements Shotgun
+      - Surveillance du site DFR
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: dfr-auto-retry-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  retry-failed:
+    if: >-
+      github.event.repository.visibility == 'public' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == github.event.repository.default_branch &&
+      github.event.workflow_run.run_attempt == 1 &&
+      contains(fromJSON('["failure", "timed_out"]'), github.event.workflow_run.conclusion) &&
+      contains(fromJSON('["schedule", "push", "workflow_dispatch"]'), github.event.workflow_run.event)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Attendre puis relancer une seule fois les tâches échouées
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETRY_REPOSITORY: ${{ github.repository }}
+          RETRY_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          RETRY_RUN_ID: ${{ github.event.workflow_run.id }}
+          RETRY_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+        run: |
+          node --input-type=module <<'JS'
+          // BEGIN automatic retry
+          const repository = process.env.RETRY_REPOSITORY;
+          const branch = process.env.RETRY_DEFAULT_BRANCH;
+          const runId = process.env.RETRY_RUN_ID;
+          const workflowId = process.env.RETRY_WORKFLOW_ID;
+          const paths = new Set(['.github/workflows/shotgun-events.yml', '.github/workflows/site-health.yml']);
+          const events = new Set(['schedule', 'push', 'workflow_dispatch']);
+          const failures = new Set(['failure', 'timed_out']);
+
+          async function api(method, suffix = '') {
+            const response = await fetch(`https://api.github.com/repos/${repository}/actions/runs/${runId}${suffix}`, {
+              method, redirect: 'error', signal: AbortSignal.timeout(20000),
+              headers: {
+                Accept: 'application/vnd.github+json',
+                'User-Agent': 'DFR-Actions-Retry/1.0',
+                Authorization: `Bearer ${process.env.GH_TOKEN}`,
+                'X-GitHub-Api-Version': '2026-03-10',
+              },
+            });
+            if (!response.ok || (method === 'POST' && response.status !== 201)) {
+              throw new Error(`API GitHub : HTTP ${response.status}`);
+            }
+            return method === 'GET' ? response.json() : null;
+          }
+
+          function eligible(run) {
+            return String(run.id) === runId && String(run.workflow_id) === workflowId
+              && run.repository?.full_name === repository && run.repository?.private === false
+              && run.head_repository?.full_name === repository && run.head_branch === branch
+              && paths.has(run.path) && events.has(run.event) && run.run_attempt === 1
+              && run.status === 'completed' && failures.has(run.conclusion);
+          }
+
+          async function main() {
+            if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(repository ?? '')
+                || !/^[1-9]\d*$/.test(runId ?? '') || !/^[1-9]\d*$/.test(workflowId ?? '')
+                || !branch || !process.env.GH_TOKEN) {
+              throw new Error('Configuration de relance invalide.');
+            }
+            if (!eligible(await api('GET'))) {
+              console.log('Aucune relance : cette exécution ne remplit plus les conditions.');
+              return;
+            }
+            console.log(`Exécution ${runId} en échec. Attente de deux minutes avant la relance.`);
+            await new Promise(resolve => setTimeout(resolve, 120000));
+            if (!eligible(await api('GET'))) {
+              console.log('Aucune relance : une autre tentative a commencé ou le résultat a changé.');
+              return;
+            }
+            await api('POST', '/rerun-failed-jobs');
+            console.log(`Relance automatique demandée pour ${runId}. Une seule relance automatique est autorisée.`);
+          }
+
+          await main().catch(error => {
+            console.error(`Relance automatique impossible : ${error.message}`);
+            process.exitCode = 1;
+          });
+          // END automatic retry
+          JS

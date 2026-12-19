@@ -43,6 +43,7 @@ php scripts/tests-status.php
 node --check js/script.js
 node --check js/scriptArtist.js
 node --check js/contact.js
+node scripts/tests-workflow-retry.mjs
 ```
 
 Pour un fichier PHP, utiliser `php -l CHEMIN`. Pour les parcours, vérifier la navigation, la fiche depuis l’accueil et Booking, le partage, les lecteurs, le contact imbriqué, Précédent/Suivant et les vues mobiles. Le Patron-Web v1.3.0 est la référence de la [revue du 14 décembre 2026](docs/audit-2026-12-14/rapport.md).
@@ -73,6 +74,8 @@ php scripts/status.php --catalogue-file=/CHEMIN/releases.json --max-age-hours=36
 Les codes de sortie sont 0 pour les contrôles réussis, 1 pour un retard ou une erreur et 2 pour une option invalide. Sur Hostinger, le script retrouve le dossier privé automatiquement. Ailleurs, `--state-dir=/CHEMIN/PRIVE` permet de vérifier aussi `last-success.json`. Le workflow GitHub contrôle les données publiques et indique `not_checked` pour cet état privé.
 
 Lors d’une alerte, lire la sortie du workflow et celle de la tâche cron Hostinger. Vérifier la dernière publication du catalogue, le dernier succès privé, une éventuelle pause Spotify et l’autorisation du compte. Les fichiers de diagnostic restent privés. Les retards dus à un quota ne doivent pas déclencher des appels Spotify répétés.
+
+Les échecs de Shotgun et de la surveillance du site déclenchent une seule relance automatique après deux minutes, avec un maximum de deux tentatives dans le cycle automatique. Une annulation ou une relance manuelle déjà lancée est respectée. Si la seconde tentative échoue aussi, GitHub conserve l’échec. La [procédure de relance](docs/actions-retry.md) décrit les limites, le test contrôlé et le fonctionnement sans coût supplémentaire dans le dépôt public.
 
 ## Publication et reprise
 

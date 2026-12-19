@@ -1,31 +1,48 @@
 name: Surveillance du site DFR
+run-name: ${{ inputs.test_retry && 'Test de relance — surveillance DFR' || 'Surveillance du site DFR' }}
 
 on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
+    inputs:
+      test_retry:
+        description: Simuler un échec initial pour vérifier la relance automatique
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
       - '.github/workflows/site-health.yml'
+      - '.github/workflows/auto-retry.yml'
       - 'scripts/status.php'
       - 'scripts/tests-status.php'
+      - 'scripts/tests-workflow-retry.mjs'
 
 permissions:
   contents: read
 
 jobs:
   public-site:
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Simuler le premier échec pour le test manuel de relance
+        if: github.event_name == 'workflow_dispatch' && inputs.test_retry && github.run_attempt == 1
+        run: |
+          echo '::error::Échec simulé volontairement. La relance doit exécuter les contrôles réels.'
+          exit 1
+
       - name: Lire les sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Vérifier la commande de surveillance
-        run: php scripts/tests-status.php
+        run: |
+          php scripts/tests-status.php
+          node scripts/tests-workflow-retry.mjs
 
       - name: Vérifier les pages publiques
         id: public_pages

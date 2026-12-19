@@ -130,8 +130,10 @@ Le collecteur espace ses appels de 3,2 secondes et limite chaque collecte à
 40 requêtes, comprenant les deux pages d’organisateurs et les fiches événements.
 L’exécution s’arrête si ce plafond est insuffisant. Les IP partagées des runners
 peuvent aussi rencontrer le quota anonyme. La dépendance à la structure des pages
-et aux données structurées reste à surveiller. Les échecs de collecte sont à
-examiner dans Actions avant une relance.
+et aux données structurées reste à surveiller. Une première exécution en échec
+est [relancée automatiquement une seule fois après deux minutes](actions-retry.md).
+Si la seconde tentative échoue également, le diagnostic reste à examiner dans
+Actions ; le calendrier précédent est conservé.
 
 ## Vérification et reprise
 
